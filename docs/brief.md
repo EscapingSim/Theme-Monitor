@@ -1,58 +1,58 @@
-# Morning brief: close of 2026-11-27
+# Morning brief: close of 2026-11-30
 
 ## Market regime: Correction
 Defensive. Most breakouts fail here; cash and tight watchlists.
 
 | Index | 1D | 1W | 1M | 3M | YTD |
 |---|---|---|---|---|---|
-| SPY | +1.6% | +1.7% | -5.7% | -5.3% | +6.8% |
-| QQQ | +2.7% | +0.9% | -10.3% | -9.1% | +6.0% |
-| IWM | +1.8% | +3.6% | -2.7% | -7.4% | +11.2% |
-| DIA | +1.3% | +3.4% | -3.3% | -5.1% | +5.6% |
+| SPY | +0.6% | +6.2% | -4.7% | -4.5% | +7.5% |
+| QQQ | +1.1% | +8.2% | -8.0% | -8.2% | +7.1% |
+| IWM | -0.1% | +6.6% | -3.7% | -6.9% | +11.2% |
+| DIA | -0.0% | +5.5% | -2.9% | -4.5% | +5.6% |
 
 - SPY below 50D, below 200D. QQQ below 50D, below 200D.
-- Breadth: 51.0% of 1,718 stocks above their 50D (5 days ago: 38.1%); 48.6% above 200D.
-- New 52-week closing highs / lows: 76 / 6 today; 10-day average 31.8 / 86.6.
+- Breadth: 49.1% of 1,718 stocks above their 50D (5 days ago: 32.4%); 46.5% above 200D.
+- New 52-week closing highs / lows: 22 / 11 today; 10-day average 29.9 / 83.7.
 
 ## Themes
 | Rank | Theme | Score | Rank 1W ago | Change |
 |---|---|---|---|---|
-| 1 | Homebuilders & Housing | +8.9% | 6 | +5 |
-| 2 | Large Pharma & Biotech | +6.1% | 5 | +3 |
-| 3 | Video Games / Esports | +5.9% | 12 | +9 |
-| 4 | Exchanges & Financial Data | +5.3% | 4 | 0 |
-| 5 | Water | +5.2% | 2 | -3 |
-| 6 | Consumer Staples | +4.9% | 3 | -3 |
-| 7 | Cyber Security | +4.5% | 1 | -6 |
-| 8 | Consumer Retail | +3.3% | 14 | +6 |
+| 1 | Cyber Security | +8.4% | 1 | 0 |
+| 2 | Video Games / Esports | +6.7% | 15 | +13 |
+| 3 | Digital Media & Advertising | +6.1% | 20 | +17 |
+| 4 | Exchanges & Financial Data | +4.7% | 5 | +1 |
+| 5 | Homebuilders & Housing | +4.2% | 6 | +1 |
+| 6 | Large Pharma & Biotech | +4.0% | 3 | -3 |
+| 7 | Water | +3.8% | 4 | -3 |
+| 8 | Travel & Leisure | +2.8% | 9 | +1 |
 
-Biggest rank gains (1W): Gold & Silver Miners (+13), Video Games / Esports (+9), Obesity / GLP-1 (+8)
-Biggest rank drops (1W): Power Producers & Utilities (-9), AI in Healthcare (-8), Shipping & Logistics (-7)
+Biggest rank gains (1W): Digital Media & Advertising (+17), Quantum Computing (+16), Video Games / Esports (+13)
+Biggest rank drops (1W): Refiners (-12), Oil & Gas – E&P / Integrated (-11), Midstream / Pipelines (-8)
 
 ## Focus candidates (passing 2+ screens)
 | Ticker | Theme | RS | Screens | Close | Pivot | 10 EMA | 50D | ADR | 1-ADR stop |
 |---|---|---|---|---|---|---|---|---|---|
-| AZTA | Health Care | 98 | Minervini TT 8/8; Zanger near pivot; Qulla setup; Kell EMA crossback | 48.72 | 50.06 | 46.5 | 39.3 | 6.6% | 45.5 |
-| KNTK | Energy | 92 | Minervini TT 8/8; Zanger breakout; Kell wedge pop; Kell base n' break | 59.76 | 58.9 | 54.73 | 53.68 | 3.8% | 57.49 |
-| ROP | Information Technology | 88 | Minervini TT 8/8; VCP-like; Zanger near pivot; Kell EMA crossback | 484.45 | 507.24 | 473.89 | 419.59 | 2.4% | 472.82 |
-| TGTX | Health Care | 98 | Minervini TT 8/8; Zanger near pivot; Kell EMA crossback | 69.46 | 71.24 | 66.15 | 58.63 | 6.1% | 65.22 |
-| CROX | Consumer Discretionary | 97 | Minervini TT 8/8; Zanger near pivot; Kell EMA crossback | 162.02 | 164.24 | 158.67 | 135.86 | 3.5% | 156.35 |
-| ENR | Consumer Staples | 95 | Minervini TT 8/8; Zanger near pivot; Kell EMA crossback | 28.91 | 29.26 | 27.53 | 23.55 | 4.6% | 27.58 |
-| LTH | Consumer Discretionary | 95 | Minervini TT 8/8; Zanger near pivot; Kell EMA crossback | 48.39 | 48.61 | 47.32 | 43.21 | 3.8% | 46.55 |
-| WWW | Consumer Discretionary | 95 | Minervini TT 8/8; Zanger near pivot; Qulla setup | 25.99 | 26.25 | 24.96 | 21.14 | 5.1% | 24.66 |
-| VTRS | Health Care | 94 | Minervini TT 8/8; Zanger near pivot; Kell EMA crossback | 20.2 | 21.2 | 20.01 | 18.71 | 2.9% | 19.61 |
-| PRGO | Health Care | 88 | Minervini TT 8/8; Zanger near pivot; Kell EMA crossback | 16.32 | 17.07 | 16.15 | 15.56 | 4.7% | 15.55 |
-| LNTH | Health Care | 86 | Minervini TT 8/8; VCP-like; Zanger near pivot | 102.19 | 102.44 | 101.92 | 100.59 | 0.4% | 101.78 |
-| ABNB | Travel & Leisure | 85 | Minervini TT 8/8; Kell wedge pop; Kell EMA crossback | 179.16 | 197.87 | 176.41 | 170.18 | 3.6% | 172.71 |
-| DV | Communication Services | 84 | Minervini TT 8/8; Zanger breakout; Kell base n' break | 13.62 | 13.61 | 13.58 | 13.52 | 0.2% | 13.59 |
-| RLI | Financials | 82 | Minervini TT 8/8; Zanger near pivot; Kell EMA crossback | 71.61 | 72.97 | 70.73 | 63.29 | 2.4% | 69.89 |
-| CHH | Consumer Discretionary | 81 | Minervini TT 8/8; Zanger near pivot; Kell EMA crossback | 122.9 | 125.5 | 120.61 | 110.94 | 3.3% | 118.84 |
+| SIRI | Communication Services | 91 | Minervini TT 8/8; VCP-like; Zanger near pivot; Kell EMA crossback | 32.5 | 33.76 | 32.16 | 28.87 | 3.0% | 31.52 |
+| CBOE | Exchanges & Financial Data ★ | 86 | Minervini TT 8/8; Kell wedge pop; Kell EMA crossback | 358.65 | 379.76 | 357.54 | 320.73 | 3.3% | 346.81 |
+| DIS | Digital Media & Advertising ★ | 85 | Minervini TT 8/8; Zanger breakout; Kell base n' break | 128.59 | 127.48 | 123.06 | 112.47 | 2.7% | 125.12 |
+| CBRL | Consumer Discretionary | 99 | Minervini TT 8/8; Zanger near pivot; Kell EMA crossback | 75.73 | 76.97 | 73.4 | 63.97 | 4.3% | 72.47 |
+| GKOS | Health Care | 99 | Minervini TT 8/8; Zanger near pivot; Qulla setup | 262.21 | 265.17 | 251.43 | 200.17 | 4.9% | 249.36 |
+| XNCR | Health Care | 99 | Minervini TT 8/8; Zanger near pivot; Qulla setup | 39.98 | 40.6 | 37.12 | 29.65 | 5.9% | 37.62 |
+| ANF | Consumer Discretionary | 98 | Minervini TT 8/8; Zanger breakout; Qulla breakout | 186.12 | 185.81 | 164.56 | 151.11 | 5.8% | 175.33 |
+| AZTA | Health Care | 98 | Minervini TT 8/8; Zanger near pivot; Qulla setup | 49.76 | 50.06 | 47.09 | 39.63 | 6.5% | 46.53 |
+| CON | Health Care | 98 | Minervini TT 8/8; Zanger near pivot; Kell EMA crossback | 43.03 | 44.22 | 42.82 | 39.4 | 3.2% | 41.65 |
+| FROG | Cloud Computing | 98 | Minervini TT 8/8; Zanger near pivot; Kell wedge pop | 116.89 | 121.85 | 108.48 | 98.46 | 8.6% | 106.84 |
+| TGTX | Health Care | 98 | Minervini TT 8/8; Zanger near pivot; Kell EMA crossback | 68.89 | 71.24 | 66.65 | 58.87 | 6.1% | 64.69 |
+| VCEL | Health Care | 98 | Minervini TT 8/8; Zanger near pivot; Qulla setup | 61.05 | 61.84 | 59.22 | 46.77 | 4.5% | 58.3 |
+| CROX | Consumer Discretionary | 97 | Minervini TT 8/8; Zanger near pivot; Kell EMA crossback | 160.93 | 164.24 | 159.08 | 136.64 | 3.5% | 155.3 |
+| PGNY | Health Care | 97 | Minervini TT 8/8; Zanger near pivot; Kell EMA crossback | 36.7 | 37.21 | 36.02 | 30.3 | 3.3% | 35.49 |
+| HZO | Consumer Discretionary | 96 | Minervini TT 8/8; Zanger breakout; Kell base n' break | 52.98 | 52.97 | 52.9 | 52.57 | 0.1% | 52.93 |
 
 ## New on the screens today
-EXTR (Kell EMA crossback), PSMT (VCP-like), ITT (Minervini TT 8/8), KR (Kell EMA crossback), EMR (Minervini TT 8/8), PRCT (Qulla setup)
+ROKU (Minervini TT 8/8; Zanger near pivot), G (Zanger breakout; Kell base n' break), URI (Minervini TT 8/8; Kell wedge pop), VSAT (Kell wedge pop), ENTG (Kell wedge pop), TNL (Zanger near pivot), WT (Kell wedge pop), ANET (Kell wedge pop), PTEN (Kell wedge pop), SNOW (Kell wedge pop), H (Kell EMA crossback), KD (Kell EMA crossback), LSCC (Kell wedge pop), OLLI (Kell wedge pop), APH (Kell wedge pop), CAR (Qulla setup), AME (Kell wedge pop), TMDX (Qulla setup), APP (Qulla setup)
 
 ## Warnings on theme stocks
-NTSK (Climax watch), MOH (Closed below 50D)
+NTSK (Climax watch), KO (Wedge drop), ZIM (Wedge drop), DAL (Wedge drop), JNJ (Wedge drop)
 
 ---
 Generated by Theme Monitor. Levels are reference points for review, not trade instructions.
