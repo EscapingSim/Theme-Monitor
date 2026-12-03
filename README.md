@@ -25,19 +25,6 @@ It then runs automatically every weekday at 5:30 PM Mountain.
 
 Daily snapshots are saved to `data/history/` for future trend charts.
 
-## Setups page (Minervini / Zanger)
-`docs/setups.html` (Summary, Minervini, Zanger, Qullamaggie, Kell tabs) screens the S&P 1500 (pulled from Wikipedia nightly) plus your theme stocks.
-- **Add stocks outside the S&P 1500:** create `data/extra_universe.csv` with columns `ticker,name,sector`.
-- **Liquidity floor, leading-theme count:** settings at the top of `build.py` (`MIN_PRICE`, `MIN_DOLLAR_VOL`, `LEADING_THEMES`, `Q_MIN_ADR`, `EP_MIN_GAP`, `EP_MIN_RELVOL`).
-- The universe list is cached in `data/universe_cache.csv` so a Wikipedia hiccup doesn't break the run.
-
-## Positions page
-`docs/positions.html` shows performance (1D–YTD) and moving-average trend checks for your holdings.
-- **Edit `data/positions.csv`** to add or remove holdings. Columns: `ticker,name,theme`.
-  Only `ticker` is required; name and theme fill in from `tickers.csv` when blank. A `CASH` row is ignored.
-- Changes appear on the next nightly run (or run the workflow manually).
-- No share counts or dollar values are stored or published.
-
 ## Breadth page
 `docs/breadth.html`: daily breadth table (last 20/40/60 sessions) over every stock in the nightly download.
 - Primary: stocks up/down 4%+ today, 5- and 10-day up/down ratios. Secondary: up/down 25%+ in a quarter and month,
