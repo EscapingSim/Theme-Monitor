@@ -1,7 +1,8 @@
 """Theme Monitor nightly build.
 
 Pages written to docs/:
-  index.html   - theme leaderboard (your theme universe, data/tickers.csv)
+  index.html   - theme leaderboard (your theme universe, data/tickers.csv).
+                 Thin themes are listed separately and are not ranked.
   breadth.html - daily market breadth table (Stockbee-style) over the screened population
   strength.html - mega themes / themes / subthemes (data/theme_map.csv) ranked by relative strength vs the population
 
@@ -19,6 +20,12 @@ BENCHMARKS = ["SPY", "QQQ", "IWM", "DIA"]
 
 # ---- settings you can edit ----
 WEIGHTS = {"r1w": 0.2, "r1m": 0.5, "r3m": 0.3}   # theme/leader score blend
+RANK_SESSIONS = (1, 5, 20)   # rank-change columns, counted in saved sessions
+ROTATION_SESSIONS = 5        # IN/OUT lookback; must be one of RANK_SESSIONS
+ROTATION_MIN_PLACES = 5      # IN/OUT when rank moves by at least this many places
+MIN_LIQUID = 6               # main leaderboard needs at least this many liquid members
+RS_MIN_PRICE = 3             # liquid member, and the theme-strength population: price
+RS_MIN_DVOL = 2e6            # ...and 50-day average dollar volume
 SPARK_DAYS = 63
 CHUNK = 150               # tickers per download batch
 UNIVERSE = "russell3000"  # "russell3000" (iShares IWV holdings) or "sp1500" (Wikipedia)
@@ -27,9 +34,14 @@ IWV_URL = ("https://www.ishares.com/us/products/239714/ishares-russell-3000-etf/
 BR_MIN_PRICE = 5          # breadth: a stock counts on a day if close >= this...
 BR_MIN_VOL = 100_000      # ...and its 20-day average volume (shares) >= this
 BR_ROWS = 60              # breadth: sessions shown
-RS_MIN_PRICE = 3          # theme strength: population = stocks at/above this price...
-RS_MIN_DVOL = 2e6         # ...with 50-day average dollar volume at/above this
 # -------------------------------
+
+# History files stay on this column set so older snapshots keep loading.
+# Rank change reads the return columns; it does not add or rewrite them.
+SNAPSHOT_RETURN_KEYS = ("r1d", "r1w", "r1m", "r3m", "ytd")
+# Strength rank-change uses the same bar counts as the returns on that page.
+STRENGTH_H_KEYS = ("r1d", "r1w", "r1m", "r3m", "r6m", "ytd")
+STRENGTH_H_BARS = {"r1d": 1, "r1w": 5, "r1m": 21, "r3m": 63, "r6m": 126}
 
 WIKI = {
     "S&P 500": ("https://en.wikipedia.org/wiki/List_of_S%26P_500_companies", "Symbol", "Security", "GICS Sector"),
@@ -138,7 +150,36 @@ def pct(a, b):
     return None if (b is None or pd.isna(a) or pd.isna(b) or b == 0) else round((a / b - 1) * 100, 2)
 
 
+def _num(x):
+    if x is None:
+        return None
+    s = str(x).strip()
+    if not s:
+        return None
+    try:
+        v = float(s)
+    except ValueError:
+        return None
+    if v != v:  # NaN
+        return None
+    return v
+
+
+def member_liquid(close, volume):
+    """Same screen as the theme-strength population: last close and 50-day average dollar volume."""
+    if close is None or len(close) == 0 or pd.isna(close.iloc[-1]):
+        return False
+    vol = volume.reindex(close.index) if volume is not None else None
+    if vol is None:
+        return False
+    dvol = (close * vol).iloc[-50:].mean()
+    if pd.isna(dvol):
+        return False
+    return bool(float(close.iloc[-1]) >= RS_MIN_PRICE and float(dvol) >= RS_MIN_DVOL)
+
+
 def theme_metrics(s, v):
+    liq = member_liquid(s, v)
     s = s.dropna()
     if len(s) < 30:
         return None
@@ -158,10 +199,212 @@ def theme_metrics(s, v):
         "off_hi": pct(last, s.iloc[-252:].max()),
         "relvol": round(float(vv.iloc[-1] / base), 2) if base > 0 else None,
         "spark": [round(float(x / spark.iloc[0]), 4) for x in spark],
+        "liq": liq,
     }
 
 
+def load_theme_history(as_of, membership):
+    """Theme mean returns from data/history/*_themes.csv, by exposure filter.
+
+    Sessions are the saved files in date order, strictly before ``as_of``, so a
+    rerun does not count today as a previous session and a missing day is simply
+    not in the list. The snapshot column set is unchanged. Returns None when
+    there is nothing to compare.
+    """
+    folder = DATA / "history"
+    if not folder.is_dir():
+        return None
+    paths = []
+    for p in sorted(folder.glob("*_themes.csv")):
+        day = p.name[:10]
+        if len(day) == 10 and day[4] == "-" and day[7] == "-" and day < as_of:
+            paths.append((day, p))
+    if not paths:
+        return None
+    current = {r["theme"] for r in membership}
+    pair = {(r["theme"], r["ticker"]): (r.get("exposure") or "") for r in membership}
+    by_ticker = {}
+    for (theme, ticker), exp in pair.items():
+        by_ticker.setdefault(ticker, set()).add(exp)
+
+    def exposure_for(theme, ticker):
+        if (theme, ticker) in pair:
+            return pair[(theme, ticker)]
+        opts = by_ticker.get(ticker)
+        if opts and len(opts) == 1:
+            return next(iter(opts))
+        return ""
+
+    modes = ("pure", "core", "all")
+    seen = {m: set() for m in modes}
+    per_day, dates = [], []
+    for day, path in paths:
+        try:
+            with open(path, newline="", encoding="utf-8-sig") as f:
+                raw_rows = list(csv.DictReader(f))
+        except Exception as e:
+            print(f"history skip {path.name}: {e}")
+            continue
+        bags = {m: {} for m in modes}
+        for row in raw_rows:
+            theme = (row.get("theme") or "").strip()
+            ticker = (row.get("ticker") or "").strip()
+            if not theme or not ticker or theme not in current:
+                continue
+            vals = [_num(row.get(k)) for k in SNAPSHOT_RETURN_KEYS]
+            exp = exposure_for(theme, ticker)
+            bags["all"].setdefault(theme, {})[ticker] = vals
+            if exp == "Pure-play":
+                bags["pure"].setdefault(theme, {})[ticker] = vals
+                bags["core"].setdefault(theme, {})[ticker] = vals
+            elif exp == "Major segment":
+                bags["core"].setdefault(theme, {})[ticker] = vals
+        day_out = {}
+        for mode in modes:
+            day_out[mode] = {}
+            for theme, ticks in bags[mode].items():
+                seen[mode].add(theme)
+                cols = list(zip(*(ticks[t] for t in ticks)))
+                means = []
+                for col in cols:
+                    xs = [v for v in col if v is not None]
+                    means.append(round(sum(xs) / len(xs), 6) if xs else None)
+                day_out[mode][theme] = means
+        per_day.append(day_out)
+        dates.append(day)
+    if not dates:
+        return None
+    hist = {"dates": dates, "keys": list(SNAPSHOT_RETURN_KEYS)}
+    for mode in modes:
+        hist[mode] = {theme: [per_day[i][mode].get(theme) for i in range(len(dates))] for theme in seen[mode]}
+    return hist
+
+
+def demo_theme_history(close, membership):
+    """Rank-change history from the synthetic price path.
+
+    Saved snapshots are real sessions and do not match demo prices, so --demo
+    builds the same payload shape from the generated closes. The last bar is
+    today and is not included.
+    """
+    if close is None or len(close) < 80:
+        return None
+    if not isinstance(close.index, pd.DatetimeIndex):
+        close = close.copy()
+        close.index = pd.to_datetime(close.index)
+    idx = close.index
+    years = np.asarray(idx.year)
+    ytd_i = np.zeros(len(idx), dtype=int)
+    prev = -1
+    for i in range(len(idx)):
+        if i and years[i] != years[i - 1]:
+            prev = i - 1
+        ytd_i[i] = prev if prev >= 0 else 0
+    end = len(idx) - 1
+    first = max(63, end - 45)
+    if first >= end:
+        return None
+    members = [r for r in membership if r.get("ticker") in close.columns and r.get("theme")]
+    series = {}
+    for r in members:
+        t = r["ticker"]
+        if t not in series:
+            series[t] = close[t].to_numpy(dtype=float)
+    bars = (1, 5, 21, 63)
+    dates, per_day = [], []
+    modes = ("pure", "core", "all")
+    seen = {m: set() for m in modes}
+
+    def one(arr, i, n):
+        j = i - n
+        if j < 0:
+            return None
+        a, b = arr[i], arr[j]
+        if a != a or b != b or b == 0:
+            return None
+        return round(float(a / b - 1) * 100, 2)
+
+    for i in range(first, end):
+        bags = {m: {} for m in modes}
+        for r in members:
+            arr = series[r["ticker"]]
+            vals = [one(arr, i, n) for n in bars]
+            yb, a = arr[ytd_i[i]], arr[i]
+            vals.append(None if (a != a or yb != yb or yb == 0) else round(float(a / yb - 1) * 100, 2))
+            exp = r.get("exposure") or ""
+            theme, ticker = r["theme"], r["ticker"]
+            bags["all"].setdefault(theme, {})[ticker] = vals
+            if exp == "Pure-play":
+                bags["pure"].setdefault(theme, {})[ticker] = vals
+                bags["core"].setdefault(theme, {})[ticker] = vals
+            elif exp == "Major segment":
+                bags["core"].setdefault(theme, {})[ticker] = vals
+        day_out = {}
+        for mode in modes:
+            day_out[mode] = {}
+            for theme, ticks in bags[mode].items():
+                seen[mode].add(theme)
+                cols = list(zip(*(ticks[t] for t in ticks)))
+                means = []
+                for col in cols:
+                    xs = [v for v in col if v is not None]
+                    means.append(round(sum(xs) / len(xs), 6) if xs else None)
+                day_out[mode][theme] = means
+        per_day.append(day_out)
+        dates.append(pd.Timestamp(idx[i]).strftime("%Y-%m-%d"))
+    if not dates:
+        return None
+    hist = {"dates": dates, "keys": list(SNAPSHOT_RETURN_KEYS)}
+    for mode in modes:
+        hist[mode] = {theme: [per_day[k][mode].get(theme) for k in range(len(dates))] for theme in seen[mode]}
+    return hist
+
+
+def history_returns(cp, lags):
+    """Per-ticker returns as of each lag, for the strength page's rank change.
+
+    ``lags`` are sessions before the last row. Keys follow STRENGTH_H_KEYS.
+    A missing window (not enough bars, or a null price) is None.
+    """
+    out = {t: [] for t in cp.columns}
+    n = len(cp)
+    if n == 0:
+        return out
+    if not isinstance(cp.index, pd.DatetimeIndex):
+        cp = cp.copy()
+        cp.index = pd.to_datetime(cp.index)
+    for lag in lags:
+        if lag >= n:
+            for t in out:
+                out[t].append([None] * len(STRENGTH_H_KEYS))
+            continue
+        end = cp.iloc[-1 - lag]
+        asof = cp.index[-1 - lag]
+        prior = cp[cp.index.year < asof.year]
+        ytd_base = prior.iloc[-1] if len(prior) else cp.iloc[0]
+        cols = {}
+        for key in STRENGTH_H_KEYS:
+            if key == "ytd":
+                r = (end / ytd_base - 1.0) * 100.0
+            else:
+                bars = STRENGTH_H_BARS[key]
+                if lag + bars >= n:
+                    r = pd.Series(np.nan, index=cp.columns)
+                else:
+                    r = (end / cp.iloc[-1 - lag - bars] - 1.0) * 100.0
+            cols[key] = r.replace([np.inf, -np.inf], np.nan)
+        for t in cp.columns:
+            vals = []
+            for key in STRENGTH_H_KEYS:
+                x = cols[key][t]
+                vals.append(None if pd.isna(x) else round(float(x), 2))
+            out[t].append(vals)
+    return out
+
+
 def main():
+    if ROTATION_SESSIONS not in RANK_SESSIONS:
+        raise SystemExit("ROTATION_SESSIONS must be one of RANK_SESSIONS")
     demo = "--demo" in sys.argv
     themes = load_themes()
     broad = load_broad(demo)
@@ -187,12 +430,21 @@ def main():
     stocks = [{**u, **tm[u["ticker"]]} for u in themes if tm.get(u["ticker"])]
     bench = {b: {k: tm[b][k] for k in ("r1d", "r1w", "r1m", "r3m", "ytd", "spark")} for b in BENCHMARKS if tm.get(b)}
     regime = market_regime(px, pop, tm)
+    # Saved snapshots are real sessions. Demo prices are a different path, so
+    # --demo rebuilds the same history shape from the synthetic closes.
+    theme_hist = demo_theme_history(close, themes) if demo else load_theme_history(as_of, themes)
+    if theme_hist:
+        print(f"rank history: {len(theme_hist['dates'])} prior sessions, latest {theme_hist['dates'][-1]}")
     write("template.html", "index.html", {"as_of": as_of, "generated": generated, "weights": WEIGHTS,
-        "bench": bench, "stocks": stocks, "missing": sorted(missing), "demo": demo, "regime": regime})
+        "bench": bench, "stocks": stocks, "missing": sorted(missing), "demo": demo, "regime": regime,
+        "hist": theme_hist, "min_liquid": MIN_LIQUID, "rotation_min": ROTATION_MIN_PLACES,
+        "rotation_sessions": ROTATION_SESSIONS, "rank_sessions": list(RANK_SESSIONS),
+        "liq_price": RS_MIN_PRICE, "liq_dvol": RS_MIN_DVOL})
     hist = DATA / "history"
     hist.mkdir(exist_ok=True)
-    pd.DataFrame([{k: s[k] for k in ("theme", "ticker", "close", "r1d", "r1w", "r1m", "r3m", "ytd")} for s in stocks]) \
-        .to_csv(hist / f"{as_of}_themes.csv", index=False)
+    # Same columns as every older snapshot. Rank change and liquidity are not stored here.
+    snap_cols = ("theme", "ticker", "close") + SNAPSHOT_RETURN_KEYS
+    pd.DataFrame([{k: s[k] for k in snap_cols} for s in stocks]).to_csv(hist / f"{as_of}_themes.csv", index=False)
 
     # ---------- breadth + theme strength ----------
     write("template_breadth.html", "breadth.html", {"as_of": as_of, "generated": generated, "demo": demo,
@@ -296,6 +548,10 @@ def strength_payload(px, cols, tmap):
     pop = {k: round(float(x.median() * 100), 2) for k, x in rets.items()}
     pop["a50"] = round(float(a50.mean() * 100), 1)
     pop["n"] = len(P)
+    # Curated snapshots in data/history/ do not cover this universe, so rank change
+    # is taken from the same price window the page already uses.
+    hmap = history_returns(cp, RANK_SESSIONS)
+    empty_h = [[None] * len(STRENGTH_H_KEYS) for _ in RANK_SESSIONS]
     stocks, byt = [], {}
     for r in tmap:
         byt.setdefault(yfsym(r["ticker"]), []).append(r)
@@ -309,8 +565,11 @@ def strength_payload(px, cols, tmap):
             "t": rs[0]["ticker"], "n": rs[0]["company"],
             "m": [[r["mega_theme"], r["theme"], r["subtheme"], r["exposure"], r.get("primary") == "Y", r.get("basis", "")] for r in rs],
             "r": {k: g(x) for k, x in rets.items()}, "p": {k: gp(x) for k, x in pct.items()},
-            "pp": gp(pct3_prev), "a50": bool(a50[t]), "px": round(float(last[t]), 2)})
-    return {"pop": pop, "stocks": stocks, "min_price": RS_MIN_PRICE, "min_dvol": RS_MIN_DVOL / 1e6}
+            "pp": gp(pct3_prev), "a50": bool(a50[t]), "px": round(float(last[t]), 2),
+            "h": hmap.get(t, empty_h)})
+    return {"pop": pop, "stocks": stocks, "min_price": RS_MIN_PRICE, "min_dvol": RS_MIN_DVOL / 1e6,
+            "rank_sessions": list(RANK_SESSIONS), "rotation_min": ROTATION_MIN_PLACES,
+            "rotation_sessions": ROTATION_SESSIONS, "h_keys": list(STRENGTH_H_KEYS)}
 
 
 def market_regime(px, cols, tm):

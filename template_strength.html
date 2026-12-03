@@ -32,6 +32,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 input[type=search]{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 9px}
 .scroll{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
 table{border-collapse:collapse;width:100%;min-width:900px}
+#gt{min-width:1100px}
 th,td{padding:7px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
 th{font-weight:600;color:var(--muted);font-size:12.5px;cursor:pointer;user-select:none;background:var(--panel)}
 th.l,td.l{text-align:left}
@@ -62,8 +63,15 @@ tbody tr:last-child td{border-bottom:0}
 .mcard table{min-width:0;width:100%}
 .mcard td,.mcard th{padding:4px 5px;border:0;font-size:13px;cursor:default;position:static}
 .mcard svg{display:block;margin-top:6px;width:100%}
+.ll{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 16px}
+.ll div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.ll h3{font-size:13px;font-weight:600;color:var(--muted);margin:0 0 6px}
+.ll ol{margin:0;padding-left:20px;max-height:320px;overflow:auto}
+.ll li.none{list-style:none;margin-left:-1.1em}
+.ll li{padding:2px 0}
+.ll b{font-weight:600;margin-right:6px}
 @media (max-width:1100px){.market{grid-template-columns:1fr 1fr}}
-@media (max-width:640px){.market{grid-template-columns:1fr}}
+@media (max-width:640px){.market{grid-template-columns:1fr}.ll{grid-template-columns:1fr}}
 </style><style>
 .grid2{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(280px,1fr);gap:12px}
 @media (max-width:1000px){.grid2{grid-template-columns:1fr}}
@@ -141,6 +149,10 @@ input[type=search],select,input[type=number]{background:#0D131A;border-color:var
     <label class="chk"><input type="checkbox" id="def" checked> Include industry-default names</label>
   </div>
 
+  <h2>Rotation</h2>
+  <p class="hint" id="rothint"></p>
+  <div class="ll"><div><h3 id="rotinh">In</h3><ol id="rotin"></ol></div><div><h3 id="rotouth">Out</h3><ol id="rotout"></ol></div></div>
+
   <div class="grid2">
     <div class="card" id="chart"></div>
     <div class="card"><input id="q" type="search" placeholder="Search" aria-label="Search groups" style="width:100%;margin-bottom:6px"><ol class="list" id="list"></ol></div>
@@ -200,7 +212,35 @@ function groups(){
     g.chg=p3.length?mean(p3.map(s=>s.p.r3m))-mean(p3.map(s=>s.pp)):null;
     out.push(g);
   }
+  rankDeltas(out);
   return out.sort((a,b)=>(b[st.rk]??-1e9)-(a[st.rk]??-1e9));
+}
+function rankDeltas(groups){
+  const lags=D.rank_sessions||[], keys=D.h_keys||[], ki=keys.indexOf(st.per);
+  groups.forEach((g,i)=>{ g.ord=i; });
+  const base=[...groups].sort((a,b)=>(b.ex??-1e9)-(a.ex??-1e9) || a.ord-b.ord);
+  base.forEach((g,i)=>g.rr=i+1);
+  lags.forEach((lag,li)=>{
+    const key="d"+lag;
+    if(ki<0){ groups.forEach(g=>g[key]=null); return; }
+    const past=[];
+    for(const g of groups){
+      const vals=[];
+      for(const pair of g.st){
+        const row=pair[0].h && pair[0].h[li];
+        const v=row?row[ki]:null;
+        if(v!=null) vals.push(v);
+      }
+      const med=vals.length>=st.min?median(vals):null;
+      if(med!=null) past.push([g, med]);
+    }
+    past.sort((a,b)=>b[1]-a[1] || a[0].ord-b[0].ord);
+    const pr=new Map(past.map(([g],i)=>[g.key, i+1]));
+    for(const g of groups){
+      const p=pr.get(g.key);
+      g[key]=p==null?null:p-g.rr;
+    }
+  });
 }
 
 function chart(G){
@@ -237,11 +277,54 @@ function chart(G){
 }
 
 const GC=[["name","Group","l"],["parent","Parent","l"],["n","Stocks"],["med","Median return"],["ex","vs Population"],["rs","Avg RS"],["lead","% RS 80+"],["a50","% > 50D"],["chg","RS chg 1W"]];
+for (const n of (D.rank_sessions||[])) GC.push(["d"+n, "Δ"+n, "", `Change in vs-population rank over ${n} session${n>1?"s":""}. Positive means the group moved up.`]);
+const DKEYS=new Set((D.rank_sessions||[]).map(n=>"d"+n));
+function gcell(g,k){
+  if(k==="name") return `<td class="l"><b>${esc(g.name)}</b></td>`;
+  if(k==="parent") return `<td class="l muted">${esc(g.parent)}</td>`;
+  if(k==="n") return `<td>${g.n}</td>`;
+  if(k==="med") return `<td class="${col(g.med)}">${f(g.med)}</td>`;
+  if(k==="ex") return `<td class="${col(g.ex)}"><b>${f(g.ex)}</b></td>`;
+  if(k==="rs") return `<td>${rsPill(g.rs==null?null:Math.round(g.rs))}</td>`;
+  if(k==="lead") return `<td>${n0(g.lead)}%</td>`;
+  if(k==="a50") return `<td>${n0(g.a50)}%</td>`;
+  if(k==="chg") return `<td class="${col(g.chg)}">${g.chg==null?"–":(g.chg>0?"+":"")+g.chg.toFixed(1)}</td>`;
+  if(DKEYS.has(k)){
+    const v=g[k];
+    if(v==null) return `<td class="muted">–</td>`;
+    const cls=v>0?"up":v<0?"down":"muted";
+    return `<td class="${cls}" title="#${g.rr+v} → #${g.rr}">${v>0?"+"+v:v}</td>`;
+  }
+  return `<td></td>`;
+}
 function table(G){
   const pk = st.gs==="v"?st.rk:st.gs;
-  const rows=[...G].sort((a,b)=>{const x=a[pk],y=b[pk]; return typeof x==="string"?st.gd*-1*x.localeCompare(y):st.gd*((x??-1e9)-(y??-1e9));});
-  $("#gt thead").innerHTML="<tr>"+GC.filter(c=>st.lvl!=="mega"||c[0]!=="parent").map(c=>`<th class="${c[2]||""}" data-k="${c[0]}">${c[1]}${pk===c[0]?(st.gd<0?" ▾":" ▴"):""}</th>`).join("")+"</tr>";
-  $("#gt tbody").innerHTML=rows.map(g=>`<tr data-k="${esc(g.key)}" class="${g.key===st.sel?"on":""}"><td class="l"><b>${esc(g.name)}</b></td>${st.lvl!=="mega"?`<td class="l muted">${esc(g.parent)}</td>`:""}<td>${g.n}</td><td class="${col(g.med)}">${f(g.med)}</td><td class="${col(g.ex)}"><b>${f(g.ex)}</b></td><td>${rsPill(g.rs==null?null:Math.round(g.rs))}</td><td>${n0(g.lead)}%</td><td>${n0(g.a50)}%</td><td class="${col(g.chg)}">${g.chg==null?"–":(g.chg>0?"+":"")+g.chg.toFixed(1)}</td></tr>`).join("");
+  const cols=GC.filter(c=>st.lvl!=="mega"||c[0]!=="parent");
+  const rows=[...G].sort((a,b)=>{
+    const x=a[pk], y=b[pk];
+    if(DKEYS.has(pk)){
+      if(x==null && y==null) return 0;
+      if(x==null) return 1;
+      if(y==null) return -1;
+      return st.gd*(x-y);
+    }
+    return typeof x==="string"?st.gd*-1*x.localeCompare(y):st.gd*((x??-1e9)-(y??-1e9));
+  });
+  $("#gt thead").innerHTML="<tr>"+cols.map(c=>`<th class="${c[2]||""}" data-k="${c[0]}"${c[3]?` title="${esc(c[3])}"`:""}>${c[1]}${pk===c[0]?(st.gd<0?" ▾":" ▴"):""}</th>`).join("")+"</tr>";
+  $("#gt tbody").innerHTML=rows.map(g=>`<tr data-k="${esc(g.key)}" class="${g.key===st.sel?"on":""}">${cols.map(c=>gcell(g,c[0])).join("")}</tr>`).join("");
+}
+function rotation(G){
+  const n=D.rotation_sessions, min=D.rotation_min, key="d"+n;
+  $("#rotinh").textContent=`In · up ${min}+ places`;
+  $("#rotouth").textContent=`Out · down ${min}+ places`;
+  const per=PER.find(p=>p[0]===st.per)[1];
+  const known=G.some(g=>g[key]!=null);
+  $("#rothint").textContent=`Vs-population rank (${per}) over ${n} sessions, for the filters above. In / out means a move of ${min} or more places.`+(known?"":" Not enough history for this lookback.");
+  const li=g=>`<li><b>${esc(g.name)}</b>${g.parent?` <span class="tag">${esc(g.parent)}</span>`:""} <span class="${g[key]>0?"up":"down"}">${g[key]>0?"+":""}${g[key]}</span> <span class="tag">#${g.rr+g[key]} → #${g.rr}</span></li>`;
+  const ups=G.filter(g=>g[key]!=null && g[key]>=min).sort((a,b)=>b[key]-a[key] || a.name.localeCompare(b.name));
+  const dns=G.filter(g=>g[key]!=null && g[key]<=-min).sort((a,b)=>a[key]-b[key] || a.name.localeCompare(b.name));
+  $("#rotin").innerHTML=ups.length?ups.map(li).join(""):`<li class="none tag">${known?"None":"–"}</li>`;
+  $("#rotout").innerHTML=dns.length?dns.map(li).join(""):`<li class="none tag">${known?"None":"–"}</li>`;
 }
 
 function list(G){
@@ -272,7 +355,7 @@ function render(){
   const P=PER.find(p=>p[0]===st.per)[1];
   $("#gtitle").textContent=`All ${LVL.find(l=>l[0]===st.lvl)[1].toLowerCase()} (${G.length})`;
   $("#lead").innerHTML=`Population: <b>${D.pop.n.toLocaleString()}</b> stocks · median ${P} return <b class="${col(D.pop[st.per])}">${f(D.pop[st.per])}</b> · <b>${D.pop.a50}%</b> above their 50-day average.`;
-  chart(G); list(G); table(G); members(G);
+  chart(G); list(G); table(G); members(G); rotation(G);
 }
 function seg(id,opts,key){
   $(id).innerHTML=opts.map(([k,l])=>`<button aria-pressed="${st[key]===k}" data-k="${k}">${l}</button>`).join("");
@@ -295,6 +378,7 @@ function init(){
   $("#foot").innerHTML=`Population = every stock in the nightly download (Russell 3000, your theme lists, holdings) priced at least $${D.min_price} with 50-day average dollar volume of $${D.min_dvol}M or more. `+
     `A stock counts once per group even if it sits in several of that group's sub-themes. <b>vs Population</b> = group median return minus the population median. `+
     `<b>Avg RS</b> = average percentile rank of members' returns for the period. <b>RS chg 1W</b> = change in members' average 3-month RS rank over the last 5 sessions (rising = gaining strength). `+
+    `<b>Δ1 / Δ5 / Δ20</b> is how the group's vs-population rank moved over that many sessions under the current level, period and filters (positive = moved up). Rotation uses a move of ${D.rotation_min} or more places over ${D.rotation_sessions} sessions. `+
     `Themes come from data/theme_map.csv.`;
   render();
 }

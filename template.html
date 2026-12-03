@@ -38,13 +38,14 @@ h2{font-size:17px;font-weight:600;margin:28px 0 10px}
 select,input{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 9px}
 .scroll{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
 table{border-collapse:collapse;width:100%;min-width:760px}
+.board{min-width:1080px}
 th,td{padding:7px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
 th{font-weight:600;color:var(--muted);font-size:12.5px;cursor:pointer;user-select:none;position:sticky;top:0;background:var(--panel)}
 th.l,td.l{text-align:left}
 tbody tr:last-child td{border-bottom:0}
-#themes tbody tr{cursor:pointer}
-#themes tbody tr:hover{background:var(--selbg)}
-#themes tbody tr.on{background:var(--selbg);box-shadow:inset 3px 0 var(--sel)}
+.board tbody tr{cursor:pointer}
+.board tbody tr:hover{background:var(--selbg)}
+.board tbody tr.on{background:var(--selbg);box-shadow:inset 3px 0 var(--sel)}
 .rank{color:var(--muted);width:28px}
 .tname{font-weight:600}
 .up{color:var(--up)} .down{color:var(--down)}
@@ -54,7 +55,8 @@ tbody tr:last-child td{border-bottom:0}
 .ll{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .ll div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
 .ll h3{font-size:13px;font-weight:600;color:var(--muted);margin:0 0 6px}
-.ll ol{margin:0;padding-left:20px}
+.ll ol{margin:0;padding-left:20px;max-height:320px;overflow:auto}
+.ll li.none{list-style:none;margin-left:-1.1em}
 .ll li{padding:2px 0}
 .ll b{font-weight:600;margin-right:6px}
 .sub{color:var(--muted);font-size:12.5px}
@@ -125,7 +127,15 @@ input[type=search],select,input[type=number]{background:#0D131A;border-color:var
     <div class="seg" id="exp" role="group" aria-label="Exposure filter"></div>
   </div>
 
-  <div class="scroll"><table id="themes"><thead></thead><tbody></tbody></table></div>
+  <div class="scroll"><table id="themes" class="board"><thead></thead><tbody></tbody></table></div>
+
+  <h2>Rotation</h2>
+  <p class="sub" id="rothint"></p>
+  <div class="ll"><div><h3 id="rotinh">In</h3><ol id="rotin"></ol></div><div><h3 id="rotouth">Out</h3><ol id="rotout"></ol></div></div>
+
+  <h2>Watch: thin themes</h2>
+  <p class="sub" id="watchhint"></p>
+  <div class="scroll" id="watchwrap"><table id="watch" class="board"><thead></thead><tbody></tbody></table></div>
 
   <h2 id="lltitle"></h2>
   <div class="ll"><div><h3>Leaders vs theme</h3><ol id="lead"></ol></div><div><h3>Laggards vs theme</h3><ol id="lag"></ol></div></div>
@@ -146,7 +156,7 @@ const W = D.weights;
 const WIN = [["score","Score"],["r1d","1D"],["r1w","1W"],["r1m","1M"],["r3m","3M"],["ytd","YTD"]];
 const CAP = {r1d:3,r1w:6,r1m:12,r3m:25,ytd:40,score:12,rs:10,ex:10};
 const EXP = [["pure","Pure-play"],["core","Pure + major"],["all","All"]];
-let st = {win:"score", exp:"pure", theme:null, sort:"rs", dir:-1, q:""};
+let st = {win:"score", exp:"pure", theme:null, sort:"rs", dir:-1, q:"", tsort:null, tdir:-1};
 
 const $ = s => document.querySelector(s);
 const mean = a => { a = a.filter(v => v != null); return a.length ? a.reduce((x,y)=>x+y,0)/a.length : null; };
@@ -167,12 +177,43 @@ function spark(arr,w=84,h=22){
 }
 const keep = s => st.exp==="all" || s.exposure==="Pure-play" || (st.exp==="core" && s.exposure==="Major segment");
 
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LAGS = D.rank_sessions || [1,5,20];
+const ncol = 15 + LAGS.length;
+
+function metricAt(name, idx, win){
+  if (!D.hist) return null;
+  const series = D.hist[st.exp] && D.hist[st.exp][name];
+  if (!series) return null;
+  const row = series[idx];
+  if (!row) return null;
+  const keys = D.hist.keys || ["r1d","r1w","r1m","r3m","ytd"];
+  const m = {};
+  keys.forEach((k,i)=>{ m[k]=row[i]; });
+  if (win==="score") return blend(m);
+  return m[win]==null ? null : m[win];
+}
+function applyRankChange(ranked){
+  for (const t of ranked) for (const n of LAGS) t["d"+n]=null;
+  if (!D.hist || !D.hist.dates) return;
+  for (const n of LAGS){
+    const idx = D.hist.dates.length - n;
+    if (idx < 0) continue;
+    const scored = [];
+    for (const t of ranked){
+      const m = metricAt(t.name, idx, st.win);
+      if (m!=null) scored.push([t, m]);
+    }
+    scored.sort((a,b)=>(b[1]-a[1]) || (a[0].ord-b[0].ord));
+    scored.forEach(([t],i)=>{ t["d"+n]=(i+1)-t.rank; });
+  }
+}
 function compute(){
   const spyB = D.bench.SPY ? blend(D.bench.SPY) : 0;
   const by = {};
   D.stocks.filter(keep).forEach(s => (by[s.theme] ||= []).push(s));
-  const themes = Object.entries(by).map(([name,ss])=>{
-    const t = {name, n:ss.length};
+  const themes = Object.entries(by).map(([name,ss],i)=>{
+    const t = {name, n:ss.length, ord:i, liq:ss.filter(s=>s.liq).length};
     ["r1d","r1w","r1m","r3m","ytd"].forEach(k=>t[k]=mean(ss.map(s=>s[k])));
     t.score = blend(t); t.ex = t.score==null?null:t.score-spyB;
     const med = median(ss.map(blend));
@@ -186,43 +227,120 @@ function compute(){
     t.stocks = ss;
     return t;
   });
-  themes.sort((a,b)=>(b[st.win]??-1e9)-(a[st.win]??-1e9));
-  return themes;
+  const byWin = (a,b)=>(b[st.win]??-1e9)-(a[st.win]??-1e9) || a.ord-b.ord;
+  const ranked=[], watch=[];
+  for (const t of themes) (t.liq >= D.min_liquid ? ranked : watch).push(t);
+  ranked.sort(byWin); watch.sort(byWin);
+  ranked.forEach((t,i)=>t.rank=i+1);
+  watch.forEach(t=>{ t.rank=null; for (const n of LAGS) t["d"+n]=null; });
+  applyRankChange(ranked);
+  return {ranked, watch};
+}
+function sortedView(ranked){
+  if (!st.tsort) return ranked;
+  const k=st.tsort, dir=st.tdir;
+  return [...ranked].sort((a,b)=>{
+    const x=a[k], y=b[k];
+    if (x==null && y==null) return a.rank-b.rank;
+    if (x==null) return 1;
+    if (y==null) return -1;
+    return (x-y)*dir || a.rank-b.rank;
+  });
 }
 
 function segs(el,opts,key){
   el.innerHTML = opts.map(([k,l])=>`<button aria-pressed="${st[key]===k}" data-k="${k}">${l}</button>`).join("");
-  el.onclick = e=>{ const k=e.target.dataset.k; if(k){ st[key]=k; render(); } };
+  el.onclick = e=>{ const k=e.target.dataset.k; if(k){ st[key]=k; if(key==="win"||key==="exp") st.tsort=null; render(); } };
 }
 const breadth = v => v==null?"–":`${Math.round(v*100)}%<span class="bar"><i style="width:${v*100}%"></i></span>`;
 const accel = v => v==null?"":v>1?`<span class="acc up">▲ accelerating</span>`:v<-1?`<span class="acc down">▼ fading</span>`:`<span class="acc sub">steady</span>`;
+const winLabel = () => WIN.find(w=>w[0]===st.win)[1];
+function themeHead(sortable){
+  const deltas = LAGS.map(n=>{
+    const k="d"+n, on=sortable && st.tsort===k;
+    const title = `Change in ${winLabel()} rank over ${n} saved session${n>1?"s":""}. Positive means the theme moved up.`;
+    return `<th data-k="${sortable?k:""}" title="${title}" aria-sort="${on?(st.tdir<0?"descending":"ascending"):"none"}">Δ${n}${on?(st.tdir<0?" ↓":" ↑"):""}</th>`;
+  }).join("");
+  const liqTitle = `Liquid members: last price at least $${D.liq_price} and 50-day average dollar volume at least $${D.liq_dvol/1e6}M`;
+  return `<tr><th class="l" title="Rank for the selected window">#</th><th class="l">Theme</th><th class="l">3M trend</th><th title="Blend of 1W/1M/3M">Score</th>${WIN.slice(1).map(([k,l])=>`<th>${l}</th>`).join("")}<th title="Score minus SPY score">vs SPY</th><th>Above 50D</th><th>Above 200D</th><th class="l">Momentum</th><th title="Members in this filter">N</th><th title="${liqTitle}">Liq</th>${deltas}</tr>`;
+}
+function deltaCell(t, n){
+  const v=t["d"+n];
+  if (v==null || t.rank==null) return `<td class="sub">–</td>`;
+  const cls=v>0?"up":v<0?"down":"sub", txt=v>0?"+"+v:String(v);
+  return `<td class="${cls}" title="#${t.rank+v} → #${t.rank}">${txt}</td>`;
+}
+function themeRows(list){
+  if (!list.length) return `<tr><td class="l sub" colspan="${ncol}">None</td></tr>`;
+  return list.map(t=>`<tr tabindex="0" data-t="${esc(t.name)}" class="${t.name===st.theme?"on":""}">
+    <td class="l rank">${t.rank==null?"–":t.rank}</td><td class="l tname">${esc(t.name)}</td><td class="l">${spark(t.spark)}</td><td style="${heat(t.score,"score")}"><b>${fmt(t.score)}</b></td>
+    ${WIN.slice(1).map(([k])=>`<td style="${heat(t[k],k)}">${fmt(t[k])}</td>`).join("")}
+    <td class="${t.ex>=0?"up":"down"}">${fmt(t.ex)}</td><td>${breadth(t.b50)}</td><td>${breadth(t.b200)}</td>
+    <td class="l">${accel(t.acc)}</td><td>${t.n}</td><td class="${t.liq<D.min_liquid?"down":""}">${t.liq}</td>
+    ${LAGS.map(n=>deltaCell(t,n)).join("")}</tr>`).join("");
+}
+function bindBoard(sel){
+  const tb=$(sel+" tbody");
+  tb.onclick = e=>{ const r=e.target.closest("tr"); if(r && r.dataset.t){ st.theme = st.theme===r.dataset.t?null:r.dataset.t; render(); } };
+  tb.onkeydown = e=>{ if(e.key==="Enter") e.target.click(); };
+  $(sel+" thead").onclick = e=>{
+    const k=e.target.closest("th") && e.target.closest("th").dataset.k;
+    if(!k) return;
+    if(st.tsort===k) st.tdir=-st.tdir; else { st.tsort=k; st.tdir=-1; }
+    render();
+  };
+}
+function rotation(ranked){
+  const n=D.rotation_sessions, min=D.rotation_min, key="d"+n;
+  $("#rotinh").textContent = `In · up ${min}+ places`;
+  $("#rotouth").textContent = `Out · down ${min}+ places`;
+  const dates=D.hist && D.hist.dates || [];
+  let hint=`${winLabel()} rank over ${n} saved sessions. In / out means a move of ${min} or more places.`;
+  if (dates.length < n) hint += " Not enough saved sessions for this lookback.";
+  else hint += ` Compared with ${dates[dates.length-n]}.`;
+  $("#rothint").textContent = hint;
+  const li=t=>`<li><b>${esc(t.name)}</b> <span class="${t[key]>0?"up":"down"}">${t[key]>0?"+":""}${t[key]}</span> <span class="tag">#${t.rank+t[key]} → #${t.rank}</span></li>`;
+  const ups=ranked.filter(t=>t[key]!=null && t[key]>=min).sort((a,b)=>b[key]-a[key] || a.ord-b.ord);
+  const dns=ranked.filter(t=>t[key]!=null && t[key]<=-min).sort((a,b)=>a[key]-b[key] || a.ord-b.ord);
+  const known=ranked.some(t=>t[key]!=null);
+  $("#rotin").innerHTML = ups.length ? ups.map(li).join("") : `<li class="none tag">${known?"None":"–"}</li>`;
+  $("#rotout").innerHTML = dns.length ? dns.map(li).join("") : `<li class="none tag">${known?"None":"–"}</li>`;
+}
+function watchHint(watch){
+  const rule=`Liquid means last price at least $${D.liq_price} and 50-day average dollar volume at least $${D.liq_dvol/1e6}M. Ranked themes need ${D.min_liquid} or more.`;
+  $("#watchhint").textContent = watch.length
+    ? `${watch.length} theme${watch.length===1?"":"s"} below that line. Not ranked. ${rule}`
+    : `None for this filter. ${rule}`;
+  $("#watchwrap").hidden = !watch.length;
+}
 
 function render(){
   segs($("#win"),WIN,"win"); segs($("#exp"),EXP,"exp");
-  const T = compute();
-  if(st.theme && !T.find(t=>t.name===st.theme)) st.theme=null;
+  const {ranked, watch} = compute();
+  const all = ranked.concat(watch);
+  if(st.theme && !all.find(t=>t.name===st.theme)) st.theme=null;
+  const view = sortedView(ranked);
 
-  $("#themes thead").innerHTML = `<tr><th class="l">#</th><th class="l">Theme</th><th class="l">3M trend</th><th title="Blend of 1W/1M/3M">Score</th>${WIN.slice(1).map(([k,l])=>`<th>${l}</th>`).join("")}<th title="Score minus SPY score">vs SPY</th><th>Above 50D</th><th>Above 200D</th><th class="l">Momentum</th><th>N</th></tr>`;
-  $("#themes tbody").innerHTML = T.map((t,i)=>`<tr tabindex="0" data-t="${t.name}" class="${t.name===st.theme?"on":""}">
-    <td class="l rank">${i+1}</td><td class="l tname">${t.name}</td><td class="l">${spark(t.spark)}</td><td style="${heat(t.score,"score")}"><b>${fmt(t.score)}</b></td>
-    ${WIN.slice(1).map(([k])=>`<td style="${heat(t[k],k)}">${fmt(t[k])}</td>`).join("")}
-    <td class="${t.ex>=0?"up":"down"}">${fmt(t.ex)}</td><td>${breadth(t.b50)}</td><td>${breadth(t.b200)}</td>
-    <td class="l">${accel(t.acc)}</td><td>${t.n}</td></tr>`).join("");
-  $("#themes tbody").onclick = e=>{ const r=e.target.closest("tr"); if(r){ st.theme = st.theme===r.dataset.t?null:r.dataset.t; render(); } };
-  $("#themes tbody").onkeydown = e=>{ if(e.key==="Enter"){ e.target.click(); } };
+  $("#themes thead").innerHTML = themeHead(true);
+  $("#themes tbody").innerHTML = themeRows(view);
+  $("#watch thead").innerHTML = themeHead(false);
+  $("#watch tbody").innerHTML = themeRows(watch);
+  bindBoard("#themes"); bindBoard("#watch");
+  rotation(ranked); watchHint(watch);
 
-  // leaders / laggards
-  const pool = st.theme ? T.find(t=>t.name===st.theme).stocks : T.flatMap(t=>t.stocks);
-  $("#lltitle").textContent = st.theme ? st.theme : "All themes";
-  const ranked = pool.filter(s=>s.rs!=null).sort((a,b)=>b.rs-a.rs);
-  const li = s=>`<li><b>${s.ticker}</b>${s.company} <span class="${s.rs>=0?"up":"down"}">${fmt(s.rs)}</span>${st.theme?"":` <span class="tag">${s.theme}</span>`}</li>`;
+  // leaders / laggards — the open list is the ranked board, unless a theme is selected
+  const picked = st.theme ? all.find(t=>t.name===st.theme) : null;
+  const pool = picked ? picked.stocks : ranked.flatMap(t=>t.stocks);
+  $("#lltitle").textContent = st.theme ? st.theme : "All ranked themes";
+  const leaders = pool.filter(s=>s.rs!=null).sort((a,b)=>b.rs-a.rs);
+  const li = s=>`<li><b>${s.ticker}</b>${esc(s.company)} <span class="${s.rs>=0?"up":"down"}">${fmt(s.rs)}</span>${st.theme?"":` <span class="tag">${esc(s.theme)}</span>`}</li>`;
   const n = st.theme?3:5;
-  $("#lead").innerHTML = ranked.slice(0,n).map(li).join("");
-  $("#lag").innerHTML = ranked.slice(-n).reverse().map(li).join("");
+  $("#lead").innerHTML = leaders.slice(0,n).map(li).join("") || `<li class="tag">None</li>`;
+  $("#lag").innerHTML = leaders.slice(-n).reverse().map(li).join("") || `<li class="tag">None</li>`;
 
   // stock table
-  const names = T.map(t=>t.name).sort();
-  $("#tsel").innerHTML = `<option value="">All themes</option>`+names.map(n=>`<option ${n===st.theme?"selected":""}>${n}</option>`).join("");
+  const names = all.map(t=>t.name).sort();
+  $("#tsel").innerHTML = `<option value="">All ranked themes</option>`+names.map(n=>`<option ${n===st.theme?"selected":""}>${esc(n)}</option>`).join("");
   $("#tsel").onchange = e=>{ st.theme = e.target.value||null; render(); };
   const cols = [["ticker","Ticker","l"],["company","Company","l"],["subtheme","Sub-theme","l"],["spark","3M",""],["close","Last",""],["r1d","1D",""],["r1w","1W",""],["r1m","1M",""],["r3m","3M",""],["ytd","YTD",""],["rs","RS vs theme",""],["off_hi","From 52W high",""],["relvol","Rel vol",""],["a50","50D",""]];
   $("#stocks thead").innerHTML = "<tr>"+cols.map(([k,l,c])=>`<th class="${c}" data-k="${k}" aria-sort="${st.sort===k?(st.dir<0?"descending":"ascending"):"none"}">${l}${st.sort===k?(st.dir<0?" ↓":" ↑"):""}</th>`).join("")+"</tr>";
@@ -231,7 +349,7 @@ function render(){
   let rows = pool.filter(s=>!q || s.ticker.toLowerCase().includes(q) || s.company.toLowerCase().includes(q));
   rows = [...rows].sort((a,b)=>{ const x=a[st.sort], y=b[st.sort]; if(x==null) return 1; if(y==null) return -1; return (x>y?1:x<y?-1:0)*st.dir; });
   $("#stocks tbody").innerHTML = rows.map(s=>`<tr>
-    <td class="l"><b>${s.ticker}</b></td><td class="l">${s.company}${st.theme?"":`<div class="tag">${s.theme}</div>`}</td><td class="l sub">${s.subtheme}</td>
+    <td class="l"><b>${s.ticker}</b></td><td class="l">${esc(s.company)}${st.theme?"":`<div class="tag">${esc(s.theme)}</div>`}</td><td class="l sub">${esc(s.subtheme)}</td>
     <td>${spark(s.spark,64,18)}</td><td>${s.close.toFixed(2)}</td>
     ${["r1d","r1w","r1m","r3m","ytd"].map(k=>`<td style="${heat(s[k],k)}">${fmt(s[k])}</td>`).join("")}
     <td class="${s.rs>=0?"up":"down"}"><b>${fmt(s.rs)}</b></td><td>${fmt(s.off_hi)}</td>
@@ -242,7 +360,8 @@ function render(){
 $("#asof").textContent = `Close of ${new Date(D.as_of+"T12:00:00").toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric",year:"numeric"})}`;
 if(D.demo) $("#demo").innerHTML = `<div class="demo">Demo data. Run the nightly job for real prices.</div>`;
 $("#q").oninput = e=>{ st.q=e.target.value; render(); };
-$("#foot").textContent = `Themes are equal-weighted. Score blends 1W (${W.r1w*100}%), 1M (${W.r1m*100}%) and 3M (${W.r3m*100}%) returns. RS vs theme is a stock's score minus its theme's median score. Momentum compares the 1W return with the 1M pace. Updated ${D.generated}.`+(D.missing.length?` No data for: ${D.missing.join(", ")}.`:"");
+const _dates = D.hist && D.hist.dates || [];
+$("#foot").textContent = `Themes are equal-weighted. Score blends 1W (${W.r1w*100}%), 1M (${W.r1m*100}%) and 3M (${W.r3m*100}%) returns. RS vs theme is a stock's score minus its theme's median score. Momentum compares the 1W return with the 1M pace. A theme is ranked only with at least ${D.min_liquid} liquid members (last price at least $${D.liq_price}, 50-day average dollar volume at least $${D.liq_dvol/1e6}M); others sit under Watch and are not ranked. Δ is the change in that rank over 1, 5 and 20 saved sessions (positive = moved up)${_dates.length?`, ${_dates.length} prior sessions through ${_dates[_dates.length-1]}`:", no prior sessions saved"}. A dash means that session is not on disk. Updated ${D.generated}.`+(D.missing.length?` No data for: ${D.missing.join(", ")}.`:"");
 render();
 
 
