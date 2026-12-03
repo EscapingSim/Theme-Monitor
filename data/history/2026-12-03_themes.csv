@@ -1,635 +1,636 @@
 theme,ticker,close,r1d,r1w,r1m,r3m,ytd
-Genomics,ABSI,10.83,0.56,20.33,8.3,23.07,210.32
-Genomics,RXRX,3.49,1.6,32.64,-5.03,1.6,-14.55
-Genomics,CDNA,83.07,-4.53,9.5,-6.1,66.61,340.92
-Genomics,GH,167.53,-1.7,9.24,-4.27,4.03,64.02
-Genomics,MYGN,5.71,-3.22,3.25,-5.46,76.78,-7.15
-Genomics,NTRA,311.06,-4.14,3.23,-19.96,-5.07,35.78
-Genomics,VCYT,30.68,-0.16,18.27,-38.99,-31.32,-27.13
-Genomics,WGS,62.8,-0.16,31.24,-8.51,-28.14,-51.71
-Genomics,BEAM,28.32,1.94,18.84,7.56,-3.87,2.16
-Genomics,CRBU,0.34,-1.77,-1.2,-26.38,-78.48,-78.75
-Genomics,CRSP,47.49,1.17,11.58,-5.0,-15.93,-9.44
-Genomics,NTLA,11.61,1.04,12.66,-2.07,-8.4,29.2
-Genomics,PRME,4.91,-0.41,21.53,7.91,32.35,41.5
-Genomics,RGNX,8.33,-2.12,2.08,9.17,-9.46,-42.15
-Genomics,SRPT,15.07,1.62,0.74,-18.72,-34.45,-29.97
-Genomics,TEM,63.21,0.11,15.47,-18.75,-2.24,7.04
-Genomics,ALNY,175.13,6.36,6.31,9.53,-33.79,-55.96
-Genomics,ARWR,52.37,-4.17,5.61,-12.03,-39.45,-21.12
-Genomics,IONS,29.99,2.76,0.08,-25.82,-48.42,-62.1
-Genomics,MRNA,240.67,-4.75,8.98,5.35,61.66,716.11
-Genomics,WVE,3.39,4.78,11.68,-5.17,-27.77,-80.03
-Genomics,ILMN,217.15,0.75,8.36,-8.84,-2.03,65.56
-Genomics,PACB,1.78,4.39,12.97,-26.84,37.31,-4.55
-Genomics,TXG,60.38,-2.8,8.44,-7.52,-4.49,270.2
-Genomics,DNA,8.28,4.28,15.48,-23.05,19.14,-0.36
-Genomics,VRTX,531.84,-1.49,-5.72,0.2,-4.68,17.31
-Genomics,QGEN,49.01,0.03,-1.02,-2.73,11.73,8.97
+Genomics,ABSI,10.61,-1.49,17.89,6.1,20.57,204.01
+Genomics,RXRX,3.49,1.45,32.45,-5.16,1.45,-14.67
+Genomics,CDNA,84.71,-2.64,11.67,-4.25,69.9,349.63
+Genomics,GH,167.09,-1.95,8.95,-4.52,3.76,63.59
+Genomics,MYGN,5.56,-5.76,0.54,-7.95,72.14,-9.59
+Genomics,NTRA,304.78,-6.07,1.14,-21.58,-6.99,33.04
+Genomics,VCYT,30.65,-0.26,18.16,-39.05,-31.39,-27.2
+Genomics,WGS,62.62,-0.45,30.87,-8.77,-28.34,-51.85
+Genomics,BEAM,28.51,2.63,19.64,8.28,-3.22,2.85
+Genomics,CRBU,0.33,-2.88,-2.31,-27.21,-78.72,-78.99
+Genomics,CRSP,47.27,0.7,11.07,-5.44,-16.32,-9.86
+Genomics,NTLA,11.52,0.22,11.74,-2.87,-9.15,28.14
+Genomics,PRME,4.84,-1.83,19.8,6.37,30.46,39.48
+Genomics,RGNX,7.97,-6.35,-2.33,4.46,-13.37,-44.65
+Genomics,SRPT,15.46,4.25,3.34,-16.61,-32.75,-28.16
+Genomics,TEM,64.11,1.54,17.12,-17.6,-0.85,8.57
+Genomics,ALNY,176.94,7.46,7.41,10.66,-33.1,-55.5
+Genomics,ARWR,52.57,-3.81,6.01,-11.69,-39.22,-20.82
+Genomics,IONS,30.16,3.36,0.67,-25.38,-48.12,-61.88
+Genomics,MRNA,245.96,-2.66,11.37,7.67,65.22,734.05
+Genomics,WVE,3.37,4.01,10.86,-5.87,-28.3,-80.18
+Genomics,ILMN,217.69,1.0,8.63,-8.61,-1.79,65.97
+Genomics,PACB,1.76,2.92,11.39,-27.87,35.38,-5.88
+Genomics,TXG,59.69,-3.91,7.2,-8.58,-5.58,265.97
+Genomics,DNA,8.13,2.39,13.39,-24.44,16.98,-2.17
+Genomics,VRTX,532.75,-1.32,-5.56,0.37,-4.52,17.51
+Genomics,QGEN,49.16,0.35,-0.71,-2.42,12.08,9.32
 Genomics,TECH,72.99,0.0,0.25,0.44,0.95,24.11
-Genomics,TMO,695.18,-1.04,1.41,-0.45,12.41,19.97
-Genomics,TWST,117.0,-0.97,8.26,-16.61,-9.1,268.85
-Cyber Security,AKAM,102.2,7.61,15.27,18.11,-4.04,17.13
-Cyber Security,FFIV,392.39,18.29,23.76,18.49,0.06,53.72
-Cyber Security,RDWR,40.63,7.63,12.18,20.92,42.41,68.66
-Cyber Security,NET,380.1,15.19,34.17,38.92,33.6,92.8
-Cyber Security,NTSK,36.48,28.81,37.97,67.03,154.39,107.98
-Cyber Security,ZS,305.51,15.31,32.34,35.73,71.83,35.83
-Cyber Security,GEN,31.08,-1.16,3.03,4.63,-0.78,14.33
-Cyber Security,CVLT,175.1,7.9,11.43,8.77,27.7,39.68
-Cyber Security,RBRK,118.75,16.41,9.98,1.92,28.88,55.27
-Cyber Security,VRNS,49.65,0.92,0.46,1.4,6.74,51.36
-Cyber Security,CLBT,11.84,-2.11,-0.63,-3.39,-0.88,-34.36
-Cyber Security,BB,10.81,1.74,27.24,32.05,40.45,185.36
-Cyber Security,CRWD,273.9,14.48,30.86,11.94,27.41,133.72
-Cyber Security,S,26.89,4.9,11.6,16.33,35.78,79.23
-Cyber Security,OKTA,234.84,11.65,16.39,23.81,37.8,171.58
-Cyber Security,OSPN,25.18,4.35,7.65,2.99,50.24,96.11
-Cyber Security,SAIL,26.73,14.52,16.88,40.76,37.85,32.13
-Cyber Security,CHKP,173.25,6.44,5.79,21.77,26.08,-6.63
-Cyber Security,FTNT,166.93,12.91,23.69,30.3,6.76,110.21
-Cyber Security,PANW,469.29,15.99,31.77,34.0,41.38,154.77
-Cyber Security,QLYS,240.12,13.67,22.28,14.04,37.73,80.68
-Cyber Security,RPD,18.35,4.11,15.22,23.69,60.03,20.76
-Cyber Security,TENB,55.74,11.72,21.96,18.51,61.6,136.87
-Blockchain / Decentralized Finance,MSTR,69.81,-16.86,-12.69,-48.53,-51.79,-54.06
-Blockchain / Decentralized Finance,ETOR,18.49,-3.9,-5.95,-18.11,-43.54,-47.37
-Blockchain / Decentralized Finance,GLXY,11.69,-6.03,1.12,-30.54,-55.89,-47.72
-Blockchain / Decentralized Finance,HOOD,72.48,-3.9,10.19,-15.41,-41.89,-35.92
-Blockchain / Decentralized Finance,BMNR,13.22,-5.84,-1.64,-35.61,-50.02,-51.31
-Blockchain / Decentralized Finance,SBET,4.57,-7.11,-1.3,-30.65,-49.11,-48.88
-Blockchain / Decentralized Finance,BKKT,2.05,-15.5,-5.76,-56.21,-75.6,-79.63
-Blockchain / Decentralized Finance,BLSH,17.8,-10.58,-9.44,-22.5,-50.87,-53.01
-Blockchain / Decentralized Finance,COIN,96.73,-10.52,-6.74,-33.5,-49.8,-57.23
-Blockchain / Decentralized Finance,GEMI,1.42,-5.0,1.42,-47.61,-70.56,-85.64
-Blockchain / Decentralized Finance,BTDR,3.79,-7.68,24.1,-45.3,-68.22,-66.24
-Blockchain / Decentralized Finance,CIFR,7.42,5.4,34.66,-8.62,-57.28,-49.73
-Blockchain / Decentralized Finance,CLSK,5.63,-3.13,8.65,-30.95,-55.26,-44.39
-Blockchain / Decentralized Finance,CORZ,12.83,-0.62,18.58,-9.9,-28.32,-11.88
-Blockchain / Decentralized Finance,HUT,65.61,-3.51,34.35,2.91,-25.53,42.81
-Blockchain / Decentralized Finance,IREN,16.65,2.37,29.53,-31.95,-60.04,-55.93
-Blockchain / Decentralized Finance,MARA,5.86,-8.29,8.12,-18.16,-49.48,-34.74
-Blockchain / Decentralized Finance,RIOT,20.29,-2.03,21.86,44.72,-4.02,60.14
-Blockchain / Decentralized Finance,WULF,12.98,-0.6,29.43,3.6,-20.02,12.98
-Blockchain / Decentralized Finance,CRCL,45.29,-10.11,-6.16,-39.78,-56.12,-42.88
-Blockchain / Decentralized Finance,FIGR,26.17,-4.84,0.81,18.42,-27.73,-35.92
-Blockchain / Decentralized Finance,EXOD,3.66,0.12,3.51,-24.29,-49.8,-75.22
-Fintech / Digital Payments,BILL,61.97,0.09,0.69,24.4,21.85,13.63
-Fintech / Digital Payments,CPAY,462.54,-0.09,1.81,13.76,10.21,53.7
-Fintech / Digital Payments,AFRM,64.17,-3.94,6.03,-10.84,-13.63,-13.78
-Fintech / Digital Payments,KLAR,14.78,0.24,10.83,11.84,2.67,-48.86
-Fintech / Digital Payments,MQ,16.58,-2.1,-3.91,-6.83,-2.33,-12.71
-Fintech / Digital Payments,FLYW,23.19,-1.67,-0.28,21.12,24.04,63.81
-Fintech / Digital Payments,PAYO,7.22,0.07,0.35,0.77,0.49,28.38
-Fintech / Digital Payments,RELY,22.81,-2.27,5.21,-10.13,-15.27,65.29
-Fintech / Digital Payments,HOOD,72.48,-3.9,10.19,-15.41,-41.89,-35.92
-Fintech / Digital Payments,FIGR,26.17,-4.84,0.81,18.42,-27.73,-35.92
-Fintech / Digital Payments,PGY,15.03,-2.47,5.03,-15.56,-34.34,-28.09
-Fintech / Digital Payments,UPST,16.8,-1.47,-2.67,-21.39,-41.09,-61.58
-Fintech / Digital Payments,FOUR,42.9,-2.96,-1.56,3.4,-2.92,-31.87
-Fintech / Digital Payments,GPN,95.11,-0.24,-0.96,-2.95,3.64,22.88
-Fintech / Digital Payments,PYPL,58.01,-1.66,0.35,-0.34,2.09,-0.63
-Fintech / Digital Payments,STNE,7.36,-5.58,-4.73,-0.47,-28.73,-50.27
-Fintech / Digital Payments,TOST,35.13,0.14,4.21,4.77,3.54,-1.07
-Fintech / Digital Payments,XYZ,77.21,-3.25,1.47,1.6,-7.38,18.63
-Fintech / Digital Payments,CHYM,35.4,1.59,7.19,25.55,5.22,40.66
-Fintech / Digital Payments,DAVE,240.8,-4.38,2.27,-23.49,-38.39,8.76
-Fintech / Digital Payments,NU,12.14,-2.92,-1.82,4.52,-22.61,-27.51
-Fintech / Digital Payments,SOFI,13.5,-2.02,3.3,-19.49,-27.06,-48.43
-Fintech / Digital Payments,MA,663.28,-1.33,0.5,2.49,13.24,16.19
-Fintech / Digital Payments,V,428.78,-1.0,1.03,1.99,13.21,22.26
-Cloud Computing,NET,380.1,15.19,34.17,38.92,33.6,92.8
-Cloud Computing,TWLO,195.2,0.56,7.97,-8.69,-18.83,37.23
-Cloud Computing,MDB,262.08,-3.25,-16.41,-21.85,-31.83,-37.55
-Cloud Computing,SNOW,287.92,-3.63,7.54,-2.41,-19.23,31.25
-Cloud Computing,FROG,120.18,3.01,14.62,35.81,32.63,92.4
-Cloud Computing,GTLB,54.24,0.98,20.07,3.56,9.99,44.51
-Cloud Computing,TEAM,140.87,-2.69,-2.44,-26.27,-27.64,-13.12
-Cloud Computing,FSLY,19.08,7.92,21.22,-9.44,-9.66,87.43
-Cloud Computing,AMZN,258.46,-1.53,5.74,3.1,-0.17,11.97
-Cloud Computing,DOCN,84.86,2.32,18.32,-6.23,-22.43,76.35
-Cloud Computing,GOOGL,291.18,-0.15,6.62,3.98,-14.98,-6.97
-Cloud Computing,MSFT,467.75,-1.84,-4.53,-10.22,-8.31,-3.28
-Cloud Computing,ORCL,108.99,1.67,4.91,-13.63,-29.25,-44.08
-Cloud Computing,CRWV,55.58,6.66,30.56,3.42,-34.27,-22.39
-Cloud Computing,NBIS,114.95,12.34,35.25,-24.2,-45.43,37.33
-Cloud Computing,DDOG,195.75,4.12,23.7,-11.23,-8.85,43.94
-Cloud Computing,DT,50.39,1.78,6.38,7.14,-4.49,16.27
-Cloud Computing,ESTC,81.5,1.28,-1.74,-9.91,-15.22,8.03
-Cloud Computing,CRM,180.37,-6.24,-8.54,-18.83,-31.79,-31.91
-Cloud Computing,HUBS,191.02,-5.33,-9.13,-15.54,-25.12,-52.4
-Cloud Computing,NOW,87.94,-2.33,-4.58,-19.44,-39.6,-42.59
-Cloud Computing,PCOR,81.11,0.52,8.78,28.4,33.87,11.51
-Cloud Computing,VEEV,269.1,-1.14,-1.03,-11.25,-5.37,20.55
-Cloud Computing,WDAY,170.45,-3.24,-5.54,-13.89,-17.63,-20.64
-Robotics & Automation,AUR,4.04,0.25,8.02,-5.39,-36.08,5.21
-Robotics & Automation,MBLY,5.08,4.74,13.14,-9.12,-38.94,-51.34
-Robotics & Automation,SERV,2.53,-2.21,10.6,-2.96,-47.56,-75.6
-Robotics & Automation,TSLA,427.63,0.72,12.49,7.31,13.62,-4.91
-Robotics & Automation,EMR,171.04,1.93,8.79,2.8,13.87,28.88
-Robotics & Automation,ROK,406.92,1.58,5.72,-8.84,-4.99,4.59
-Robotics & Automation,TER,255.16,5.88,20.28,-5.27,-24.64,31.83
-Robotics & Automation,CGNX,51.81,1.51,10.45,-10.84,-14.77,44.0
-Robotics & Automation,NOVT,128.3,2.52,17.14,-13.01,-12.86,7.83
-Robotics & Automation,RRX,171.75,3.35,7.01,-4.55,5.62,22.4
-Robotics & Automation,AMBA,38.06,0.77,6.67,-38.61,-39.95,-46.27
-Robotics & Automation,OUST,33.87,1.74,31.43,16.87,-5.47,56.52
-Robotics & Automation,PATH,11.5,-3.36,-7.41,-12.41,-36.88,-29.84
-Robotics & Automation,ISRG,414.52,-1.42,-2.96,-5.95,12.08,-26.81
-Robotics & Automation,PRCT,27.69,4.31,12.22,37.31,29.6,-11.97
-Robotics & Automation,SYM,40.97,-3.69,7.76,9.2,-1.51,-31.14
-Robotics & Automation,ZBRA,326.99,-0.74,2.71,-0.76,-8.53,34.66
-Quantum Computing,QBTS,10.82,15.35,54.57,4.34,-35.67,-58.62
-Quantum Computing,GOOGL,291.18,-0.15,6.62,3.98,-14.98,-6.97
-Quantum Computing,IBM,273.47,8.24,12.32,9.37,16.51,-7.68
-Quantum Computing,QUBT,6.32,13.87,37.69,-1.71,-20.6,-38.4
-Quantum Computing,ARQQ,28.29,51.08,155.09,88.6,37.2,29.3
-Quantum Computing,LAES,3.77,25.08,251.87,174.82,56.87,-0.4
-Quantum Computing,RGTI,12.1,16.78,54.12,9.14,-20.3,-45.38
-Quantum Computing,IONQ,34.97,21.47,48.56,16.61,-10.38,-22.06
-Space,BKSY,17.64,-1.84,10.46,1.15,-14.49,-5.92
-Space,PL,12.51,3.9,17.91,-7.4,-31.83,-36.56
-Space,SPIR,8.75,0.66,20.32,0.54,-26.37,16.63
-Space,FLY,23.12,4.29,27.45,35.88,9.78,3.35
-Space,RKLB,60.78,3.79,29.26,11.67,-4.75,-12.87
-Space,LUNR,11.51,2.09,25.88,9.78,-21.73,-29.11
-Space,ASTS,31.01,2.92,19.18,-16.53,-50.09,-57.3
-Space,GILT,5.43,0.28,13.47,-26.26,-47.23,-58.0
-Space,GSAT,86.69,-0.31,0.95,3.49,5.75,42.02
-Space,IRDM,46.61,1.66,8.5,6.25,-0.72,168.18
-Space,VSAT,76.86,5.1,25.98,2.15,7.17,123.04
-Space,KRMN,34.23,8.2,16.96,-13.36,-15.52,-53.21
-Space,RDW,7.43,4.58,26.06,-8.56,-28.4,-2.3
-Space,VOYG,22.5,7.73,22.98,-9.36,-31.14,-13.91
-Space,SPCE,1.32,4.76,21.1,-47.2,-55.41,-58.88
-Defense Tech / Drones,ESLT,735.4,2.56,11.08,-2.8,4.87,27.3
-Defense Tech / Drones,MRCY,88.5,3.59,21.11,10.18,4.47,21.21
-Defense Tech / Drones,BBAI,2.05,-0.45,28.97,-18.94,-31.18,-62.02
-Defense Tech / Drones,PLTR,182.9,-0.51,11.8,4.28,0.2,2.9
-Defense Tech / Drones,AIRO,3.47,-1.14,6.77,-37.02,-50.99,-57.58
-Defense Tech / Drones,AVAV,109.11,5.21,19.42,-11.67,-25.88,-54.89
-Defense Tech / Drones,DPRO,2.79,1.64,30.14,-15.86,-56.69,-59.7
-Defense Tech / Drones,KTOS,32.69,4.36,12.94,-20.24,-32.03,-56.93
-Defense Tech / Drones,ONDS,4.48,2.75,14.87,-22.63,-41.28,-54.1
-Defense Tech / Drones,RCAT,2.62,6.5,48.86,-41.26,-69.32,-66.96
-Defense Tech / Drones,UMAC,13.96,9.49,53.91,-4.51,-43.04,9.58
-Defense Tech / Drones,KRMN,34.23,8.2,16.96,-13.36,-15.52,-53.21
-Defense Tech / Drones,LHX,269.25,1.05,2.81,-3.03,2.71,-8.28
-Defense Tech / Drones,LMT,621.52,2.45,3.72,-2.74,16.62,28.5
-Defense Tech / Drones,NOC,585.22,3.47,5.29,6.34,10.79,2.63
-Defense Tech / Drones,RTX,205.52,0.87,4.76,0.84,1.68,12.06
-Nuclear / Uranium,CW,484.03,0.99,8.27,-2.76,-14.89,-12.2
-Nuclear / Uranium,MIR,19.77,5.22,14.61,3.78,17.96,-15.58
-Nuclear / Uranium,ASPI,2.47,1.65,90.0,36.46,-36.67,-53.83
-Nuclear / Uranium,LEU,92.27,4.5,10.91,-3.55,-45.87,-61.99
-Nuclear / Uranium,LTBR,3.64,1.11,15.19,-23.85,-51.34,-71.2
-Nuclear / Uranium,CEG,266.33,1.99,13.19,1.11,-6.57,-24.61
-Nuclear / Uranium,TLN,399.26,3.5,13.55,11.75,30.68,6.51
-Nuclear / Uranium,VST,135.46,0.98,11.65,-2.96,-6.08,-16.04
-Nuclear / Uranium,BWXT,132.6,4.66,16.77,0.59,-17.26,-23.28
-Nuclear / Uranium,GEV,853.36,4.16,19.35,-7.06,-9.39,30.57
-Nuclear / Uranium,NNE,9.98,0.15,12.76,-12.64,-43.43,-58.41
-Nuclear / Uranium,OKLO,23.15,2.07,18.9,-1.45,-41.89,-67.74
-Nuclear / Uranium,SMR,3.92,2.21,20.77,-26.91,-59.74,-72.3
-Nuclear / Uranium,CCJ,67.98,1.13,10.45,-6.31,-32.44,-25.7
-Nuclear / Uranium,DNN,2.05,-0.49,14.53,-2.38,-39.88,-22.93
-Nuclear / Uranium,EU,0.55,-7.47,7.04,-20.88,-56.67,-77.99
-Nuclear / Uranium,NXE,7.62,-0.59,9.55,-4.21,-28.54,-17.12
-Nuclear / Uranium,UEC,6.45,1.02,13.27,-14.75,-44.01,-44.82
-Nuclear / Uranium,URG,0.51,2.01,8.52,-30.13,-63.57,-63.31
-Nuclear / Uranium,UUUU,6.31,-2.02,21.12,-12.84,-56.03,-56.6
-Nuclear / Uranium,UROY,2.62,0.58,15.2,-18.79,-41.1,-26.13
-Smart Grid / Electrification,BE,230.99,2.3,51.08,7.93,-1.94,165.84
-Smart Grid / Electrification,GNRC,235.5,2.42,15.45,12.53,28.67,72.69
-Smart Grid / Electrification,WCC,336.12,2.31,14.98,-4.41,-0.66,37.39
-Smart Grid / Electrification,AMSC,27.24,4.77,28.31,-1.59,-6.1,-5.35
-Smart Grid / Electrification,ETN,358.61,1.85,12.84,-8.45,-9.7,12.59
-Smart Grid / Electrification,HUBB,455.35,1.47,6.21,1.35,-1.04,2.53
-Smart Grid / Electrification,NVT,119.81,2.79,15.52,-7.31,-21.22,17.5
-Smart Grid / Electrification,POWL,185.56,1.96,19.69,13.6,5.94,74.63
-Smart Grid / Electrification,VRT,208.1,2.53,20.03,-11.81,-22.59,28.45
-Smart Grid / Electrification,EME,699.59,1.83,11.27,-1.11,-5.63,14.35
-Smart Grid / Electrification,MTZ,196.94,3.45,27.74,-0.59,-15.21,-9.4
-Smart Grid / Electrification,MYRG,311.15,2.66,19.16,6.71,9.52,42.4
-Smart Grid / Electrification,PRIM,71.78,1.59,28.66,-9.79,-2.46,-42.18
-Smart Grid / Electrification,PWR,694.97,2.24,22.9,5.78,12.08,64.66
-Smart Grid / Electrification,ITRI,104.89,1.49,4.04,6.79,9.77,12.95
-Smart Grid / Electrification,GEV,853.36,4.16,19.35,-7.06,-9.39,30.57
-Smart Grid / Electrification,EOSE,1.9,8.57,49.6,-0.01,-45.72,-83.42
-Smart Grid / Electrification,FLNC,5.71,-2.56,20.97,3.81,-44.02,-71.13
-Clean Energy / Solar,BE,230.99,2.3,51.08,7.93,-1.94,165.84
-Clean Energy / Solar,PLUG,1.27,4.03,18.62,-9.99,-39.85,-35.57
-Clean Energy / Solar,ORA,93.07,5.52,10.01,-1.19,-10.67,-15.75
-Clean Energy / Solar,ENPH,22.55,0.6,8.12,-25.86,-37.88,-29.63
-Clean Energy / Solar,SEDG,21.42,-0.44,8.76,-34.84,-36.61,-25.74
-Clean Energy / Solar,BEP,34.68,0.49,13.89,14.45,11.51,28.58
-Clean Energy / Solar,CWEN,33.21,3.17,10.11,-3.54,5.53,-0.15
-Clean Energy / Solar,NEE,87.55,0.09,2.51,3.82,4.15,9.06
-Clean Energy / Solar,RUN,7.23,-1.0,4.73,-16.74,-19.07,-60.72
-Clean Energy / Solar,SHLS,7.55,-1.05,6.41,-10.8,7.47,-11.12
-Clean Energy / Solar,CSIQ,4.61,-16.12,-15.5,-54.41,-65.96,-80.63
-Clean Energy / Solar,FSLR,153.08,0.83,3.52,-17.65,-26.2,-41.4
-Clean Energy / Solar,JKS,7.71,1.85,2.53,-24.11,-36.75,-70.13
-Clean Energy / Solar,FLNC,5.71,-2.56,20.97,3.81,-44.02,-71.13
-Clean Energy / Solar,ARRY,4.41,-1.34,6.01,-4.96,-2.86,-52.17
-Clean Energy / Solar,NXT,76.84,-0.41,11.38,-19.98,-7.98,-11.79
-EV / Batteries / Lithium,ENVX,1.25,-1.95,9.61,-57.31,-62.76,-82.83
-EV / Batteries / Lithium,CHPT,8.33,-5.98,-5.02,-22.8,-8.26,25.45
-EV / Batteries / Lithium,EVGO,1.56,0.0,3.31,-14.75,8.33,-46.39
-EV / Batteries / Lithium,LCID,2.86,2.33,11.52,-5.46,-37.93,-72.99
-EV / Batteries / Lithium,LI,11.65,-0.98,-1.89,4.06,-3.36,-31.16
-EV / Batteries / Lithium,NIO,2.48,-1.59,-7.81,-22.26,-35.75,-51.37
-EV / Batteries / Lithium,RIVN,12.26,-0.2,4.65,-7.79,-22.97,-37.82
-EV / Batteries / Lithium,TSLA,427.63,0.72,12.49,7.31,13.62,-4.91
-EV / Batteries / Lithium,XPEV,8.19,-1.62,-8.84,-15.25,-26.44,-59.59
-EV / Batteries / Lithium,ALB,85.26,1.85,4.61,-5.47,-35.49,-39.72
-EV / Batteries / Lithium,LAC,1.3,-2.61,1.16,-30.59,-56.06,-70.07
-EV / Batteries / Lithium,SGML,4.56,-3.8,14.57,-17.62,-64.29,-65.43
-EV / Batteries / Lithium,SQM,48.42,0.35,1.21,-9.85,-39.31,-29.62
-EV / Batteries / Lithium,MP,40.92,0.53,15.91,8.15,-23.92,-19.01
-EV / Batteries / Lithium,QS,3.48,9.44,18.37,-15.53,-36.14,-66.6
-EV / Batteries / Lithium,SLDP,1.83,8.47,30.56,-9.96,-26.3,-56.99
-Obesity / GLP-1,MDGL,456.3,2.18,6.18,15.13,-15.91,-21.64
-Obesity / GLP-1,LLY,1384.77,-1.83,-0.54,-1.75,19.42,28.85
-Obesity / GLP-1,NVO,41.74,1.27,1.87,3.84,-12.16,-17.97
-Obesity / GLP-1,ALT,1.82,6.3,25.36,-10.9,-43.72,-49.65
-Obesity / GLP-1,AMGN,476.76,-1.17,1.6,3.36,7.35,45.66
-Obesity / GLP-1,GPCR,20.47,2.45,13.72,0.59,-56.76,-70.57
-Obesity / GLP-1,VKTX,35.03,1.16,11.63,34.27,3.09,-0.43
-Obesity / GLP-1,RYTM,119.96,-0.01,0.5,38.78,14.37,12.07
-Obesity / GLP-1,HIMS,15.03,-0.82,2.63,-41.5,-45.96,-53.7
-Video Games / Esports,U,50.99,-3.89,5.71,25.98,21.19,15.45
-Video Games / Esports,CRSR,12.19,-2.52,3.18,-1.02,-4.58,105.13
-Video Games / Esports,LOGI,98.92,-0.08,-2.23,6.54,-2.74,-1.3
-Video Games / Esports,SONY,26.42,-2.45,-7.25,4.08,5.87,3.22
-Video Games / Esports,RBLX,57.63,-0.59,3.59,26.79,38.82,-28.88
-Video Games / Esports,NTES,103.12,-1.81,-1.09,-11.28,-11.9,-25.07
-Video Games / Esports,PLTK,2.05,-8.07,-13.87,1.99,-8.48,-48.1
-Video Games / Esports,SE,70.06,0.19,4.75,-8.75,-38.06,-45.09
-Video Games / Esports,TTWO,231.89,-3.5,2.0,18.92,8.29,-9.43
-Water,FELE,102.27,0.46,4.02,1.3,3.02,7.06
-Water,MWA,23.83,0.82,-1.3,1.12,-0.27,0.06
-Water,PNR,70.69,0.74,-3.0,1.38,17.78,-32.12
-Water,WMS,120.36,1.11,-0.54,-11.5,-10.73,-16.9
-Water,WTS,372.05,1.6,4.16,3.25,4.65,34.79
-Water,ZWS,46.63,0.2,1.16,5.7,-2.07,0.31
-Water,BMI,162.51,-0.63,-3.87,6.5,19.47,-6.83
-Water,ECL,312.65,0.72,1.22,2.62,12.07,19.1
-Water,ERII,7.38,0.2,8.3,2.86,-3.59,-45.33
-Water,VLTO,119.14,-0.76,-0.87,2.42,21.72,19.4
-Water,XYL,99.62,1.51,3.32,3.48,-7.67,-26.85
-Water,AWK,154.4,0.67,1.02,5.45,9.59,18.31
-Water,AWR,88.89,-0.18,-0.04,2.33,-0.85,22.64
-Water,CWT,49.91,0.08,-1.07,1.63,-1.23,15.19
-AI Compute & Foundry,AVGO,339.71,-0.19,12.91,2.28,-4.89,-1.85
-AI Compute & Foundry,MRVL,162.09,5.31,23.8,-5.75,-22.38,90.74
-AI Compute & Foundry,TSM,375.16,1.23,9.59,-7.32,-10.04,23.45
-AI Compute & Foundry,INTC,62.05,2.56,13.92,2.48,-32.31,68.16
-AI Compute & Foundry,AMD,482.4,5.38,18.81,-0.31,5.75,125.25
-AI Compute & Foundry,NVDA,150.15,-1.03,0.57,-27.35,-34.27,-19.49
-AI Compute & Foundry,CLS,234.13,1.85,21.98,-9.93,-24.43,-20.8
-AI Compute & Foundry,DELL,379.85,6.35,27.87,-6.99,-26.44,201.75
-AI Compute & Foundry,SMCI,26.02,1.74,11.65,-17.09,-31.28,-11.09
-Data Center Physical Layer,APLD,16.16,2.96,31.45,-9.29,-37.65,-34.12
-Data Center Physical Layer,DY,195.11,-0.52,9.83,-14.5,-33.99,-42.26
-Data Center Physical Layer,FIX,1262.69,1.54,14.83,-1.75,-20.09,35.29
-Data Center Physical Layer,IESC,209.68,2.33,21.92,3.1,-33.46,7.8
-Data Center Physical Layer,PWR,694.97,2.24,22.9,5.78,12.08,64.66
-Data Center Physical Layer,MOD,149.6,4.56,9.72,19.25,-19.84,12.05
-Data Center Physical Layer,TT,434.51,1.45,7.69,4.09,-2.4,11.64
-Data Center Physical Layer,DLR,171.38,0.07,2.97,-4.92,-8.74,10.77
-Data Center Physical Layer,EQIX,1020.96,1.07,4.37,0.65,-1.91,33.26
-Data Center Physical Layer,IRM,107.51,0.24,3.32,-7.87,-6.5,29.61
-Data Center Physical Layer,APH,83.27,1.72,13.94,-1.09,1.46,23.24
-Data Center Physical Layer,BE,230.99,2.3,51.08,7.93,-1.94,165.84
-Data Center Physical Layer,ETN,358.61,1.85,12.84,-8.45,-9.7,12.59
-Data Center Physical Layer,NVT,119.81,2.79,15.52,-7.31,-21.22,17.5
-Data Center Physical Layer,VRT,208.1,2.53,20.03,-11.81,-22.59,28.45
-AI in Healthcare,RXRX,3.49,1.6,32.64,-5.03,1.6,-14.55
-AI in Healthcare,SDGR,25.84,-10.31,5.99,-4.93,24.77,44.52
-AI in Healthcare,BFLY,6.14,1.24,11.75,-4.14,-15.84,61.45
-AI in Healthcare,CERT,11.42,-2.97,5.84,5.06,40.47,29.63
-AI in Healthcare,HTFL,45.77,1.28,-0.76,-15.86,-7.93,57.02
-AI in Healthcare,IRTC,97.71,-1.53,-0.91,-22.68,-20.84,-44.94
-AI in Healthcare,HNGE,116.23,-1.82,6.57,-0.52,28.06,150.23
-AI in Healthcare,TEM,63.21,0.11,15.47,-18.75,-2.24,7.04
-Medtech / Devices,BSX,44.26,0.37,-1.92,1.74,-5.74,-53.59
-Medtech / Devices,EW,104.76,-0.14,-1.5,10.05,16.69,22.89
-Medtech / Devices,DXCM,72.64,-14.63,-14.38,-12.45,-19.03,9.45
-Medtech / Devices,PODD,132.58,-1.63,-7.08,-14.39,-11.95,-53.36
-Medtech / Devices,TNDM,16.4,-2.35,-14.88,-7.11,-19.75,-25.41
-Medtech / Devices,MDT,92.91,-1.74,-3.28,-6.04,-0.2,-3.28
-Medtech / Devices,PEN,322.3,-0.12,-0.39,0.71,0.36,3.66
-Medtech / Devices,GMED,73.37,-0.15,1.65,-7.8,-6.08,-15.97
-Medtech / Devices,SYK,311.61,-1.38,-6.39,0.34,1.18,-11.34
-Medtech / Devices,INSP,56.77,-0.3,2.55,-8.29,-8.64,-38.45
-Medtech / Devices,ISRG,414.52,-1.42,-2.96,-5.95,12.08,-26.81
-Medtech / Devices,TMDX,95.48,-0.96,1.19,41.79,9.77,-21.51
-Aging Population,SCI,73.12,0.27,-0.28,-2.67,-11.66,-6.21
-Aging Population,ALHC,6.74,5.9,1.89,-8.86,-50.28,-65.9
-Aging Population,HUM,434.25,0.47,6.82,3.92,6.82,69.54
-Aging Population,BKD,9.41,-1.31,3.01,-9.21,-21.15,-12.74
-Aging Population,VTR,88.24,-0.06,1.01,1.38,-4.2,14.03
-Aging Population,WELL,247.91,1.09,0.7,2.79,2.82,33.57
-Aging Population,ENSG,186.68,-0.3,2.57,2.45,8.48,7.16
-Oil & Gas – E&P / Integrated,APA,46.33,-3.52,1.87,-3.01,4.87,89.41
-Oil & Gas – E&P / Integrated,CHRD,130.14,-0.26,-2.08,-9.52,-12.07,40.39
-Oil & Gas – E&P / Integrated,COP,138.39,-1.63,2.5,-4.16,1.97,47.84
-Oil & Gas – E&P / Integrated,DVN,43.87,-2.0,3.33,-7.89,-10.09,19.75
-Oil & Gas – E&P / Integrated,EOG,151.54,-1.23,2.18,-2.34,3.82,44.31
-Oil & Gas – E&P / Integrated,FANG,183.94,-2.04,2.1,-4.37,-9.36,22.36
-Oil & Gas – E&P / Integrated,MTDR,49.16,-2.6,2.54,-9.48,-17.68,15.83
-Oil & Gas – E&P / Integrated,MUR,31.71,-4.83,-2.61,-19.64,-15.03,1.47
-Oil & Gas – E&P / Integrated,OVV,62.96,-1.47,3.18,-5.22,-4.48,60.65
-Oil & Gas – E&P / Integrated,OXY,55.36,-1.28,2.61,-8.39,-8.66,34.63
-Oil & Gas – E&P / Integrated,PR,22.06,-2.17,3.47,-8.08,-7.08,57.24
-Oil & Gas – E&P / Integrated,CVX,213.81,-0.86,1.36,-5.09,1.18,40.29
-Oil & Gas – E&P / Integrated,XOM,162.61,-0.28,2.87,-8.37,0.25,35.13
-Oilfield Services,LBRT,14.19,2.42,19.09,-4.15,-30.35,-23.1
-Oilfield Services,BKR,49.4,0.41,6.56,-6.42,-22.37,8.48
-Oilfield Services,HAL,31.66,-1.86,0.16,-7.07,-15.1,12.03
-Oilfield Services,SLB,49.15,-1.53,1.29,-5.73,-14.4,28.05
-Oilfield Services,WFRD,79.31,-1.36,2.4,-9.57,-17.75,1.34
-Oilfield Services,FTI,62.63,0.32,5.58,-6.16,-21.79,40.55
-Oilfield Services,NOV,17.86,-0.24,4.73,-3.43,-16.91,14.24
-Oilfield Services,HP,36.58,-1.09,3.26,-3.42,-18.74,27.56
-Oilfield Services,PTEN,11.14,-0.67,11.46,-5.23,-11.27,82.24
-Oilfield Services,RIG,4.97,-0.5,-1.09,-15.68,-17.36,20.46
-Oilfield Services,TDW,78.33,-3.17,4.31,1.16,-17.18,55.09
-Midstream / Pipelines,DTM,123.19,0.38,6.48,0.5,-4.19,2.94
-Midstream / Pipelines,KMI,33.27,-0.69,4.99,1.22,5.28,21.03
-Midstream / Pipelines,WMB,74.28,2.75,11.78,2.5,0.31,23.57
-Midstream / Pipelines,EPD,37.13,-1.76,2.98,-0.97,-5.2,15.83
-Midstream / Pipelines,ET,19.42,-1.55,3.22,-3.7,-9.44,17.74
-Midstream / Pipelines,MPLX,57.24,-0.03,1.7,-0.46,-3.55,7.24
-Midstream / Pipelines,PAA,24.1,-1.27,2.47,-6.77,-5.6,34.19
-Midstream / Pipelines,AM,21.33,-1.0,3.42,1.84,-5.05,19.87
-Midstream / Pipelines,OKE,91.08,-0.3,5.36,-0.94,-4.88,23.92
-Midstream / Pipelines,TRGP,305.7,-0.57,7.06,2.39,4.14,65.69
-Midstream / Pipelines,WES,42.57,-1.82,5.07,-2.96,-13.45,7.78
-Refiners,CVI,32.33,1.24,6.26,-33.47,-25.8,27.1
-Refiners,DINO,92.81,1.6,8.22,-18.13,-12.57,101.41
-Refiners,DK,56.65,1.18,7.15,-20.04,-21.75,91.0
-Refiners,PARR,65.46,1.81,9.79,-8.17,-20.16,86.27
-Refiners,PBF,61.47,1.96,9.12,-21.0,-18.4,126.66
-Refiners,MPC,380.38,0.43,9.85,-10.99,-1.89,133.89
-Refiners,PSX,253.17,0.15,7.24,-6.9,-0.59,96.19
-Refiners,VLO,360.23,0.98,11.53,-7.07,-2.82,121.29
-Natural Gas / LNG,AR,37.42,-3.16,0.78,-6.29,-5.72,8.59
-Natural Gas / LNG,EQT,51.17,-3.11,-0.71,-5.69,-7.99,-4.54
-Natural Gas / LNG,EXE,85.91,-2.0,-0.99,-4.47,-13.27,-22.15
-Natural Gas / LNG,RRC,50.28,-3.01,-0.69,-6.91,18.67,42.6
-Natural Gas / LNG,LNG,324.41,-0.52,7.42,4.25,11.54,66.89
-Natural Gas / LNG,NEXT,6.47,-2.27,6.23,-3.44,-12.81,22.76
-Natural Gas / LNG,VG,12.76,-2.15,8.69,-1.85,-11.88,87.1
-Gold & Silver Miners,EQX,10.02,3.19,10.47,0.2,-23.63,-28.63
-Gold & Silver Miners,IAG,18.15,2.25,13.44,14.51,-13.32,10.07
-Gold & Silver Miners,FNV,264.26,1.65,7.97,16.93,-2.24,27.49
-Gold & Silver Miners,RGLD,260.03,2.81,7.77,12.61,-1.82,16.98
-Gold & Silver Miners,WPM,137.55,3.98,12.19,17.14,-12.18,17.04
-Gold & Silver Miners,AEM,180.14,3.3,11.75,7.69,-13.03,6.26
-Gold & Silver Miners,AU,81.97,3.53,5.18,0.69,-26.59,-3.88
-Gold & Silver Miners,B,37.31,2.77,8.1,0.72,-18.45,-14.32
-Gold & Silver Miners,GFI,36.63,1.72,7.55,5.99,-23.94,-16.1
-Gold & Silver Miners,KGC,20.15,2.94,9.36,1.08,-36.23,-28.46
-Gold & Silver Miners,NEM,111.66,3.14,10.07,3.9,-14.39,11.83
-Gold & Silver Miners,AG,12.59,2.19,12.11,-10.71,-41.14,-24.43
-Gold & Silver Miners,CDE,13.23,2.6,12.64,-1.3,-38.87,-25.77
-Gold & Silver Miners,HL,13.0,3.39,15.21,-1.62,-38.73,-32.28
-Gold & Silver Miners,PAAS,35.84,1.88,10.07,-6.4,-31.86,-30.82
-Copper,FCX,53.97,1.66,11.16,-12.63,-25.62,6.26
-Copper,SCCO,153.46,1.88,8.84,-11.55,-22.32,11.31
-Copper,TECK,57.51,0.83,11.57,-6.95,-16.43,20.1
-Copper,ERO,22.83,4.75,2.03,-25.02,-35.38,-19.32
-Copper,HBM,20.0,2.33,16.04,-6.69,-27.75,0.78
-Rare Earths & Critical Minerals,PPTA,17.68,3.27,16.24,10.05,-29.42,-26.97
-Rare Earths & Critical Minerals,UAMY,2.62,-1.13,18.55,-9.03,-49.03,-47.81
-Rare Earths & Critical Minerals,NB,2.82,0.9,22.39,-5.54,-31.34,-46.89
-Rare Earths & Critical Minerals,CRML,3.38,-4.38,19.19,-45.84,-54.01,-51.22
-Rare Earths & Critical Minerals,MP,40.92,0.53,15.91,8.15,-23.92,-19.01
-Rare Earths & Critical Minerals,USAR,7.93,-2.64,20.26,-9.01,-55.2,-33.4
-Rare Earths & Critical Minerals,UUUU,6.31,-2.02,21.12,-12.84,-56.03,-56.6
-Rare Earths & Critical Minerals,TMC,2.51,6.81,29.38,8.66,-42.95,-59.32
-Steel & Aluminum,AA,37.12,0.32,5.85,-6.0,-27.29,-30.15
-Steel & Aluminum,CENX,31.76,-0.64,7.57,-4.7,-33.14,-18.93
-Steel & Aluminum,KALU,102.82,0.78,8.7,-12.94,-36.05,-10.48
-Steel & Aluminum,RS,420.62,-0.48,1.16,-5.23,5.62,45.61
-Steel & Aluminum,CLF,11.65,-3.68,3.33,-17.64,-5.17,-12.31
-Steel & Aluminum,CMC,59.05,0.72,3.22,-11.04,-14.11,-14.69
-Steel & Aluminum,MT,61.25,1.34,5.77,1.37,-19.48,34.41
-Steel & Aluminum,NUE,262.1,1.3,5.54,-4.18,-0.14,60.69
-Steel & Aluminum,STLD,224.9,1.53,3.71,-9.19,-8.59,32.72
-Agriculture,CTVA,8.22,0.74,-0.12,-30.81,-38.18,-18.27
-Agriculture,FMC,4.26,-0.58,3.78,-30.13,-67.22,-69.32
-Agriculture,AGCO,105.29,2.28,-1.24,-5.28,-16.31,0.93
-Agriculture,CNH,12.19,0.95,2.57,3.88,-11.96,32.16
-Agriculture,DE,663.35,2.76,3.48,-0.37,-4.47,42.48
-Agriculture,LNN,101.81,1.24,3.21,-5.18,-17.13,-13.63
-Agriculture,CF,120.08,-1.05,2.2,2.8,-12.87,55.26
-Agriculture,MOS,21.59,-1.33,6.09,17.21,-15.3,-10.38
-Agriculture,NTR,69.19,-0.89,3.52,-0.19,-14.29,12.1
-Agriculture,ADM,66.97,-0.5,0.47,-5.13,-20.63,16.5
-Agriculture,BG,92.22,-0.56,4.62,-2.64,-23.23,3.52
-Infrastructure & Materials,CRH,95.28,1.51,-2.08,1.87,3.52,-23.65
-Infrastructure & Materials,EXP,183.16,-0.04,-2.27,-4.98,-5.38,-11.38
-Infrastructure & Materials,KNF,53.25,1.84,-0.8,-9.02,-14.29,-24.31
-Infrastructure & Materials,MLM,555.22,2.51,3.48,2.11,9.09,-10.83
-Infrastructure & Materials,USLM,111.19,1.25,6.22,-8.14,-4.01,-7.14
-Infrastructure & Materials,VMC,289.11,0.9,-0.64,1.59,11.1,1.37
-Infrastructure & Materials,GVA,131.89,0.07,6.26,-1.07,10.39,14.34
-Infrastructure & Materials,STRL,333.53,1.8,27.94,-7.65,-27.5,8.91
-Infrastructure & Materials,ACM,84.33,0.72,1.08,27.29,26.19,-11.54
-Infrastructure & Materials,J,153.84,1.27,5.74,-3.76,4.27,16.14
-Shipping & Logistics,CHRW,146.84,1.8,1.4,9.99,0.1,-8.66
-Shipping & Logistics,GXO,58.77,1.85,6.78,12.95,24.57,11.65
-Shipping & Logistics,DAC,146.48,0.64,4.78,-4.35,-4.98,55.53
-Shipping & Logistics,MATX,198.89,0.32,5.15,-10.24,-10.52,60.98
-Shipping & Logistics,ZIM,30.74,-0.74,-0.45,4.91,11.42,44.8
-Shipping & Logistics,SBLK,27.41,0.15,0.7,0.4,-13.99,42.61
-Shipping & Logistics,FDX,322.24,-0.54,4.33,1.33,-0.64,38.44
-Shipping & Logistics,UPS,118.59,0.7,6.39,8.63,14.58,19.56
-Shipping & Logistics,FRO,47.06,-3.64,-1.24,-10.28,3.61,115.67
-Shipping & Logistics,INSW,103.91,-2.06,1.48,-0.8,1.63,114.03
-Shipping & Logistics,STNG,77.37,-3.42,-2.87,-11.42,-3.42,52.21
-Shipping & Logistics,TNK,88.01,-1.59,-0.14,-7.92,-4.16,64.75
-Shipping & Logistics,ODFL,185.56,0.81,6.24,4.43,-0.1,18.34
-Shipping & Logistics,XPO,195.85,2.41,10.9,2.46,5.98,44.1
-Cannabis / Psychedelics,ACB,4.26,-0.81,3.02,-17.34,9.64,1.07
-Cannabis / Psychedelics,CGC,0.47,-3.91,8.15,-33.0,-51.32,-58.45
-Cannabis / Psychedelics,CRON,3.23,-2.41,1.41,-4.29,-0.77,23.0
-Cannabis / Psychedelics,SNDL,1.36,-0.26,3.54,0.47,-3.8,-18.29
-Cannabis / Psychedelics,TLRY,2.15,0.7,17.76,-18.68,-52.43,-76.14
-Cannabis / Psychedelics,CMPS,9.9,3.88,10.99,15.25,-25.51,43.48
-Memory & Storage,RMBS,83.38,6.47,21.08,-5.45,-1.14,-9.27
-Memory & Storage,SIMO,170.5,-0.64,23.77,-15.55,-27.66,83.93
-Memory & Storage,MU,759.72,5.59,26.36,-11.15,-20.71,166.19
-Memory & Storage,STX,588.15,1.86,24.52,-3.01,-26.35,113.57
-Memory & Storage,WDC,334.39,3.46,22.73,-3.73,-24.27,94.11
-Memory & Storage,SNDK,101.43,7.45,-8.31,-35.65,-45.65,241.83
-Memory & Storage,NTAP,176.07,5.09,6.71,-7.71,-5.02,64.41
-Memory & Storage,P,120.0,7.51,26.73,2.0,22.26,79.08
-Semi Equipment & Chip Design,AMAT,343.02,3.56,10.23,-10.19,-21.31,33.48
-Semi Equipment & Chip Design,LRCX,209.63,5.28,13.31,-9.14,-28.37,22.46
-Semi Equipment & Chip Design,CDNS,305.45,-0.54,3.58,-5.65,0.19,-2.28
-Semi Equipment & Chip Design,SNPS,425.62,-0.4,5.07,-8.05,2.24,-9.39
-Semi Equipment & Chip Design,ARM,178.44,2.66,10.48,-11.88,-26.44,63.24
-Semi Equipment & Chip Design,CAMT,103.16,-1.52,7.83,-8.2,-25.73,-3.0
-Semi Equipment & Chip Design,KLAC,153.27,4.29,14.21,-1.88,-11.37,26.14
-Semi Equipment & Chip Design,NVMI,343.85,4.6,16.51,13.59,-2.51,4.71
-Semi Equipment & Chip Design,ONTO,204.35,4.95,18.71,0.97,-19.05,29.45
-Semi Equipment & Chip Design,ASML,1362.9,3.92,4.59,-12.19,-17.21,27.39
-Semi Equipment & Chip Design,ENTG,166.61,8.42,29.79,9.07,27.48,97.76
-Semi Equipment & Chip Design,AMKR,36.11,4.15,12.77,-4.01,-23.07,-8.54
-Semi Equipment & Chip Design,ASX,35.47,4.45,20.28,-9.17,-5.24,120.31
-Semi Equipment & Chip Design,FORM,86.0,5.86,18.9,-11.15,-11.12,54.18
-Semi Equipment & Chip Design,TER,255.16,5.88,20.28,-5.27,-24.64,31.83
-"Analog, Edge & Power Semis",ADI,361.1,2.65,8.4,-13.98,1.29,33.15
-"Analog, Edge & Power Semis",TXN,292.24,2.59,8.16,-6.48,15.13,68.45
-"Analog, Edge & Power Semis",MCHP,65.85,6.5,14.2,-15.47,-9.93,3.34
-"Analog, Edge & Power Semis",NXPI,283.48,7.58,16.68,7.88,26.0,30.6
-"Analog, Edge & Power Semis",ON,71.33,2.25,14.16,-1.75,-3.15,31.73
-"Analog, Edge & Power Semis",QCOM,166.1,-0.3,-1.51,1.02,-1.46,-2.89
-"Analog, Edge & Power Semis",LSCC,140.74,15.44,43.28,32.87,23.86,91.27
-"Analog, Edge & Power Semis",SITM,471.62,4.16,22.14,6.01,-17.9,33.53
-"Analog, Edge & Power Semis",MPWR,1442.99,5.2,20.79,8.63,18.9,59.21
-"Analog, Edge & Power Semis",NVTS,8.78,6.42,29.12,2.57,-20.9,22.97
-AI Networking & Optics,ALAB,214.29,3.25,12.59,-8.27,-24.23,28.81
-AI Networking & Optics,CRDO,112.5,-0.46,5.34,-25.46,-31.48,-21.82
-AI Networking & Optics,GLW,121.48,4.97,21.19,-3.69,-16.79,38.74
-AI Networking & Optics,CIEN,297.81,2.22,22.66,-0.76,-6.19,27.34
-AI Networking & Optics,AAOI,44.39,3.23,19.91,-30.61,-55.78,27.34
-AI Networking & Optics,COHR,272.4,4.51,38.84,31.28,3.02,47.59
-AI Networking & Optics,FN,364.82,3.78,25.93,0.41,-7.64,-19.87
-AI Networking & Optics,LITE,620.64,5.67,30.23,-8.75,-26.76,68.38
-AI Networking & Optics,ANET,202.4,1.77,23.43,19.12,5.73,54.47
-AI Networking & Optics,CSCO,110.01,8.45,16.78,6.84,1.29,42.81
-AI Software & Agents,AI,7.53,-31.36,-24.7,-34.75,-30.92,-44.14
-AI Software & Agents,PLTR,182.9,-0.51,11.8,4.28,0.2,2.9
-AI Software & Agents,ADBE,217.85,-2.23,-6.44,-11.5,-23.76,-37.76
-AI Software & Agents,MDB,262.08,-3.25,-16.41,-21.85,-31.83,-37.55
-AI Software & Agents,SNOW,287.92,-3.63,7.54,-2.41,-19.23,31.25
-AI Software & Agents,CRM,180.37,-6.24,-8.54,-18.83,-31.79,-31.91
-AI Software & Agents,NOW,87.94,-2.33,-4.58,-19.44,-39.6,-42.59
-AI Software & Agents,PATH,11.5,-3.36,-7.41,-12.41,-36.88,-29.84
-AI Software & Agents,INOD,34.06,2.87,6.8,-18.71,-38.13,-33.15
-AI Software & Agents,SOUN,3.21,1.1,21.55,-21.97,-52.3,-67.75
-Power Producers & Utilities,CEG,266.33,1.99,13.19,1.11,-6.57,-24.61
-Power Producers & Utilities,NRG,104.28,2.46,13.42,8.33,-6.76,-34.51
-Power Producers & Utilities,TLN,399.26,3.5,13.55,11.75,30.68,6.51
-Power Producers & Utilities,VST,135.46,0.98,11.65,-2.96,-6.08,-16.04
-Power Producers & Utilities,AEP,130.43,0.11,2.23,0.44,4.59,13.12
-Power Producers & Utilities,D,69.81,-0.19,2.68,4.54,4.52,19.15
-Power Producers & Utilities,DUK,131.13,-0.14,-0.58,3.65,8.01,11.88
-Power Producers & Utilities,ETR,110.15,0.44,2.64,1.13,2.2,19.17
-Power Producers & Utilities,NEE,87.55,0.09,2.51,3.82,4.15,9.06
-Power Producers & Utilities,SO,96.05,0.17,1.11,2.45,8.2,10.15
-Banks,IBKR,77.11,0.65,3.17,-0.45,-17.04,19.9
-Banks,SCHW,90.33,-2.2,-3.34,1.18,-18.16,-9.59
-Banks,GS,845.43,-0.18,5.54,-5.65,-18.55,-3.82
-Banks,MS,174.38,-0.23,4.08,-6.29,-19.7,-1.77
-Banks,BAC,47.72,-1.6,-1.68,-3.9,-24.3,-13.23
-Banks,C,117.98,-1.0,4.1,-3.85,-14.59,1.11
-Banks,JPM,322.05,-0.94,1.67,-4.71,-11.05,-0.05
-Banks,WFC,81.04,-1.0,0.13,-5.24,-9.13,-13.04
-Banks,FITB,49.76,-2.06,-3.78,-7.74,-9.49,6.29
-Banks,HBAN,14.34,-2.28,-3.66,-9.62,-15.97,-17.38
-Banks,MTB,208.52,-1.52,-3.24,-6.1,-13.14,3.49
-Banks,PNC,214.51,-2.3,-2.64,-6.49,-12.51,2.77
-Banks,TFC,46.33,-2.0,-3.25,-6.22,-10.22,-5.84
-Banks,USB,56.98,-2.58,-2.68,-4.86,-10.31,6.78
-Exchanges & Financial Data,CBOE,369.95,0.3,5.16,7.45,23.93,47.39
-Exchanges & Financial Data,CME,319.71,-1.21,2.56,5.15,13.35,17.08
-Exchanges & Financial Data,ICE,176.99,-1.59,-0.46,3.55,7.54,9.28
-Exchanges & Financial Data,NDAQ,111.95,-0.8,4.56,4.66,13.41,15.26
-Exchanges & Financial Data,FDS,324.17,-1.61,-0.12,-2.53,3.58,11.71
-Exchanges & Financial Data,MCO,481.02,-1.41,-0.96,-4.5,-4.62,-5.84
-Exchanges & Financial Data,MSCI,656.58,-1.69,3.73,2.63,14.26,14.44
-Exchanges & Financial Data,SPGI,460.72,-1.56,-0.0,-1.14,2.25,-6.81
-Exchanges & Financial Data,TRI,106.99,-2.68,-2.16,-2.9,-4.27,-18.88
-Alternative Asset Managers,BAM,55.03,-0.42,5.58,8.01,9.43,5.04
-Alternative Asset Managers,BX,121.96,-0.44,2.53,3.19,-11.42,-20.88
-Alternative Asset Managers,CG,40.59,-1.0,2.92,-0.76,-14.99,-31.33
-Alternative Asset Managers,KKR,95.54,-0.64,1.54,-0.46,-12.95,-25.05
-Alternative Asset Managers,TPG,49.52,0.04,4.83,2.34,-6.96,-22.43
-Alternative Asset Managers,APO,123.42,0.51,2.44,8.69,-8.23,-14.74
-Alternative Asset Managers,ARES,137.94,0.5,2.99,6.99,-2.53,-14.66
-Alternative Asset Managers,OWL,9.95,3.22,8.03,-3.68,-15.96,-33.4
-Large Pharma & Biotech,AMGN,476.76,-1.17,1.6,3.36,7.35,45.66
-Large Pharma & Biotech,GILD,171.9,-1.33,-2.74,2.64,13.67,40.05
-Large Pharma & Biotech,REGN,995.06,-0.36,1.34,2.23,17.97,28.92
-Large Pharma & Biotech,VRTX,531.84,-1.49,-5.72,0.2,-4.68,17.31
-Large Pharma & Biotech,ABBV,284.1,-0.74,-3.53,-0.67,9.18,24.34
-Large Pharma & Biotech,AZN,186.31,-0.05,1.14,1.32,13.07,1.33
-Large Pharma & Biotech,BMY,62.53,-0.87,1.58,1.33,-8.17,15.93
-Large Pharma & Biotech,JNJ,263.7,-1.43,-3.74,-0.93,-5.29,27.42
-Large Pharma & Biotech,LLY,1384.77,-1.83,-0.54,-1.75,19.42,28.85
-Large Pharma & Biotech,MRK,142.17,-0.39,1.34,-1.73,-6.68,35.07
-Large Pharma & Biotech,PFE,28.17,-1.55,-1.03,-6.11,-2.23,13.12
-Managed Care & Health Services,HCA,454.68,-0.49,-7.4,-1.77,11.12,-2.61
-Managed Care & Health Services,THC,270.39,0.42,-3.66,1.39,2.62,36.07
-Managed Care & Health Services,UHS,172.21,-1.4,-9.64,-2.78,1.77,-21.01
-Managed Care & Health Services,CI,267.86,-0.64,-1.31,-9.34,-6.43,-2.68
-Managed Care & Health Services,CNC,64.57,-0.12,-0.26,-4.31,-5.07,56.91
-Managed Care & Health Services,CVS,84.71,0.61,4.5,-7.33,-12.85,6.74
-Managed Care & Health Services,ELV,385.06,0.24,-1.19,-6.93,-7.17,9.84
-Managed Care & Health Services,HUM,434.25,0.47,6.82,3.92,6.82,69.54
-Managed Care & Health Services,MOH,208.46,0.73,1.38,0.29,2.74,20.12
-Managed Care & Health Services,UNH,362.78,0.98,4.79,-10.3,-9.52,9.9
-Commercial Aerospace,HEI,362.23,1.73,7.66,7.26,11.22,11.94
-Commercial Aerospace,HWM,232.2,1.87,10.01,4.07,-10.86,13.26
-Commercial Aerospace,TDG,1208.29,0.42,5.0,0.02,4.36,-9.14
-Commercial Aerospace,WWD,371.56,1.78,7.95,11.68,8.47,22.9
-Commercial Aerospace,GE,338.86,0.21,6.9,5.67,1.61,10.01
-Commercial Aerospace,RTX,205.52,0.87,4.76,0.84,1.68,12.06
-Commercial Aerospace,HXL,79.04,1.24,5.95,-3.41,-14.49,6.96
-Commercial Aerospace,BA,172.51,-0.23,4.85,-0.46,-18.05,-20.55
-Homebuilders & Housing,BLDR,57.83,-1.58,-5.35,-9.09,-9.89,-43.79
-Homebuilders & Housing,HD,354.08,-0.63,-1.99,6.12,11.32,2.9
-Homebuilders & Housing,LOW,236.91,0.19,0.53,11.03,17.34,-1.76
-Homebuilders & Housing,DHI,146.6,-0.76,-6.55,0.94,1.52,1.78
-Homebuilders & Housing,KBH,46.85,-0.93,-6.19,-4.25,-10.44,-16.95
-Homebuilders & Housing,LEN,78.09,-1.79,-10.02,-9.29,-7.53,-24.04
-Homebuilders & Housing,NVR,5625.24,-1.56,-6.51,-6.63,-11.75,-22.87
-Homebuilders & Housing,PHM,125.99,-0.78,-6.56,-0.7,1.35,7.44
-Homebuilders & Housing,TOL,142.05,-2.34,-8.06,-4.82,0.18,5.05
-Homebuilders & Housing,RKT,14.94,-4.08,-2.32,8.22,5.1,-22.8
-Travel & Leisure,DAL,83.51,0.97,0.68,0.28,6.04,20.33
-Travel & Leisure,UAL,107.97,0.92,3.31,0.71,-0.63,-3.44
-Travel & Leisure,CCL,29.28,0.29,4.59,0.29,24.72,-4.11
-Travel & Leisure,NCLH,19.19,0.23,12.91,10.19,23.12,-14.0
-Travel & Leisure,RCL,334.97,1.31,6.64,6.96,26.14,20.1
-Travel & Leisure,HLT,371.05,-0.68,1.32,1.98,18.04,29.17
-Travel & Leisure,MAR,425.45,-0.4,2.33,2.18,26.6,37.14
-Travel & Leisure,ABNB,181.84,-1.35,5.63,8.91,-1.84,33.98
-Travel & Leisure,BKNG,148.29,-2.05,-0.81,-4.74,-24.0,-30.77
-Travel & Leisure,EXPE,251.16,-1.28,4.1,-12.11,-17.15,-11.35
-Consumer Retail,COST,1097.42,0.65,0.98,7.67,18.59,27.26
-Consumer Retail,TGT,175.97,-0.16,2.18,13.97,7.29,80.02
-Consumer Retail,WMT,126.18,-0.37,-4.37,1.05,16.38,13.25
-Consumer Retail,DECK,81.0,-0.55,-5.33,-3.67,-4.14,-21.87
-Consumer Retail,LULU,103.54,-0.36,-3.63,-3.19,-14.97,-50.18
-Consumer Retail,AMZN,258.46,-1.53,5.74,3.1,-0.17,11.97
-Consumer Retail,CPNG,16.69,0.6,3.73,9.59,7.61,-29.25
-Consumer Retail,MELI,1492.72,-2.06,1.73,-10.19,-25.03,-25.89
-Consumer Retail,SHOP,140.46,-1.47,5.29,-1.48,-3.72,-12.74
-Consumer Retail,ROST,205.57,-0.99,-7.92,-11.24,-11.27,14.12
-Consumer Retail,TJX,137.44,0.6,-5.92,-0.14,3.97,-10.53
-Consumer Staples,KO,94.87,0.31,-2.79,0.07,6.82,35.7
-Consumer Staples,PEP,139.63,-1.23,-2.99,1.72,-0.28,-2.71
-Consumer Staples,GIS,33.18,-1.63,-8.47,-2.64,-15.49,-28.65
-Consumer Staples,MDLZ,66.5,-0.69,-1.93,2.12,8.22,23.54
-Consumer Staples,CL,98.21,-0.38,-1.46,2.7,9.01,24.28
-Consumer Staples,KMB,109.05,-0.2,-0.37,4.39,1.02,8.09
-Consumer Staples,PG,174.74,0.24,0.87,7.82,18.94,21.93
-Consumer Staples,MO,77.12,-0.28,1.1,0.23,10.98,33.75
-Consumer Staples,PM,186.55,0.54,1.21,-10.33,0.2,16.3
-Digital Media & Advertising,APP,398.89,-5.56,5.26,62.47,27.21,-40.8
-Digital Media & Advertising,TTD,14.68,0.65,4.15,14.11,-2.75,-61.34
-Digital Media & Advertising,GOOGL,291.18,-0.15,6.62,3.98,-14.98,-6.97
-Digital Media & Advertising,META,629.63,-2.58,3.24,1.38,3.1,-4.61
-Digital Media & Advertising,PINS,21.59,0.79,9.54,6.04,3.55,-16.61
-Digital Media & Advertising,RDDT,96.57,-0.63,5.52,0.43,-38.1,-57.99
-Digital Media & Advertising,SNAP,5.67,-2.24,12.5,1.43,-0.52,-29.74
-Digital Media & Advertising,DIS,129.82,-1.17,3.36,13.69,21.14,14.1
-Digital Media & Advertising,NFLX,58.88,-2.18,-0.88,-7.15,-28.77,-37.2
-Digital Media & Advertising,SPOT,626.06,-1.38,1.56,4.33,11.77,7.81
+Genomics,TMO,694.51,-1.14,1.31,-0.55,12.3,19.86
+Genomics,TWST,118.18,0.03,9.36,-15.77,-8.18,272.57
+Cyber Security,AKAM,101.44,6.81,14.41,17.23,-4.75,16.26
+Cyber Security,FFIV,391.9,18.14,23.61,18.35,-0.06,53.53
+Cyber Security,RDWR,40.7,7.81,12.37,21.13,42.66,68.95
+Cyber Security,NET,373.65,13.23,31.89,36.56,31.33,89.53
+Cyber Security,NTSK,37.03,30.76,40.05,69.55,158.23,111.12
+Cyber Security,ZS,302.75,14.27,31.14,34.5,70.28,34.6
+Cyber Security,GEN,31.32,-0.41,3.81,5.42,-0.03,15.19
+Cyber Security,CVLT,174.48,7.51,11.03,8.38,27.25,39.18
+Cyber Security,RBRK,118.74,16.4,9.97,1.91,28.87,55.26
+Cyber Security,VRNS,50.02,1.69,1.21,2.17,7.55,52.5
+Cyber Security,CLBT,11.77,-2.65,-1.18,-3.92,-1.42,-34.72
+Cyber Security,BB,10.83,1.88,27.41,32.23,40.65,185.75
+Cyber Security,CRWD,271.62,13.53,29.78,11.01,26.35,131.78
+Cyber Security,S,26.58,3.71,10.34,15.02,34.24,77.2
+Cyber Security,OKTA,232.17,10.38,15.07,22.4,36.23,168.5
+Cyber Security,OSPN,24.65,2.15,5.39,0.82,47.08,91.98
+Cyber Security,SAIL,27.46,17.65,20.07,44.6,41.62,35.74
+Cyber Security,CHKP,176.28,8.3,7.64,23.9,28.29,-5.0
+Cyber Security,FTNT,164.58,11.32,21.95,28.47,5.26,107.25
+Cyber Security,PANW,461.91,14.17,29.7,31.9,39.15,150.77
+Cyber Security,QLYS,243.7,15.37,24.1,15.73,39.78,83.37
+Cyber Security,RPD,18.14,2.89,13.87,22.24,58.15,19.34
+Cyber Security,TENB,55.97,12.19,22.47,19.01,62.28,137.87
+Blockchain / Decentralized Finance,MSTR,70.96,-15.49,-11.26,-47.68,-51.0,-53.3
+Blockchain / Decentralized Finance,ETOR,18.72,-2.7,-4.78,-17.09,-42.84,-46.71
+Blockchain / Decentralized Finance,GLXY,11.78,-5.31,1.9,-30.01,-55.55,-47.32
+Blockchain / Decentralized Finance,HOOD,73.2,-2.94,11.28,-14.57,-41.31,-35.28
+Blockchain / Decentralized Finance,BMNR,13.17,-6.2,-2.01,-35.85,-50.21,-51.49
+Blockchain / Decentralized Finance,SBET,4.59,-6.71,-0.86,-30.35,-48.89,-48.66
+Blockchain / Decentralized Finance,BKKT,2.09,-13.64,-3.69,-55.25,-75.06,-79.18
+Blockchain / Decentralized Finance,BLSH,17.38,-12.66,-11.55,-24.3,-52.02,-54.11
+Blockchain / Decentralized Finance,COIN,97.38,-9.92,-6.11,-33.05,-49.47,-56.94
+Blockchain / Decentralized Finance,GEMI,1.43,-4.67,1.78,-47.43,-70.45,-85.58
+Blockchain / Decentralized Finance,BTDR,3.85,-6.1,26.23,-44.36,-67.67,-65.66
+Blockchain / Decentralized Finance,CIFR,7.39,4.97,34.12,-8.99,-57.46,-49.93
+Blockchain / Decentralized Finance,CLSK,5.61,-3.44,8.3,-31.17,-55.41,-44.57
+Blockchain / Decentralized Finance,CORZ,12.64,-2.09,16.82,-11.24,-29.39,-13.19
+Blockchain / Decentralized Finance,HUT,64.25,-5.5,31.58,0.78,-27.06,39.86
+Blockchain / Decentralized Finance,IREN,16.3,0.25,26.85,-33.36,-60.86,-56.84
+Blockchain / Decentralized Finance,MARA,5.82,-8.92,7.38,-18.72,-49.83,-35.19
+Blockchain / Decentralized Finance,RIOT,20.41,-1.45,22.58,45.58,-3.45,61.09
+Blockchain / Decentralized Finance,WULF,12.9,-1.23,28.61,2.95,-20.52,12.27
+Blockchain / Decentralized Finance,CRCL,45.61,-9.49,-5.51,-39.36,-55.82,-42.48
+Blockchain / Decentralized Finance,FIGR,26.06,-5.24,0.39,17.92,-28.03,-36.19
+Blockchain / Decentralized Finance,EXOD,3.66,0.0,3.39,-24.38,-49.86,-75.25
+Fintech / Digital Payments,BILL,62.06,0.23,0.83,24.57,22.02,13.79
+Fintech / Digital Payments,CPAY,463.55,0.13,2.03,14.01,10.45,54.04
+Fintech / Digital Payments,AFRM,64.11,-4.03,5.93,-10.92,-13.71,-13.87
+Fintech / Digital Payments,KLAR,14.79,0.27,10.87,11.88,2.71,-48.84
+Fintech / Digital Payments,MQ,16.76,-1.06,-2.9,-5.84,-1.3,-11.79
+Fintech / Digital Payments,FLYW,23.29,-1.27,0.13,21.62,24.55,64.48
+Fintech / Digital Payments,PAYO,7.22,0.14,0.42,0.84,0.56,28.47
+Fintech / Digital Payments,RELY,23.31,-0.13,7.52,-8.16,-13.41,68.91
+Fintech / Digital Payments,HOOD,73.2,-2.94,11.28,-14.57,-41.31,-35.28
+Fintech / Digital Payments,FIGR,26.06,-5.24,0.39,17.92,-28.03,-36.19
+Fintech / Digital Payments,PGY,15.15,-1.69,5.87,-14.89,-33.81,-27.51
+Fintech / Digital Payments,UPST,16.86,-1.11,-2.32,-21.1,-40.88,-61.45
+Fintech / Digital Payments,FOUR,42.85,-3.08,-1.68,3.28,-3.03,-31.95
+Fintech / Digital Payments,GPN,95.59,0.26,-0.46,-2.46,4.16,23.5
+Fintech / Digital Payments,PYPL,58.03,-1.63,0.38,-0.31,2.13,-0.6
+Fintech / Digital Payments,STNE,7.34,-5.78,-4.92,-0.68,-28.88,-50.37
+Fintech / Digital Payments,TOST,35.63,1.57,5.7,6.26,5.01,0.34
+Fintech / Digital Payments,XYZ,78.12,-2.12,2.65,2.79,-6.3,20.02
+Fintech / Digital Payments,CHYM,35.51,1.89,7.51,25.92,5.53,41.08
+Fintech / Digital Payments,DAVE,241.78,-3.99,2.68,-23.18,-38.14,9.2
+Fintech / Digital Payments,NU,12.16,-2.72,-1.62,4.74,-22.45,-27.36
+Fintech / Digital Payments,SOFI,13.48,-2.18,3.14,-19.62,-27.17,-48.51
+Fintech / Digital Payments,MA,666.83,-0.8,1.04,3.04,13.85,16.81
+Fintech / Digital Payments,V,430.33,-0.64,1.4,2.36,13.62,22.7
+Cloud Computing,NET,373.65,13.23,31.89,36.56,31.33,89.53
+Cloud Computing,TWLO,192.28,-0.94,6.36,-10.05,-20.04,35.18
+Cloud Computing,MDB,260.02,-4.01,-17.07,-22.47,-32.37,-38.04
+Cloud Computing,SNOW,283.61,-5.07,5.94,-3.87,-20.44,29.29
+Cloud Computing,FROG,119.14,2.13,13.63,34.64,31.49,90.75
+Cloud Computing,GTLB,54.14,0.8,19.86,3.38,9.8,44.26
+Cloud Computing,TEAM,142.33,-1.69,-1.43,-25.5,-26.89,-12.22
+Cloud Computing,FSLY,19.21,8.65,22.05,-8.83,-9.04,88.7
+Cloud Computing,AMZN,258.78,-1.41,5.87,3.23,-0.05,12.11
+Cloud Computing,DOCN,83.34,0.49,16.2,-7.91,-23.82,73.19
+Cloud Computing,GOOGL,291.71,0.03,6.81,4.17,-14.82,-6.8
+Cloud Computing,MSFT,467.11,-1.98,-4.66,-10.34,-8.43,-3.41
+Cloud Computing,ORCL,107.69,0.47,3.67,-14.66,-30.09,-44.75
+Cloud Computing,CRWV,54.62,4.82,28.31,1.64,-35.41,-23.73
+Cloud Computing,NBIS,114.85,12.25,35.13,-24.26,-45.47,37.21
+Cloud Computing,DDOG,190.53,1.35,20.4,-13.6,-11.28,40.11
+Cloud Computing,DT,50.18,1.35,5.93,6.7,-4.89,15.78
+Cloud Computing,ESTC,80.94,0.58,-2.41,-10.53,-15.8,7.29
+Cloud Computing,CRM,182.88,-4.93,-7.27,-17.7,-30.84,-30.97
+Cloud Computing,HUBS,191.42,-5.13,-8.94,-15.36,-24.97,-52.3
+Cloud Computing,NOW,87.75,-2.54,-4.79,-19.61,-39.73,-42.72
+Cloud Computing,PCOR,81.31,0.77,9.05,28.72,34.2,11.78
+Cloud Computing,VEEV,267.48,-1.73,-1.63,-11.78,-5.94,19.82
+Cloud Computing,WDAY,170.55,-3.18,-5.48,-13.84,-17.58,-20.59
+Robotics & Automation,AUR,3.98,-1.24,6.42,-6.79,-37.03,3.65
+Robotics & Automation,MBLY,5.04,3.92,12.25,-9.84,-39.42,-51.72
+Robotics & Automation,SERV,2.48,-4.25,8.3,-4.98,-48.65,-76.11
+Robotics & Automation,TSLA,424.76,0.04,11.74,6.59,12.86,-5.55
+Robotics & Automation,EMR,169.5,1.01,7.8,1.87,12.84,27.71
+Robotics & Automation,ROK,406.93,1.59,5.72,-8.84,-4.99,4.59
+Robotics & Automation,TER,254.92,5.78,20.16,-5.36,-24.71,31.7
+Robotics & Automation,CGNX,51.63,1.16,10.06,-11.15,-15.07,43.5
+Robotics & Automation,NOVT,127.92,2.21,16.79,-13.27,-13.12,7.5
+Robotics & Automation,RRX,170.01,2.3,5.93,-5.51,4.55,21.16
+Robotics & Automation,AMBA,38.18,1.09,7.01,-38.42,-39.76,-46.1
+Robotics & Automation,OUST,34.11,2.46,32.36,17.7,-4.8,57.62
+Robotics & Automation,PATH,11.41,-4.12,-8.13,-13.1,-37.38,-30.38
+Robotics & Automation,ISRG,419.0,-0.35,-1.91,-4.93,13.3,-26.02
+Robotics & Automation,PRCT,28.92,8.93,17.18,43.38,35.33,-8.07
+Robotics & Automation,SYM,40.59,-4.58,6.76,8.18,-2.43,-31.78
+Robotics & Automation,ZBRA,328.89,-0.17,3.3,-0.19,-8.0,35.45
+Quantum Computing,QBTS,10.64,13.43,52.0,2.6,-36.74,-59.31
+Quantum Computing,GOOGL,291.71,0.03,6.81,4.17,-14.82,-6.8
+Quantum Computing,IBM,274.67,8.71,12.81,9.85,17.03,-7.27
+Quantum Computing,QUBT,6.21,11.89,35.29,-3.42,-21.98,-39.47
+Quantum Computing,ARQQ,26.05,39.12,134.9,73.67,26.33,19.06
+Quantum Computing,LAES,3.53,17.28,229.91,157.66,47.08,-6.61
+Quantum Computing,RGTI,12.03,16.12,53.25,8.53,-20.75,-45.69
+Quantum Computing,IONQ,34.64,20.32,47.15,15.51,-11.23,-22.8
+Space,BKSY,17.42,-3.06,9.08,-0.11,-15.56,-7.09
+Space,PL,12.19,1.25,14.89,-9.77,-33.57,-38.18
+Space,SPIR,8.54,-1.73,17.47,-1.84,-28.11,13.87
+Space,FLY,22.83,2.98,25.85,34.18,8.4,2.06
+Space,RKLB,60.13,2.68,27.88,10.47,-5.77,-13.8
+Space,LUNR,11.24,-0.27,22.98,7.25,-23.54,-30.75
+Space,ASTS,30.39,0.86,16.79,-18.2,-51.09,-58.16
+Space,GILT,5.41,-0.18,12.94,-26.59,-47.48,-58.19
+Space,GSAT,86.49,-0.54,0.72,3.25,5.5,41.69
+Space,IRDM,46.55,1.53,8.36,6.11,-0.85,167.84
+Space,VSAT,74.97,2.52,22.88,-0.36,4.53,117.56
+Space,KRMN,33.52,5.94,14.52,-15.16,-17.28,-54.19
+Space,RDW,7.34,3.38,24.62,-9.61,-29.22,-3.42
+Space,VOYG,22.19,6.22,21.26,-10.63,-32.1,-15.11
+Space,SPCE,1.35,7.14,23.85,-46.0,-54.39,-57.94
+Defense Tech / Drones,ESLT,734.52,2.44,10.95,-2.92,4.75,27.14
+Defense Tech / Drones,MRCY,87.68,2.63,19.99,9.16,3.51,20.09
+Defense Tech / Drones,BBAI,2.03,-1.46,27.67,-19.76,-31.88,-62.41
+Defense Tech / Drones,PLTR,181.77,-1.13,11.11,3.63,-0.42,2.26
+Defense Tech / Drones,AIRO,3.49,-0.57,7.38,-36.66,-50.71,-57.33
+Defense Tech / Drones,AVAV,108.66,4.77,18.92,-12.04,-26.19,-55.08
+Defense Tech / Drones,DPRO,2.77,1.09,29.44,-16.31,-56.92,-59.91
+Defense Tech / Drones,KTOS,32.15,2.62,11.05,-21.57,-33.16,-57.65
+Defense Tech / Drones,ONDS,4.45,2.06,14.1,-23.14,-41.68,-54.41
+Defense Tech / Drones,RCAT,2.56,4.07,45.45,-42.6,-70.02,-67.72
+Defense Tech / Drones,UMAC,13.86,8.71,52.81,-5.2,-43.45,8.79
+Defense Tech / Drones,KRMN,33.52,5.94,14.52,-15.16,-17.28,-54.19
+Defense Tech / Drones,LHX,269.82,1.26,3.03,-2.83,2.93,-8.09
+Defense Tech / Drones,LMT,618.28,1.92,3.18,-3.24,16.01,27.83
+Defense Tech / Drones,NOC,585.63,3.54,5.37,6.42,10.86,2.7
+Defense Tech / Drones,RTX,205.49,0.85,4.74,0.82,1.66,12.04
+Nuclear / Uranium,CW,481.85,0.53,7.78,-3.2,-15.27,-12.59
+Nuclear / Uranium,MIR,19.54,3.99,13.28,2.57,16.59,-16.57
+Nuclear / Uranium,ASPI,2.43,0.21,87.31,34.53,-37.56,-54.49
+Nuclear / Uranium,LEU,90.96,3.01,9.34,-4.92,-46.64,-62.53
+Nuclear / Uranium,LTBR,3.62,0.56,14.56,-24.27,-51.6,-71.36
+Nuclear / Uranium,CEG,263.5,0.9,11.99,0.04,-7.56,-25.41
+Nuclear / Uranium,TLN,398.27,3.24,13.27,11.47,30.36,6.25
+Nuclear / Uranium,VST,133.72,-0.31,10.22,-4.21,-7.28,-17.11
+Nuclear / Uranium,BWXT,131.97,4.17,16.22,0.11,-17.65,-23.65
+Nuclear / Uranium,GEV,841.39,2.7,17.68,-8.37,-10.67,28.74
+Nuclear / Uranium,NNE,9.96,-0.1,12.48,-12.86,-43.57,-58.52
+Nuclear / Uranium,OKLO,22.72,0.18,16.69,-3.28,-42.97,-68.34
+Nuclear / Uranium,SMR,3.91,1.82,20.31,-27.19,-59.9,-72.41
+Nuclear / Uranium,CCJ,68.07,1.26,10.59,-6.19,-32.35,-25.6
+Nuclear / Uranium,DNN,2.06,0.0,15.08,-1.9,-39.59,-22.56
+Nuclear / Uranium,EU,0.6,1.73,17.69,-13.01,-52.37,-75.8
+Nuclear / Uranium,NXE,7.65,-0.26,9.91,-3.89,-28.3,-16.85
+Nuclear / Uranium,UEC,6.44,0.94,13.18,-14.81,-44.05,-44.86
+Nuclear / Uranium,URG,0.51,1.22,7.68,-30.67,-63.85,-63.59
+Nuclear / Uranium,UUUU,6.35,-1.4,21.88,-12.29,-55.75,-56.33
+Nuclear / Uranium,UROY,2.6,0.0,14.54,-19.25,-41.44,-26.55
+Smart Grid / Electrification,BE,227.18,0.62,48.59,6.15,-3.55,161.46
+Smart Grid / Electrification,GNRC,234.77,2.1,15.09,12.18,28.28,72.16
+Smart Grid / Electrification,WCC,334.26,1.75,14.34,-4.93,-1.21,36.63
+Smart Grid / Electrification,AMSC,26.84,3.23,26.42,-3.03,-7.48,-6.74
+Smart Grid / Electrification,ETN,356.01,1.11,12.02,-9.11,-10.35,11.77
+Smart Grid / Electrification,HUBB,454.92,1.38,6.11,1.26,-1.14,2.43
+Smart Grid / Electrification,NVT,118.15,1.36,13.92,-8.6,-22.32,15.87
+Smart Grid / Electrification,POWL,183.13,0.63,18.12,12.12,4.55,72.34
+Smart Grid / Electrification,VRT,205.54,1.27,18.56,-12.9,-23.54,26.87
+Smart Grid / Electrification,EME,691.78,0.7,10.03,-2.21,-6.68,13.07
+Smart Grid / Electrification,MTZ,192.57,1.15,24.91,-2.79,-17.1,-11.41
+Smart Grid / Electrification,MYRG,307.27,1.38,17.68,5.38,8.15,40.62
+Smart Grid / Electrification,PRIM,71.15,0.69,27.53,-10.58,-3.32,-42.69
+Smart Grid / Electrification,PWR,680.28,0.08,20.3,3.54,9.71,61.18
+Smart Grid / Electrification,ITRI,105.98,2.54,5.13,7.9,10.92,14.13
+Smart Grid / Electrification,GEV,841.39,2.7,17.68,-8.37,-10.67,28.74
+Smart Grid / Electrification,EOSE,1.83,4.57,44.09,-3.68,-47.71,-84.03
+Smart Grid / Electrification,FLNC,5.56,-5.12,17.8,1.09,-45.49,-71.89
+Clean Energy / Solar,BE,227.18,0.62,48.59,6.15,-3.55,161.46
+Clean Energy / Solar,PLUG,1.24,1.64,15.89,-12.06,-41.23,-37.06
+Clean Energy / Solar,ORA,93.33,5.82,10.32,-0.91,-10.42,-15.52
+Clean Energy / Solar,ENPH,22.8,1.69,9.3,-25.05,-37.21,-28.86
+Clean Energy / Solar,SEDG,21.3,-1.02,8.12,-35.22,-36.98,-26.17
+Clean Energy / Solar,BEP,34.85,0.99,14.45,15.02,12.06,29.22
+Clean Energy / Solar,CWEN,33.28,3.39,10.34,-3.34,5.75,0.06
+Clean Energy / Solar,NEE,87.44,-0.03,2.38,3.69,4.02,8.92
+Clean Energy / Solar,RUN,7.17,-1.78,3.91,-17.4,-19.71,-61.03
+Clean Energy / Solar,SHLS,7.38,-3.34,3.94,-12.87,4.98,-13.18
+Clean Energy / Solar,CSIQ,4.42,-19.49,-18.9,-56.24,-67.33,-81.41
+Clean Energy / Solar,FSLR,153.22,0.92,3.61,-17.58,-26.13,-41.35
+Clean Energy / Solar,JKS,7.64,0.92,1.6,-24.8,-37.33,-70.4
+Clean Energy / Solar,FLNC,5.56,-5.12,17.8,1.09,-45.49,-71.89
+Clean Energy / Solar,ARRY,4.32,-3.36,3.85,-6.9,-4.85,-53.15
+Clean Energy / Solar,NXT,76.65,-0.66,11.1,-20.17,-8.2,-12.01
+EV / Batteries / Lithium,ENVX,1.2,-6.25,4.8,-59.18,-64.39,-83.58
+EV / Batteries / Lithium,CHPT,8.44,-4.74,-3.76,-21.78,-7.05,27.11
+EV / Batteries / Lithium,EVGO,1.59,1.92,5.3,-13.11,10.42,-45.36
+EV / Batteries / Lithium,LCID,2.82,1.08,10.16,-6.62,-38.7,-73.32
+EV / Batteries / Lithium,LI,11.73,-0.34,-1.26,4.73,-2.74,-30.71
+EV / Batteries / Lithium,NIO,2.5,-0.79,-7.06,-21.63,-35.23,-50.98
+EV / Batteries / Lithium,RIVN,12.21,-0.57,4.27,-8.13,-23.26,-38.05
+EV / Batteries / Lithium,TSLA,424.76,0.04,11.74,6.59,12.86,-5.55
+EV / Batteries / Lithium,XPEV,8.24,-1.08,-8.34,-14.79,-26.03,-59.37
+EV / Batteries / Lithium,ALB,85.76,2.45,5.23,-4.91,-35.11,-39.37
+EV / Batteries / Lithium,LAC,1.32,-1.49,2.33,-29.79,-55.56,-69.72
+EV / Batteries / Lithium,SGML,4.5,-5.06,13.07,-18.7,-64.76,-65.88
+EV / Batteries / Lithium,SQM,48.14,-0.23,0.63,-10.37,-39.66,-30.03
+EV / Batteries / Lithium,MP,41.82,2.75,18.47,10.55,-22.24,-17.22
+EV / Batteries / Lithium,QS,3.47,9.12,18.03,-15.78,-36.33,-66.7
+EV / Batteries / Lithium,SLDP,1.87,10.98,33.57,-7.88,-24.6,-56.0
+Obesity / GLP-1,MDGL,452.89,1.41,5.38,14.27,-16.53,-22.23
+Obesity / GLP-1,LLY,1390.95,-1.39,-0.09,-1.31,19.95,29.43
+Obesity / GLP-1,NVO,41.58,0.9,1.49,3.46,-12.48,-18.28
+Obesity / GLP-1,ALT,1.82,6.43,25.52,-10.78,-43.65,-49.58
+Obesity / GLP-1,AMGN,477.52,-1.01,1.76,3.53,7.52,45.89
+Obesity / GLP-1,GPCR,20.79,4.05,15.5,2.16,-56.08,-70.11
+Obesity / GLP-1,VKTX,34.49,-0.4,9.91,32.2,1.5,-1.96
+Obesity / GLP-1,RYTM,120.39,0.35,0.86,39.28,14.78,12.47
+Obesity / GLP-1,HIMS,15.39,1.52,5.05,-40.12,-44.68,-52.6
+Video Games / Esports,U,50.52,-4.79,4.73,24.8,20.06,14.38
+Video Games / Esports,CRSR,12.24,-2.08,3.64,-0.57,-4.15,106.06
+Video Games / Esports,LOGI,99.04,0.04,-2.12,6.67,-2.63,-1.18
+Video Games / Esports,SONY,26.42,-2.47,-7.27,4.06,5.85,3.2
+Video Games / Esports,RBLX,57.1,-1.5,2.64,25.63,37.56,-29.53
+Video Games / Esports,NTES,103.65,-1.31,-0.59,-10.82,-11.45,-24.68
+Video Games / Esports,PLTK,2.02,-9.42,-15.13,0.5,-9.82,-48.86
+Video Games / Esports,SE,70.01,0.13,4.68,-8.81,-38.1,-45.12
+Video Games / Esports,TTWO,229.2,-4.62,0.82,17.54,7.04,-10.48
+Water,FELE,101.11,-0.68,2.84,0.15,1.85,5.84
+Water,MWA,23.85,0.89,-1.24,1.19,-0.21,0.13
+Water,PNR,70.79,0.88,-2.87,1.52,17.94,-32.02
+Water,WMS,120.8,1.48,-0.17,-11.18,-10.41,-16.59
+Water,WTS,372.68,1.78,4.34,3.43,4.82,35.02
+Water,ZWS,47.05,1.1,2.06,6.64,-1.2,1.2
+Water,BMI,164.32,0.48,-2.79,7.69,20.81,-5.79
+Water,ECL,312.3,0.6,1.1,2.5,11.95,18.96
+Water,ERII,7.37,0.14,8.22,2.79,-3.66,-45.37
+Water,VLTO,119.74,-0.26,-0.37,2.94,22.33,20.0
+Water,XYL,100.12,2.02,3.84,4.0,-7.2,-26.48
+Water,AWK,155.28,1.24,1.6,6.05,10.21,18.99
+Water,AWR,89.61,0.63,0.76,3.15,-0.04,23.63
+Water,CWT,50.44,1.14,-0.02,2.71,-0.18,16.41
+AI Compute & Foundry,AVGO,344.08,1.09,14.37,3.6,-3.66,-0.58
+AI Compute & Foundry,MRVL,161.45,4.89,23.31,-6.12,-22.69,89.99
+AI Compute & Foundry,TSM,376.05,1.47,9.85,-7.1,-9.82,23.75
+AI Compute & Foundry,INTC,63.06,4.23,15.77,4.15,-31.21,70.89
+AI Compute & Foundry,AMD,490.43,7.14,20.79,1.35,7.51,129.0
+AI Compute & Foundry,NVDA,150.57,-0.76,0.85,-27.15,-34.09,-19.27
+AI Compute & Foundry,CLS,230.19,0.13,19.92,-11.44,-25.71,-22.13
+AI Compute & Foundry,DELL,376.18,5.33,26.63,-7.89,-27.15,198.84
+AI Compute & Foundry,SMCI,25.93,1.37,11.24,-17.39,-31.53,-11.41
+Data Center Physical Layer,APLD,16.17,3.06,31.57,-9.21,-37.59,-34.05
+Data Center Physical Layer,DY,195.06,-0.55,9.81,-14.53,-34.0,-42.27
+Data Center Physical Layer,FIX,1250.67,0.58,13.74,-2.68,-20.85,34.01
+Data Center Physical Layer,IESC,203.25,-0.81,18.18,-0.06,-35.49,4.49
+Data Center Physical Layer,PWR,680.28,0.08,20.3,3.54,9.71,61.18
+Data Center Physical Layer,MOD,148.01,3.45,8.56,17.98,-20.69,10.86
+Data Center Physical Layer,TT,433.52,1.22,7.45,3.85,-2.62,11.39
+Data Center Physical Layer,DLR,171.25,-0.01,2.9,-4.99,-8.81,10.69
+Data Center Physical Layer,EQIX,1016.84,0.66,3.95,0.24,-2.3,32.72
+Data Center Physical Layer,IRM,106.81,-0.41,2.64,-8.47,-7.11,28.76
+Data Center Physical Layer,APH,82.08,0.27,12.32,-2.51,0.01,21.47
+Data Center Physical Layer,BE,227.18,0.62,48.59,6.15,-3.55,161.46
+Data Center Physical Layer,ETN,356.01,1.11,12.02,-9.11,-10.35,11.77
+Data Center Physical Layer,NVT,118.15,1.36,13.92,-8.6,-22.32,15.87
+Data Center Physical Layer,VRT,205.54,1.27,18.56,-12.9,-23.54,26.87
+AI in Healthcare,RXRX,3.49,1.45,32.45,-5.16,1.45,-14.67
+AI in Healthcare,SDGR,25.5,-11.49,4.59,-6.18,23.13,42.62
+AI in Healthcare,BFLY,6.15,1.49,12.02,-3.91,-15.64,61.84
+AI in Healthcare,CERT,11.13,-5.44,3.15,2.39,36.9,26.33
+AI in Healthcare,HTFL,45.0,-0.42,-2.43,-17.28,-9.47,54.37
+AI in Healthcare,IRTC,96.98,-2.26,-1.64,-23.26,-21.43,-45.34
+AI in Healthcare,HNGE,117.14,-1.05,7.41,0.26,29.07,152.19
+AI in Healthcare,TEM,64.11,1.54,17.12,-17.6,-0.85,8.57
+Medtech / Devices,BSX,44.1,0.02,-2.26,1.38,-6.07,-53.75
+Medtech / Devices,EW,104.96,0.05,-1.32,10.26,16.91,23.12
+Medtech / Devices,DXCM,71.54,-15.92,-15.68,-13.78,-20.25,7.79
+Medtech / Devices,PODD,132.13,-1.97,-7.39,-14.68,-12.25,-53.51
+Medtech / Devices,TNDM,16.2,-3.51,-15.89,-8.22,-20.7,-26.3
+Medtech / Devices,MDT,92.97,-1.68,-3.22,-5.98,-0.14,-3.22
+Medtech / Devices,PEN,323.1,0.13,-0.14,0.96,0.61,3.92
+Medtech / Devices,GMED,73.43,-0.07,1.73,-7.73,-6.0,-15.9
+Medtech / Devices,SYK,313.65,-0.73,-5.78,1.0,1.84,-10.76
+Medtech / Devices,INSP,56.61,-0.58,2.26,-8.55,-8.9,-38.62
+Medtech / Devices,ISRG,419.0,-0.35,-1.91,-4.93,13.3,-26.02
+Medtech / Devices,TMDX,95.77,-0.66,1.49,42.22,10.11,-21.27
+Aging Population,SCI,73.72,1.08,0.53,-1.88,-10.94,-5.45
+Aging Population,ALHC,6.94,9.12,4.99,-6.09,-48.76,-64.86
+Aging Population,HUM,431.75,-0.11,6.21,3.32,6.21,68.57
+Aging Population,BKD,9.33,-2.2,2.08,-10.03,-21.86,-13.53
+Aging Population,VTR,88.89,0.68,1.75,2.13,-3.5,14.87
+Aging Population,WELL,250.74,2.24,1.85,3.97,3.99,35.09
+Aging Population,ENSG,187.81,0.3,3.19,3.07,9.13,7.81
+Oil & Gas – E&P / Integrated,APA,45.2,-5.87,-0.62,-5.38,2.31,84.79
+Oil & Gas – E&P / Integrated,CHRD,128.81,-1.28,-3.08,-10.44,-12.97,38.95
+Oil & Gas – E&P / Integrated,COP,137.51,-2.25,1.84,-4.77,1.32,46.9
+Oil & Gas – E&P / Integrated,DVN,43.42,-2.99,2.29,-8.82,-11.01,18.54
+Oil & Gas – E&P / Integrated,EOG,149.75,-2.39,0.97,-3.49,2.6,42.61
+Oil & Gas – E&P / Integrated,FANG,181.5,-3.34,0.75,-5.64,-10.56,20.73
+Oil & Gas – E&P / Integrated,MTDR,48.49,-3.92,1.15,-10.72,-18.8,14.26
+Oil & Gas – E&P / Integrated,MUR,31.14,-6.54,-4.36,-21.08,-16.56,-0.35
+Oil & Gas – E&P / Integrated,OVV,62.34,-2.44,2.16,-6.16,-5.42,59.07
+Oil & Gas – E&P / Integrated,OXY,55.0,-1.93,1.95,-8.99,-9.26,33.75
+Oil & Gas – E&P / Integrated,PR,21.84,-3.15,2.44,-9.0,-8.0,55.67
+Oil & Gas – E&P / Integrated,CVX,212.33,-1.55,0.65,-5.74,0.48,39.32
+Oil & Gas – E&P / Integrated,XOM,161.37,-1.04,2.08,-9.07,-0.52,34.1
+Oilfield Services,LBRT,14.39,3.82,20.72,-2.84,-29.39,-22.05
+Oilfield Services,BKR,49.41,0.43,6.58,-6.4,-22.36,8.5
+Oilfield Services,HAL,31.57,-2.14,-0.13,-7.34,-15.34,11.71
+Oilfield Services,SLB,49.15,-1.52,1.3,-5.72,-14.39,28.06
+Oilfield Services,WFRD,78.61,-2.23,1.5,-10.36,-18.48,0.45
+Oilfield Services,FTI,62.39,-0.06,5.18,-6.52,-22.09,40.01
+Oilfield Services,NOV,17.89,-0.06,4.93,-3.24,-16.75,14.46
+Oilfield Services,HP,36.14,-2.3,2.0,-4.59,-19.72,26.01
+Oilfield Services,PTEN,11.0,-1.87,10.11,-6.38,-12.35,80.03
+Oilfield Services,RIG,4.89,-2.2,-2.78,-17.12,-18.77,18.4
+Oilfield Services,TDW,78.56,-2.89,4.61,1.45,-16.94,55.53
+Midstream / Pipelines,DTM,122.85,0.1,6.18,0.22,-4.46,2.65
+Midstream / Pipelines,KMI,33.11,-1.16,4.48,0.73,4.78,20.44
+Midstream / Pipelines,WMB,73.83,2.13,11.11,1.88,-0.3,22.82
+Midstream / Pipelines,EPD,36.9,-2.38,2.33,-1.6,-5.8,15.1
+Midstream / Pipelines,ET,19.43,-1.47,3.3,-3.62,-9.38,17.83
+Midstream / Pipelines,MPLX,56.96,-0.51,1.21,-0.94,-4.01,6.73
+Midstream / Pipelines,PAA,24.08,-1.35,2.38,-6.85,-5.68,34.08
+Midstream / Pipelines,AM,21.34,-0.93,3.49,1.91,-4.99,19.96
+Midstream / Pipelines,OKE,90.63,-0.79,4.84,-1.42,-5.35,23.31
+Midstream / Pipelines,TRGP,303.1,-1.41,6.15,1.52,3.26,64.28
+Midstream / Pipelines,WES,42.27,-2.51,4.32,-3.65,-14.07,7.01
+Refiners,CVI,31.78,-0.5,4.44,-34.61,-27.08,24.92
+Refiners,DINO,91.39,0.04,6.56,-19.38,-13.9,98.33
+Refiners,DK,56.03,0.07,5.98,-20.92,-22.61,88.91
+Refiners,PARR,65.09,1.24,9.17,-8.68,-20.6,85.23
+Refiners,PBF,61.21,1.53,8.66,-21.33,-18.74,125.7
+Refiners,MPC,375.78,-0.78,8.52,-12.07,-3.08,131.06
+Refiners,PSX,251.23,-0.62,6.42,-7.62,-1.35,94.69
+Refiners,VLO,356.86,0.04,10.48,-7.94,-3.73,119.21
+Natural Gas / LNG,AR,37.6,-2.69,1.27,-5.84,-5.27,9.11
+Natural Gas / LNG,EQT,51.39,-2.69,-0.27,-5.27,-7.59,-4.12
+Natural Gas / LNG,EXE,86.09,-1.79,-0.78,-4.27,-13.08,-21.99
+Natural Gas / LNG,RRC,50.26,-3.05,-0.73,-6.94,18.62,42.54
+Natural Gas / LNG,LNG,323.51,-0.79,7.13,3.97,11.23,66.42
+Natural Gas / LNG,NEXT,6.47,-2.27,6.24,-3.43,-12.8,22.77
+Natural Gas / LNG,VG,12.61,-3.3,7.41,-3.0,-12.91,84.9
+Gold & Silver Miners,EQX,9.93,2.27,9.48,-0.7,-24.31,-29.27
+Gold & Silver Miners,IAG,18.01,1.46,12.56,13.63,-13.99,9.22
+Gold & Silver Miners,FNV,262.46,0.96,7.23,16.14,-2.9,26.62
+Gold & Silver Miners,RGLD,259.16,2.46,7.41,12.23,-2.15,16.59
+Gold & Silver Miners,WPM,136.73,3.36,11.53,16.45,-12.71,16.35
+Gold & Silver Miners,AEM,178.79,2.52,10.91,6.88,-13.68,5.46
+Gold & Silver Miners,AU,81.01,2.31,3.94,-0.49,-27.46,-5.01
+Gold & Silver Miners,B,37.04,2.01,7.3,-0.03,-19.06,-14.95
+Gold & Silver Miners,GFI,36.38,1.03,6.81,5.27,-24.46,-16.67
+Gold & Silver Miners,KGC,20.03,2.35,8.74,0.5,-36.59,-28.87
+Gold & Silver Miners,NEM,110.84,2.38,9.27,3.14,-15.02,11.01
+Gold & Silver Miners,AG,12.61,2.35,12.29,-10.57,-41.05,-24.31
+Gold & Silver Miners,CDE,13.12,1.71,11.66,-2.16,-39.4,-26.42
+Gold & Silver Miners,HL,12.89,2.55,14.27,-2.42,-39.23,-32.83
+Gold & Silver Miners,PAAS,35.57,1.11,9.24,-7.1,-32.38,-31.35
+Copper,FCX,53.82,1.38,10.85,-12.87,-25.83,5.97
+Copper,SCCO,152.32,1.12,8.04,-12.2,-22.9,10.48
+Copper,TECK,57.34,0.53,11.23,-7.23,-16.68,19.73
+Copper,ERO,22.74,4.36,1.65,-25.3,-35.62,-19.62
+Copper,HBM,19.87,1.64,15.26,-7.32,-28.24,0.1
+Rare Earths & Critical Minerals,PPTA,17.35,1.34,14.07,8.0,-30.74,-28.34
+Rare Earths & Critical Minerals,UAMY,2.59,-2.26,17.19,-10.07,-49.61,-48.41
+Rare Earths & Critical Minerals,NB,2.76,-1.08,20.0,-7.38,-32.68,-47.92
+Rare Earths & Critical Minerals,CRML,3.33,-5.93,17.25,-46.72,-54.76,-52.02
+Rare Earths & Critical Minerals,MP,41.82,2.75,18.47,10.55,-22.24,-17.22
+Rare Earths & Critical Minerals,USAR,8.0,-1.72,21.4,-8.15,-54.78,-32.77
+Rare Earths & Critical Minerals,UUUU,6.35,-1.4,21.88,-12.29,-55.75,-56.33
+Rare Earths & Critical Minerals,TMC,2.46,4.68,26.8,6.49,-44.09,-60.13
+Steel & Aluminum,AA,36.92,-0.22,5.28,-6.51,-27.68,-30.52
+Steel & Aluminum,CENX,31.62,-1.09,7.08,-5.13,-33.45,-19.3
+Steel & Aluminum,KALU,103.48,1.43,9.4,-12.38,-35.63,-9.91
+Steel & Aluminum,RS,419.52,-0.74,0.89,-5.48,5.34,45.23
+Steel & Aluminum,CLF,11.45,-5.29,1.6,-19.02,-6.76,-13.78
+Steel & Aluminum,CMC,59.02,0.67,3.16,-11.09,-14.15,-14.74
+Steel & Aluminum,MT,61.16,1.19,5.61,1.22,-19.6,34.21
+Steel & Aluminum,NUE,262.9,1.61,5.86,-3.89,0.16,61.18
+Steel & Aluminum,STLD,225.08,1.61,3.79,-9.12,-8.52,32.83
+Agriculture,CTVA,8.29,1.59,0.73,-30.22,-37.65,-17.57
+Agriculture,FMC,4.06,-5.14,-0.98,-33.33,-68.72,-70.73
+Agriculture,AGCO,106.29,3.24,-0.31,-4.39,-15.52,1.89
+Agriculture,CNH,12.36,2.4,4.04,5.37,-10.69,34.06
+Agriculture,DE,665.79,3.14,3.86,-0.01,-4.12,43.01
+Agriculture,LNN,101.95,1.38,3.36,-5.05,-17.01,-13.51
+Agriculture,CF,120.24,-0.92,2.33,2.94,-12.75,55.47
+Agriculture,MOS,21.88,0.0,7.52,18.78,-14.16,-9.17
+Agriculture,NTR,69.26,-0.79,3.62,-0.09,-14.21,12.22
+Agriculture,ADM,67.23,-0.12,0.86,-4.77,-20.32,16.94
+Agriculture,BG,92.63,-0.12,5.08,-2.21,-22.89,3.99
+Infrastructure & Materials,CRH,96.44,2.75,-0.88,3.11,4.78,-22.72
+Infrastructure & Materials,EXP,185.66,1.32,-0.93,-3.68,-4.09,-10.17
+Infrastructure & Materials,KNF,53.58,2.47,-0.19,-8.46,-13.76,-23.84
+Infrastructure & Materials,MLM,561.14,3.61,4.58,3.19,10.26,-9.88
+Infrastructure & Materials,USLM,113.16,3.04,8.1,-6.51,-2.31,-5.5
+Infrastructure & Materials,VMC,290.05,1.22,-0.32,1.91,11.46,1.69
+Infrastructure & Materials,GVA,130.47,-1.01,5.12,-2.13,9.2,13.11
+Infrastructure & Materials,STRL,325.08,-0.78,24.7,-9.99,-29.34,6.16
+Infrastructure & Materials,ACM,83.67,-0.07,0.29,26.29,25.2,-12.23
+Infrastructure & Materials,J,154.18,1.49,5.97,-3.55,4.5,16.4
+Shipping & Logistics,CHRW,147.75,2.43,2.02,10.67,0.72,-8.09
+Shipping & Logistics,GXO,59.83,3.69,8.7,14.99,26.81,13.66
+Shipping & Logistics,DAC,147.41,1.28,5.45,-3.74,-4.37,56.52
+Shipping & Logistics,MATX,199.88,0.82,5.67,-9.79,-10.07,61.78
+Shipping & Logistics,ZIM,30.8,-0.55,-0.26,5.12,11.63,45.08
+Shipping & Logistics,SBLK,27.65,1.02,1.58,1.28,-13.24,43.86
+Shipping & Logistics,FDX,324.91,0.28,5.19,2.17,0.19,39.59
+Shipping & Logistics,UPS,119.13,1.16,6.87,9.12,15.1,20.1
+Shipping & Logistics,FRO,46.9,-3.97,-1.57,-10.58,3.26,114.94
+Shipping & Logistics,INSW,103.88,-2.09,1.46,-0.83,1.6,113.96
+Shipping & Logistics,STNG,77.02,-3.86,-3.31,-11.82,-3.86,51.52
+Shipping & Logistics,TNK,87.82,-1.8,-0.35,-8.12,-4.37,64.4
+Shipping & Logistics,ODFL,185.43,0.74,6.17,4.36,-0.17,18.26
+Shipping & Logistics,XPO,195.0,1.96,10.42,2.01,5.52,43.48
+Cannabis / Psychedelics,ACB,4.26,-0.93,2.9,-17.44,9.51,0.95
+Cannabis / Psychedelics,CGC,0.48,-3.37,8.77,-32.62,-51.04,-58.21
+Cannabis / Psychedelics,CRON,3.19,-3.77,0.0,-5.62,-2.15,21.29
+Cannabis / Psychedelics,SNDL,1.35,-0.74,3.05,0.0,-4.26,-18.67
+Cannabis / Psychedelics,TLRY,2.14,0.0,16.94,-19.25,-52.76,-76.3
+Cannabis / Psychedelics,CMPS,9.71,1.89,8.86,13.04,-26.94,40.72
+Memory & Storage,RMBS,84.07,7.36,22.09,-4.66,-0.32,-8.51
+Memory & Storage,SIMO,167.84,-2.19,21.84,-16.87,-28.79,81.06
+Memory & Storage,MU,761.1,5.78,26.59,-10.99,-20.57,166.67
+Memory & Storage,STX,581.69,0.75,23.15,-4.07,-27.16,111.22
+Memory & Storage,WDC,329.78,2.04,21.04,-5.06,-25.32,91.43
+Memory & Storage,SNDK,101.12,12.27,37.37,-28.19,-47.98,240.79
+Memory & Storage,NTAP,175.19,4.56,6.18,-8.17,-5.5,63.59
+Memory & Storage,P,119.32,6.9,26.01,1.42,21.57,78.06
+Semi Equipment & Chip Design,AMAT,344.08,3.88,10.57,-9.91,-21.07,33.89
+Semi Equipment & Chip Design,LRCX,210.94,5.94,14.02,-8.57,-27.92,23.23
+Semi Equipment & Chip Design,CDNS,306.2,-0.29,3.84,-5.42,0.43,-2.04
+Semi Equipment & Chip Design,SNPS,425.95,-0.33,5.15,-7.98,2.32,-9.32
+Semi Equipment & Chip Design,ARM,179.63,3.34,11.22,-11.29,-25.95,64.33
+Semi Equipment & Chip Design,CAMT,104.6,-0.14,9.33,-6.91,-24.69,-1.65
+Semi Equipment & Chip Design,KLAC,154.29,4.99,14.97,-1.22,-10.78,26.98
+Semi Equipment & Chip Design,NVMI,341.75,3.96,15.8,12.9,-3.1,4.07
+Semi Equipment & Chip Design,ONTO,203.13,4.32,18.0,0.37,-19.54,28.68
+Semi Equipment & Chip Design,ASML,1368.22,4.33,5.0,-11.85,-16.89,27.89
+Semi Equipment & Chip Design,ENTG,170.78,11.13,33.04,11.8,30.67,102.71
+Semi Equipment & Chip Design,AMKR,36.24,4.53,13.18,-3.67,-22.8,-8.21
+Semi Equipment & Chip Design,ASX,35.69,5.09,21.02,-8.6,-4.65,121.68
+Semi Equipment & Chip Design,FORM,86.63,6.63,19.77,-10.5,-10.47,55.31
+Semi Equipment & Chip Design,TER,254.92,5.78,20.16,-5.36,-24.71,31.7
+"Analog, Edge & Power Semis",ADI,365.89,4.01,9.84,-12.84,2.63,34.92
+"Analog, Edge & Power Semis",TXN,294.63,3.43,9.05,-5.72,16.07,69.83
+"Analog, Edge & Power Semis",MCHP,66.83,8.09,15.91,-14.2,-8.58,4.89
+"Analog, Edge & Power Semis",NXPI,286.82,8.85,18.05,9.14,27.48,32.14
+"Analog, Edge & Power Semis",ON,71.55,2.57,14.52,-1.45,-2.85,32.13
+"Analog, Edge & Power Semis",QCOM,169.03,1.46,0.22,2.8,0.27,-1.18
+"Analog, Edge & Power Semis",LSCC,143.97,18.09,46.56,35.92,26.7,95.66
+"Analog, Edge & Power Semis",SITM,472.5,4.35,22.37,6.21,-17.75,33.78
+"Analog, Edge & Power Semis",MPWR,1458.09,6.31,22.05,9.77,20.14,60.87
+"Analog, Edge & Power Semis",NVTS,8.74,5.94,28.53,2.1,-21.26,22.41
+AI Networking & Optics,ALAB,217.5,4.8,14.27,-6.9,-23.1,30.74
+AI Networking & Optics,CRDO,113.55,0.47,6.33,-24.76,-30.83,-21.09
+AI Networking & Optics,GLW,119.63,3.37,19.34,-5.16,-18.06,36.63
+AI Networking & Optics,CIEN,293.4,0.71,20.85,-2.23,-7.58,25.45
+AI Networking & Optics,AAOI,43.73,1.7,18.13,-31.64,-56.44,25.44
+AI Networking & Optics,COHR,270.04,3.61,37.64,30.15,2.13,46.31
+AI Networking & Optics,FN,360.91,2.67,24.58,-0.67,-8.63,-20.73
+AI Networking & Optics,LITE,612.64,4.31,28.55,-9.93,-27.7,66.21
+AI Networking & Optics,ANET,201.15,1.14,22.66,18.39,5.07,53.51
+AI Networking & Optics,CSCO,109.06,7.51,15.77,5.91,0.41,41.58
+AI Software & Agents,AI,7.19,-34.46,-28.1,-37.69,-34.04,-46.66
+AI Software & Agents,PLTR,181.77,-1.13,11.11,3.63,-0.42,2.26
+AI Software & Agents,ADBE,217.81,-2.24,-6.45,-11.51,-23.78,-37.77
+AI Software & Agents,MDB,260.02,-4.01,-17.07,-22.47,-32.37,-38.04
+AI Software & Agents,SNOW,283.61,-5.07,5.94,-3.87,-20.44,29.29
+AI Software & Agents,CRM,182.88,-4.93,-7.27,-17.7,-30.84,-30.97
+AI Software & Agents,NOW,87.75,-2.54,-4.79,-19.61,-39.73,-42.72
+AI Software & Agents,PATH,11.41,-4.12,-8.13,-13.1,-37.38,-30.38
+AI Software & Agents,INOD,34.27,3.5,7.46,-18.21,-37.75,-32.74
+AI Software & Agents,SOUN,3.26,2.52,23.25,-20.87,-51.63,-67.3
+Power Producers & Utilities,CEG,263.5,0.9,11.99,0.04,-7.56,-25.41
+Power Producers & Utilities,NRG,102.9,1.1,11.92,6.9,-7.99,-35.38
+Power Producers & Utilities,TLN,398.27,3.24,13.27,11.47,30.36,6.25
+Power Producers & Utilities,VST,133.72,-0.31,10.22,-4.21,-7.28,-17.11
+Power Producers & Utilities,AEP,130.3,0.01,2.12,0.34,4.48,13.0
+Power Producers & Utilities,D,69.83,-0.16,2.71,4.57,4.55,19.18
+Power Producers & Utilities,DUK,131.35,0.03,-0.42,3.83,8.2,12.06
+Power Producers & Utilities,ETR,110.13,0.42,2.62,1.11,2.18,19.15
+Power Producers & Utilities,NEE,87.44,-0.03,2.38,3.69,4.02,8.92
+Power Producers & Utilities,SO,96.15,0.27,1.21,2.56,8.31,10.26
+Banks,IBKR,77.15,0.7,3.22,-0.4,-17.0,19.97
+Banks,SCHW,90.53,-1.98,-3.12,1.4,-17.98,-9.39
+Banks,GS,842.57,-0.52,5.19,-5.97,-18.82,-4.14
+Banks,MS,173.73,-0.61,3.69,-6.64,-20.0,-2.14
+Banks,BAC,47.49,-2.08,-2.16,-4.37,-24.67,-13.65
+Banks,C,117.62,-1.3,3.79,-4.15,-14.85,0.8
+Banks,JPM,320.91,-1.29,1.32,-5.05,-11.37,-0.41
+Banks,WFC,81.06,-0.98,0.15,-5.23,-9.12,-13.03
+Banks,FITB,49.77,-2.03,-3.75,-7.71,-9.46,6.32
+Banks,HBAN,14.34,-2.25,-3.63,-9.58,-15.94,-17.35
+Banks,MTB,208.37,-1.59,-3.31,-6.17,-13.2,3.42
+Banks,PNC,214.38,-2.36,-2.7,-6.55,-12.56,2.71
+Banks,TFC,46.4,-1.86,-3.11,-6.09,-10.09,-5.71
+Banks,USB,56.94,-2.65,-2.75,-4.93,-10.37,6.71
+Exchanges & Financial Data,CBOE,369.73,0.24,5.1,7.39,23.86,47.3
+Exchanges & Financial Data,CME,317.08,-2.02,1.71,4.28,12.42,16.11
+Exchanges & Financial Data,ICE,176.66,-1.78,-0.65,3.35,7.33,9.08
+Exchanges & Financial Data,NDAQ,111.58,-1.13,4.21,4.31,13.04,14.88
+Exchanges & Financial Data,FDS,324.19,-1.61,-0.11,-2.53,3.59,11.72
+Exchanges & Financial Data,MCO,484.27,-0.75,-0.29,-3.86,-3.97,-5.2
+Exchanges & Financial Data,MSCI,656.21,-1.75,3.67,2.57,14.19,14.38
+Exchanges & Financial Data,SPGI,461.07,-1.48,0.07,-1.06,2.33,-6.74
+Exchanges & Financial Data,TRI,107.47,-2.25,-1.72,-2.46,-3.84,-18.52
+Alternative Asset Managers,BAM,55.41,0.27,6.31,8.75,10.18,5.76
+Alternative Asset Managers,BX,124.05,1.27,4.29,4.96,-9.9,-19.52
+Alternative Asset Managers,CG,41.34,0.83,4.82,1.08,-13.42,-30.06
+Alternative Asset Managers,KKR,96.76,0.62,2.83,0.8,-11.84,-24.1
+Alternative Asset Managers,TPG,49.99,0.99,5.82,3.31,-6.08,-21.69
+Alternative Asset Managers,APO,124.28,1.21,3.15,9.45,-7.59,-14.15
+Alternative Asset Managers,ARES,140.14,2.1,4.63,8.69,-0.98,-13.3
+Alternative Asset Managers,OWL,10.09,4.67,9.55,-2.32,-14.78,-32.46
+Large Pharma & Biotech,AMGN,477.52,-1.01,1.76,3.53,7.52,45.89
+Large Pharma & Biotech,GILD,171.8,-1.38,-2.8,2.59,13.61,39.97
+Large Pharma & Biotech,REGN,1001.37,0.28,1.99,2.88,18.72,29.73
+Large Pharma & Biotech,VRTX,532.75,-1.32,-5.56,0.37,-4.52,17.51
+Large Pharma & Biotech,ABBV,285.6,-0.21,-3.02,-0.14,9.76,24.99
+Large Pharma & Biotech,AZN,186.27,-0.08,1.12,1.3,13.05,1.31
+Large Pharma & Biotech,BMY,63.13,0.08,2.55,2.3,-7.28,17.04
+Large Pharma & Biotech,JNJ,264.38,-1.18,-3.49,-0.67,-5.05,27.75
+Large Pharma & Biotech,LLY,1390.95,-1.39,-0.09,-1.31,19.95,29.43
+Large Pharma & Biotech,MRK,142.75,0.02,1.75,-1.33,-6.3,35.62
+Large Pharma & Biotech,PFE,28.32,-1.01,-0.49,-5.6,-1.7,13.73
+Managed Care & Health Services,HCA,461.93,1.1,-5.92,-0.2,12.89,-1.06
+Managed Care & Health Services,THC,273.97,1.75,-2.38,2.73,3.98,37.87
+Managed Care & Health Services,UHS,175.7,0.6,-7.8,-0.81,3.84,-19.41
+Managed Care & Health Services,CI,269.22,-0.14,-0.81,-8.87,-5.95,-2.18
+Managed Care & Health Services,CNC,64.91,0.4,0.26,-3.81,-4.57,57.74
+Managed Care & Health Services,CVS,85.31,1.32,5.24,-6.67,-12.23,7.5
+Managed Care & Health Services,ELV,387.47,0.87,-0.57,-6.35,-6.58,10.53
+Managed Care & Health Services,HUM,431.75,-0.11,6.21,3.32,6.21,68.57
+Managed Care & Health Services,MOH,210.08,1.51,2.16,1.07,3.53,21.06
+Managed Care & Health Services,UNH,362.97,1.04,4.85,-10.25,-9.47,9.95
+Commercial Aerospace,HEI,366.71,2.99,8.99,8.58,12.59,13.33
+Commercial Aerospace,HWM,231.35,1.5,9.61,3.69,-11.19,12.84
+Commercial Aerospace,TDG,1219.12,1.32,5.94,0.92,5.29,-8.33
+Commercial Aerospace,WWD,372.25,1.97,8.15,11.89,8.67,23.13
+Commercial Aerospace,GE,339.54,0.41,7.12,5.88,1.82,10.23
+Commercial Aerospace,RTX,205.49,0.85,4.74,0.82,1.66,12.04
+Commercial Aerospace,HXL,79.41,1.72,6.45,-2.96,-14.09,7.46
+Commercial Aerospace,BA,173.57,0.39,5.49,0.15,-17.55,-20.06
+Homebuilders & Housing,BLDR,59.94,2.01,-1.9,-5.77,-6.61,-41.74
+Homebuilders & Housing,HD,354.87,-0.41,-1.77,6.36,11.57,3.13
+Homebuilders & Housing,LOW,238.08,0.68,1.03,11.58,17.92,-1.28
+Homebuilders & Housing,DHI,147.1,-0.43,-6.23,1.29,1.86,2.13
+Homebuilders & Housing,KBH,47.08,-0.44,-5.73,-3.78,-10.0,-16.54
+Homebuilders & Housing,LEN,78.92,-0.74,-9.07,-8.33,-6.55,-23.23
+Homebuilders & Housing,NVR,5646.67,-1.18,-6.15,-6.27,-11.41,-22.57
+Homebuilders & Housing,PHM,126.98,0.0,-5.83,0.08,2.15,8.29
+Homebuilders & Housing,TOL,143.96,-1.03,-6.82,-3.54,1.52,6.46
+Homebuilders & Housing,RKT,14.9,-4.36,-2.61,7.89,4.78,-23.04
+Travel & Leisure,DAL,84.0,1.56,1.27,0.86,6.67,21.04
+Travel & Leisure,UAL,108.95,1.83,4.24,1.62,0.27,-2.57
+Travel & Leisure,CCL,29.4,0.68,5.0,0.68,25.21,-3.73
+Travel & Leisure,NCLH,19.14,-0.05,12.59,9.87,22.77,-14.25
+Travel & Leisure,RCL,333.1,0.74,6.05,6.36,25.44,19.42
+Travel & Leisure,HLT,368.93,-1.25,0.75,1.4,17.36,28.44
+Travel & Leisure,MAR,424.05,-0.73,1.99,1.84,26.18,36.68
+Travel & Leisure,ABNB,182.18,-1.16,5.83,9.12,-1.66,34.23
+Travel & Leisure,BKNG,147.92,-2.3,-1.06,-4.98,-24.19,-30.95
+Travel & Leisure,EXPE,252.96,-0.58,4.85,-11.48,-16.55,-10.71
+Consumer Retail,COST,1095.26,0.46,0.78,7.46,18.35,27.01
+Consumer Retail,TGT,175.95,-0.18,2.17,13.96,7.28,80.0
+Consumer Retail,WMT,126.04,-0.47,-4.47,0.95,16.25,13.13
+Consumer Retail,DECK,80.98,-0.58,-5.35,-3.7,-4.17,-21.89
+Consumer Retail,LULU,103.14,-0.74,-4.0,-3.56,-15.3,-50.37
+Consumer Retail,AMZN,258.78,-1.41,5.87,3.23,-0.05,12.11
+Consumer Retail,CPNG,16.68,0.54,3.67,9.52,7.54,-29.29
+Consumer Retail,MELI,1496.49,-1.81,1.99,-9.97,-24.84,-25.71
+Consumer Retail,SHOP,140.92,-1.15,5.64,-1.16,-3.4,-12.46
+Consumer Retail,ROST,206.81,-0.39,-7.37,-10.7,-10.73,14.81
+Consumer Retail,TJX,137.53,0.67,-5.86,-0.07,4.04,-10.47
+Consumer Staples,KO,94.85,0.29,-2.81,0.05,6.8,35.67
+Consumer Staples,PEP,139.51,-1.32,-3.07,1.63,-0.36,-2.79
+Consumer Staples,GIS,33.33,-1.19,-8.06,-2.2,-15.1,-28.32
+Consumer Staples,MDLZ,66.46,-0.75,-1.99,2.06,8.15,23.46
+Consumer Staples,CL,98.46,-0.12,-1.2,2.97,9.29,24.6
+Consumer Staples,KMB,109.56,0.27,0.1,4.88,1.49,8.59
+Consumer Staples,PG,175.15,0.48,1.11,8.08,19.21,22.22
+Consumer Staples,MO,77.13,-0.27,1.11,0.25,10.99,33.77
+Consumer Staples,PM,188.05,1.35,2.02,-9.6,1.01,17.24
+Digital Media & Advertising,APP,400.83,-5.1,5.77,63.26,27.82,-40.51
+Digital Media & Advertising,TTD,14.78,1.37,4.9,14.93,-2.05,-61.06
+Digital Media & Advertising,GOOGL,291.71,0.03,6.81,4.17,-14.82,-6.8
+Digital Media & Advertising,META,627.51,-2.91,2.89,1.04,2.76,-4.94
+Digital Media & Advertising,PINS,21.53,0.51,9.23,5.75,3.26,-16.84
+Digital Media & Advertising,RDDT,97.57,0.4,6.62,1.48,-37.45,-57.55
+Digital Media & Advertising,SNAP,5.61,-3.28,11.31,0.36,-1.58,-30.48
+Digital Media & Advertising,DIS,129.95,-1.07,3.46,13.81,21.27,14.22
+Digital Media & Advertising,NFLX,59.78,-0.7,0.62,-5.74,-27.69,-36.24
+Digital Media & Advertising,ROKU,160.52,0.09,3.48,4.36,5.72,11.14
+Digital Media & Advertising,SPOT,629.89,-0.77,2.18,4.97,12.46,8.47
