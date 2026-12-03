@@ -37,3 +37,17 @@ Daily snapshots are saved to `data/history/` for future trend charts.
   Only `ticker` is required; name and theme fill in from `tickers.csv` when blank. A `CASH` row is ignored.
 - Changes appear on the next nightly run (or run the workflow manually).
 - No share counts or dollar values are stored or published.
+
+## Breadth page
+`docs/breadth.html`: daily breadth table (last 20/40/60 sessions) over every stock in the nightly download.
+- Primary: stocks up/down 4%+ today, 5- and 10-day up/down ratios. Secondary: up/down 25%+ in a quarter and month,
+  50%+ in a month, 13%+ in 34 days. Trend: % above 50D/200D, 52-week highs/lows. Also 10x ATR extension count and universe size.
+- A stock counts on a given day if it closed at or above `BR_MIN_PRICE` with 20-day average volume of at least `BR_MIN_VOL` shares.
+
+## Theme Strength page
+`docs/strength.html`: switch between **Mega themes**, **Themes** and **Sub-themes** from `data/theme_map.csv`
+(columns `mega_theme,theme,subtheme,ticker,company,exposure,primary,basis`; a ticker can appear in several rows).
+- Relative strength is measured against the population: every downloaded stock priced at least `RS_MIN_PRICE`
+  with 50-day average dollar volume of at least `RS_MIN_DVOL`.
+- Chart: y = group median return minus population median for the chosen period; x = % above 50D, average RS rank, or % RS 80+.
+- Click a group to list its stocks with their RS ranks (1-99 percentile vs the population).

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Breadth · Theme Monitor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F5F8;--panel:#FFFFFF;--ink:#16202F;--muted:#677286;--line:#DDE2EA;--up:#0B7A55;--down:#C0392B;--sel:#2C5BD4;--selbg:#E8EEFC;--warn:#A05A00;--warnbg:#FFF1DB;--upbg:11,122,85;--downbg:192,57,43;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0F1520;--panel:#161E2B;--ink:#E6EBF2;--muted:#8D98AA;--line:#273244;--up:#3FC99A;--down:#F06B5B;--sel:#7EA2FF;--selbg:#1E2A44;--warn:#F2B35E;--warnbg:#3A2A12;--upbg:63,201,154;--downbg:240,107,91;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:14px/1.45 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.wrap{max-width:1400px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px;margin-bottom:6px}
+h1{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:0}
+.nav{display:flex;gap:4px}.nav a{color:var(--muted);text-decoration:none;padding:4px 10px;border-radius:7px;font-weight:500}
+.nav a[aria-current]{background:var(--selbg);color:var(--sel)}
+.asof{color:var(--muted)}
+.lead{color:var(--muted);margin:0 0 16px}
+.lead b{color:var(--ink);font-weight:600}
+h2{font-size:17px;font-weight:600;margin:26px 0 4px}
+.hint{color:var(--muted);margin:0 0 10px;font-size:13px;max-width:80ch}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0 12px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.seg button{all:unset;cursor:pointer;padding:6px 12px;color:var(--muted);font-weight:500}
+.seg button[aria-pressed=true]{background:var(--selbg);color:var(--sel)}
+.big button{padding:8px 16px;font-size:15px}
+label.chk{display:inline-flex;gap:6px;align-items:center;color:var(--muted);cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--sel);outline-offset:-2px}
+input[type=search]{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 9px}
+.scroll{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:900px}
+th,td{padding:7px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:12.5px;cursor:pointer;user-select:none;background:var(--panel)}
+th.l,td.l{text-align:left}
+tbody tr:last-child td{border-bottom:0}
+.up{color:var(--up)}.down{color:var(--down)}.muted{color:var(--muted)}
+.tag{font-size:11.5px;color:var(--muted)}
+.star{color:var(--sel);font-weight:700}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:10px;background:var(--selbg);color:var(--sel)}
+.badge.w{background:var(--warnbg);color:var(--warn)}
+.tt{display:inline-flex;gap:2px;vertical-align:middle;margin-left:6px}
+.tt i{width:6px;height:12px;border-radius:2px;background:var(--line)}
+.tt i.on{background:var(--up)}
+.rs{font-weight:700}
+.empty{padding:18px;color:var(--muted)}
+.foot{color:var(--muted);font-size:12.5px;margin-top:24px;max-width:80ch}
+.demo{background:var(--warnbg);color:var(--warn);padding:8px 12px;border-radius:8px;margin-bottom:12px}
+
+
+.market{display:grid;grid-template-columns:minmax(220px,1fr) minmax(340px,1.35fr) minmax(220px,1fr) minmax(220px,1fr);gap:12px;margin:0 0 16px}
+.mcard{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.mcard h3{font-size:12.5px;font-weight:600;color:var(--muted);margin:0 0 8px;text-transform:uppercase;letter-spacing:.04em}
+.mcard.rg{border-left:4px solid var(--rg)}
+.mcard.up{--rg:var(--up)}.mcard.down{--rg:var(--down)}.mcard.mid{--rg:#C98A00}
+.mcard .lab{font-weight:700;font-size:20px;color:var(--rg);margin-bottom:4px}
+.mcard .note{color:var(--muted);font-size:13px;margin-bottom:8px}
+.mcard .big{font-size:20px;font-weight:700}
+.mcard .sub{color:var(--muted);font-size:12.5px}
+.mcard table{min-width:0;width:100%}
+.mcard td,.mcard th{padding:4px 5px;border:0;font-size:13px;cursor:default;position:static}
+.mcard svg{display:block;margin-top:6px;width:100%}
+@media (max-width:1100px){.market{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.market{grid-template-columns:1fr}}
+</style><style>
+.bars{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin:6px 0 14px}
+.bar{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600}
+.bar .track{display:flex;width:110px;height:8px;border-radius:4px;overflow:hidden;background:var(--line)}
+.bar .a{background:var(--up)}.bar .b{background:var(--down)}
+.bar .c{background:var(--sel)}.bar .d{background:#E0A030}
+.bt{min-width:1250px}
+.bt th,.bt td{text-align:center;padding:7px 8px;border-right:1px solid var(--line)}
+.bt th{cursor:default;white-space:normal;line-height:1.25;vertical-align:middle}
+.bt th.grp{font-size:13px;text-transform:none;letter-spacing:0}
+.bt .g1{background:rgba(224,160,48,.20);color:var(--ink)}
+.bt .g2{background:rgba(var(--upbg),.18);color:var(--ink)}
+.bt .g3{background:rgba(126,162,255,.20);color:var(--ink)}
+.bt .g4{background:rgba(160,110,230,.20);color:var(--ink)}
+.bt td.dt{text-align:left;font-weight:600;position:sticky;left:0;background:var(--panel);z-index:1}
+.bt th.dt{position:sticky;left:0;z-index:2;background:var(--panel)}
+.bt td{font-weight:600}
+.legend{color:var(--muted);font-size:12.5px;margin:12px 0 0;max-width:110ch}
+.legend b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Breadth</h1>
+    <nav class="nav"><a href="index.html">Themes</a><a href="strength.html">Theme Strength</a><a aria-current="page" href="breadth.html">Breadth</a><a href="setups.html">Setups</a><a href="brief.html">Brief</a><a href="positions.html">Positions</a></nav>
+    <div class="asof" id="asof"></div>
+  </header>
+  <div id="demo"></div>
+  <div class="bars" id="bars"></div>
+  <div class="controls"><div class="seg" id="len" role="group" aria-label="Sessions shown"></div></div>
+  <div class="scroll"><table class="bt" id="bt"><thead></thead><tbody></tbody></table></div>
+  <p class="legend" id="legend"></p>
+</div>
+<script>
+const D = /*__DATA__*/null;
+const $ = s => document.querySelector(s);
+let N = 20;
+const COLS = [
+  // key, label, group, kind
+  ["up4","Stocks Up 4%+ Today",1,"up4"],["dn4","Stocks Down 4%+ Today",1,"dn4"],
+  ["r5","5 Day Ratio",1,"ratio"],["r10","10 Day Ratio",1,"ratio"],
+  ["uq","Up 25%+ Quarter",2,"pu:dq"],["dq","Down 25%+ Quarter",2,"pd:uq"],
+  ["um","Up 25%+ Month",2,"pu:dm"],["dm","Down 25%+ Month",2,"pd:um"],
+  ["um50","Up 50%+ Month",2,"pu:dm50"],["dm50","Down 50%+ Month",2,"pd:um50"],
+  ["u34","Up 13%+ 34 Days",2,"pu:d34"],["d34","Down 13%+ 34 Days",2,"pd:u34"],
+  ["a50",">50DMA",3,"pct"],["a200",">200DMA",3,"pct"],["nh","52W Highs",3,"pu:nl"],["nl","52W Lows",3,"pd:nh"],
+  ["atr10","10x ATR Ext.",4,"plain"],["n","Stock Universe",4,"plain"]];
+const GROUPS = {1:"Primary Breadth Indicators",2:"Secondary Breadth Indicators",3:"Trend",4:"Other"};
+const fill = (rgb,a) => `background:rgba(var(${rgb}),${Math.min(a,.85).toFixed(2)});color:${a>.45?"#fff":"inherit"}`;
+function style(kind, v, r){
+  if(v==null) return "";
+  if(kind==="up4") return v>=300 ? fill("--upbg", .25+Math.min((v-300)/700,1)*.55) : "";
+  if(kind==="dn4") return v>=300 ? fill("--downbg", .25+Math.min((v-300)/700,1)*.55) : "";
+  if(kind==="ratio"){ const x=Math.abs(Math.log(v)); return fill(v>=1?"--upbg":"--downbg", .2+Math.min(x/1.4,1)*.6); }
+  if(kind==="pct"){ if(v>=60) return fill("--upbg",.2+Math.min((v-60)/30,1)*.6); if(v<=40) return fill("--downbg",.2+Math.min((40-v)/30,1)*.6); return ""; }
+  if(kind.startsWith("pu:")||kind.startsWith("pd:")){
+    const o=r[kind.slice(3)]; if(o==null) return "";
+    const ratio=(v+1)/(o+1); if(ratio<1.5) return "";
+    return fill(kind[1]==="u"?"--upbg":"--downbg", .2+Math.min((ratio-1.5)/3,1)*.6);
+  }
+  return "";
+}
+const num = (k,v) => v==null?"–":(k==="r5"||k==="r10")?v.toFixed(2):(k==="a50"||k==="a200")?v.toFixed(1)+"%":v.toLocaleString();
+function render(){
+  const rows = D.rows.slice(0,N);
+  const g = COLS.reduce((a,c)=>(a[c[2]]=(a[c[2]]||0)+1,a),{});
+  $("#bt thead").innerHTML =
+    `<tr><th class="dt g1" rowspan="2">Date</th>${Object.keys(g).map(k=>`<th class="grp g${k}" colspan="${g[k]}">${GROUPS[k]}</th>`).join("")}</tr>`+
+    `<tr>${COLS.map(c=>`<th class="g${c[2]}">${c[1]}</th>`).join("")}</tr>`;
+  $("#bt tbody").innerHTML = rows.map(r=>`<tr><td class="dt">${r.d}</td>${COLS.map(([k,,,kind])=>`<td style="${style(kind,r[k],r)}">${num(k,r[k])}</td>`).join("")}</tr>`).join("");
+}
+function init(){
+  $("#asof").textContent = `Close of ${D.as_of} · built ${D.generated}`;
+  if(D.demo) $("#demo").innerHTML = `<div class="demo">Demo data. Run the workflow for live numbers.</div>`;
+  const r = D.rows[0];
+  const bar = (a,b,la,lb,ca,cb) => { const t=(a+b)||1; return `<div class="bar"><span style="color:var(--${ca==="a"?"up":"sel"})">${la} ${(a/t*100).toFixed(1)}% (${a.toLocaleString()})</span><span class="track"><span class="${ca}" style="width:${a/t*100}%"></span><span class="${cb}" style="width:${b/t*100}%"></span></span><span style="color:var(--${cb==="b"?"down":"warn"})">${lb} ${(b/t*100).toFixed(1)}% (${b.toLocaleString()})</span></div>`; };
+  $("#bars").innerHTML = bar(r.adv,r.dec,"Advancing","Declining","a","b") + bar(r.nh,r.nl,"52W highs","52W lows","c","d");
+  $("#len").innerHTML = [20,40,60].map(n=>`<button aria-pressed="${n===N}" data-n="${n}">${n} days</button>`).join("");
+  $("#len").onclick = e => { const b=e.target.closest("button"); if(!b) return; N=+b.dataset.n; [...$("#len").children].forEach(x=>x.setAttribute("aria-pressed",x===b)); render(); };
+  $("#legend").innerHTML = `Population: stocks closing at or above <b>$${D.min_price}</b> with 20-day average volume of at least <b>${D.min_vol.toLocaleString()}</b> shares that day. `+
+    `<b>Ratios</b> = stocks up 4%+ ÷ stocks down 4%+ summed over 5 or 10 days (green above 1). `+
+    `<b>Quarter</b> = 63 sessions, <b>month</b> = 21. A shaded Up/Down cell means it outnumbers its pair by 1.5× or more. `+
+    `<b>10x ATR Ext.</b> = stocks trading 10 or more 14-day ATRs above their 50-day average. 52W highs/lows use closing prices.`;
+  render();
+}
+init();
+</script>
+</body>
+</html>

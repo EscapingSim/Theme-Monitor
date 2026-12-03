@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Theme Strength · Theme Monitor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F5F8;--panel:#FFFFFF;--ink:#16202F;--muted:#677286;--line:#DDE2EA;--up:#0B7A55;--down:#C0392B;--sel:#2C5BD4;--selbg:#E8EEFC;--warn:#A05A00;--warnbg:#FFF1DB;--upbg:11,122,85;--downbg:192,57,43;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0F1520;--panel:#161E2B;--ink:#E6EBF2;--muted:#8D98AA;--line:#273244;--up:#3FC99A;--down:#F06B5B;--sel:#7EA2FF;--selbg:#1E2A44;--warn:#F2B35E;--warnbg:#3A2A12;--upbg:63,201,154;--downbg:240,107,91;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:14px/1.45 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.wrap{max-width:1400px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px;margin-bottom:6px}
+h1{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:0}
+.nav{display:flex;gap:4px}.nav a{color:var(--muted);text-decoration:none;padding:4px 10px;border-radius:7px;font-weight:500}
+.nav a[aria-current]{background:var(--selbg);color:var(--sel)}
+.asof{color:var(--muted)}
+.lead{color:var(--muted);margin:0 0 16px}
+.lead b{color:var(--ink);font-weight:600}
+h2{font-size:17px;font-weight:600;margin:26px 0 4px}
+.hint{color:var(--muted);margin:0 0 10px;font-size:13px;max-width:80ch}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0 12px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.seg button{all:unset;cursor:pointer;padding:6px 12px;color:var(--muted);font-weight:500}
+.seg button[aria-pressed=true]{background:var(--selbg);color:var(--sel)}
+.big button{padding:8px 16px;font-size:15px}
+label.chk{display:inline-flex;gap:6px;align-items:center;color:var(--muted);cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--sel);outline-offset:-2px}
+input[type=search]{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 9px}
+.scroll{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:900px}
+th,td{padding:7px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:12.5px;cursor:pointer;user-select:none;background:var(--panel)}
+th.l,td.l{text-align:left}
+tbody tr:last-child td{border-bottom:0}
+.up{color:var(--up)}.down{color:var(--down)}.muted{color:var(--muted)}
+.tag{font-size:11.5px;color:var(--muted)}
+.star{color:var(--sel);font-weight:700}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:10px;background:var(--selbg);color:var(--sel)}
+.badge.w{background:var(--warnbg);color:var(--warn)}
+.tt{display:inline-flex;gap:2px;vertical-align:middle;margin-left:6px}
+.tt i{width:6px;height:12px;border-radius:2px;background:var(--line)}
+.tt i.on{background:var(--up)}
+.rs{font-weight:700}
+.empty{padding:18px;color:var(--muted)}
+.foot{color:var(--muted);font-size:12.5px;margin-top:24px;max-width:80ch}
+.demo{background:var(--warnbg);color:var(--warn);padding:8px 12px;border-radius:8px;margin-bottom:12px}
+
+
+.market{display:grid;grid-template-columns:minmax(220px,1fr) minmax(340px,1.35fr) minmax(220px,1fr) minmax(220px,1fr);gap:12px;margin:0 0 16px}
+.mcard{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.mcard h3{font-size:12.5px;font-weight:600;color:var(--muted);margin:0 0 8px;text-transform:uppercase;letter-spacing:.04em}
+.mcard.rg{border-left:4px solid var(--rg)}
+.mcard.up{--rg:var(--up)}.mcard.down{--rg:var(--down)}.mcard.mid{--rg:#C98A00}
+.mcard .lab{font-weight:700;font-size:20px;color:var(--rg);margin-bottom:4px}
+.mcard .note{color:var(--muted);font-size:13px;margin-bottom:8px}
+.mcard .big{font-size:20px;font-weight:700}
+.mcard .sub{color:var(--muted);font-size:12.5px}
+.mcard table{min-width:0;width:100%}
+.mcard td,.mcard th{padding:4px 5px;border:0;font-size:13px;cursor:default;position:static}
+.mcard svg{display:block;margin-top:6px;width:100%}
+@media (max-width:1100px){.market{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.market{grid-template-columns:1fr}}
+</style><style>
+.grid2{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(280px,1fr);gap:12px}
+@media (max-width:1000px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+#chart svg{width:100%;height:auto;display:block}
+#chart text{font:11.5px Figtree,system-ui,sans-serif;fill:var(--ink)}
+#chart .ax{fill:var(--muted)}
+#chart circle{cursor:pointer;stroke:var(--panel);stroke-width:1}
+#chart circle.sel{stroke:var(--sel);stroke-width:3}
+.list{max-height:520px;overflow:auto;margin:0;padding:0;list-style:none}
+.list li{display:grid;grid-template-columns:22px 1fr auto auto;gap:8px;align-items:center;padding:7px 6px;border-bottom:1px solid var(--line);cursor:pointer;border-left:3px solid transparent}
+.list li:hover{background:var(--selbg)}
+.list li.on{background:var(--selbg);border-left-color:var(--sel)}
+.list .rk{color:var(--muted);font-size:12px}
+.list .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list .pa{display:block;color:var(--muted);font-size:11.5px;font-weight:400}
+.list .ct{color:var(--muted);font-size:12px}
+.list .v{font-weight:700;min-width:58px;text-align:right}
+select,input[type=number]{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+input[type=number]{width:60px}
+.ctl{display:inline-flex;gap:6px;align-items:center;color:var(--muted)}
+tr.on td{background:var(--selbg)}
+tbody tr{cursor:pointer}
+.pill{display:inline-block;min-width:34px;text-align:center;border-radius:6px;padding:1px 5px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Theme Strength</h1>
+    <nav class="nav"><a href="index.html">Themes</a><a aria-current="page" href="strength.html">Theme Strength</a><a href="breadth.html">Breadth</a><a href="setups.html">Setups</a><a href="brief.html">Brief</a><a href="positions.html">Positions</a></nav>
+    <div class="asof" id="asof"></div>
+  </header>
+  <div id="demo"></div>
+  <p class="lead" id="lead"></p>
+
+  <div class="controls">
+    <div class="seg big" id="lvl" role="group" aria-label="Level"></div>
+    <div class="seg" id="per" role="group" aria-label="Period"></div>
+    <span class="ctl">X axis <select id="xax"><option value="a50">% above 50D</option><option value="rs">Avg RS rank</option><option value="lead">% RS 80+</option></select></span>
+    <span class="ctl">Rank by <select id="rk"><option value="ex">Return vs population</option><option value="rs">Avg RS rank</option><option value="chg">RS change 1W</option><option value="lead">% RS 80+</option></select></span>
+    <span class="ctl">Min stocks <input id="min" type="number" min="1" value="3"></span>
+    <label class="chk"><input type="checkbox" id="pri"> Primary assignments only</label>
+    <label class="chk"><input type="checkbox" id="def" checked> Include industry-default names</label>
+  </div>
+
+  <div class="grid2">
+    <div class="card" id="chart"></div>
+    <div class="card"><input id="q" type="search" placeholder="Search" aria-label="Search groups" style="width:100%;margin-bottom:6px"><ol class="list" id="list"></ol></div>
+  </div>
+
+  <h2 id="gtitle">All groups</h2>
+  <div class="scroll"><table id="gt"><thead></thead><tbody></tbody></table></div>
+
+  <h2 id="mtitle"></h2>
+  <p class="hint" id="mhint"></p>
+  <div class="scroll" id="mwrap" hidden><table id="mt"><thead></thead><tbody></tbody></table></div>
+
+  <p class="foot" id="foot"></p>
+</div>
+<script>
+const D = /*__DATA__*/null;
+const $ = s => document.querySelector(s);
+const PER = [["r1d","1D"],["r1w","1W"],["r1m","1M"],["r3m","3M"],["r6m","6M"],["ytd","YTD"]];
+const LVL = [["mega","Mega themes"],["theme","Themes"],["sub","Sub-themes"]];
+let st = {lvl:"theme", per:"r1m", x:"a50", rk:"ex", min:3, pri:false, def:true, sel:null, q:"", gs:"v", gd:-1, ms:"p", md:-1};
+const mean = a => a.length ? a.reduce((x,y)=>x+y,0)/a.length : null;
+const median = a => { a=[...a].sort((x,y)=>x-y); if(!a.length) return null; const m=a.length>>1; return a.length%2?a[m]:(a[m-1]+a[m])/2; };
+const f = (v,d=1,s=true) => v==null?"–":(s&&v>0?"+":"")+v.toFixed(d)+"%";
+const n0 = v => v==null?"–":Math.round(v);
+const col = v => v==null?"":v>=0?"up":"down";
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function rsPill(p){ if(p==null) return "–"; const a = Math.abs(p-50)/49*.5; return `<span class="pill" style="background:rgba(var(${p>=50?"--upbg":"--downbg"}),${a.toFixed(2)})">${p}</span>`; }
+
+function groups(){
+  const G = new Map();
+  for(const s of D.stocks){
+    if(s.r[st.per]==null) continue;
+    const seen = new Set();
+    for(const [mega,theme,sub,exp,pri,basis] of s.m){
+      if(st.pri && !pri) continue;
+      if(!st.def && basis==="Industry default") continue;
+      let key,name,parent;
+      if(st.lvl==="mega"){key=mega;name=mega;parent="";}
+      else if(st.lvl==="theme"){key=theme;name=theme;parent=mega;}
+      else {key=theme+" › "+sub;name=sub;parent=theme;}
+      let g = G.get(key); if(!g){g={key,name,parent,st:[],subs:new Set()};G.set(key,g);}
+      if(st.lvl!=="sub") g.subs.add(sub);
+      if(seen.has(key)) continue; seen.add(key); g.st.push([s,sub,exp]);
+    }
+  }
+  const pop = D.pop[st.per];
+  const out=[];
+  for(const g of G.values()){
+    const S = g.st.map(x=>x[0]); if(S.length<st.min) continue;
+    const rets = S.map(s=>s.r[st.per]);
+    const ps = S.map(s=>s.p[st.per]).filter(v=>v!=null);
+    const p3 = S.filter(s=>s.p.r3m!=null&&s.pp!=null);
+    g.n=S.length; g.med=median(rets); g.ex=g.med-pop; g.rs=mean(ps);
+    g.lead=ps.filter(v=>v>=80).length/(ps.length||1)*100;
+    g.a50=S.filter(s=>s.a50).length/S.length*100;
+    g.chg=p3.length?mean(p3.map(s=>s.p.r3m))-mean(p3.map(s=>s.pp)):null;
+    out.push(g);
+  }
+  return out.sort((a,b)=>(b[st.rk]??-1e9)-(a[st.rk]??-1e9));
+}
+
+function chart(G){
+  const W=900,H=480,L=52,R=16,T=16,B=40;
+  const xv = g => st.x==="a50"?g.a50:st.x==="rs"?g.rs:g.lead;
+  const popx = st.x==="a50"?D.pop.a50:st.x==="rs"?50:20;
+  const ys=G.map(g=>g.ex); let y0=Math.min(0,...ys), y1=Math.max(0,...ys); const pad=(y1-y0)*.08||1; y0-=pad;y1+=pad;
+  const xs=G.map(xv); let x0=Math.min(popx,...xs), x1=Math.max(popx,...xs); const px=(x1-x0)*.06||5; x0=Math.max(0,x0-px); x1=Math.min(100,x1+px);
+  const X=v=>L+(v-x0)/(x1-x0)*(W-L-R), Y=v=>T+(y1-v)/(y1-y0)*(H-T-B);
+  const tick=(a,b,n)=>{const s=(b-a)/n,p=Math.pow(10,Math.floor(Math.log10(s))),m=[1,2,2.5,5,10].find(m=>m*p>=s)*p,o=[];for(let v=Math.ceil(a/m)*m;v<=b+1e-9;v+=m)o.push(+v.toFixed(6));return o;};
+  let h=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Groups by return versus population">`;
+  for(const v of tick(y0,y1,6)) h+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text class="ax" x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v>0?"+":""}${v}%</text>`;
+  for(const v of tick(x0,x1,8)) h+=`<line y1="${T}" y2="${H-B}" x1="${X(v)}" x2="${X(v)}" stroke="var(--line)"/><text class="ax" x="${X(v)}" y="${H-B+16}" text-anchor="middle">${v}${st.x==="rs"?"":"%"}</text>`;
+  h+=`<line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--muted)" stroke-dasharray="4 4"/>`;
+  h+=`<line y1="${T}" y2="${H-B}" x1="${X(popx)}" x2="${X(popx)}" stroke="var(--muted)" stroke-dasharray="4 4"/>`;
+  const xl={a50:"% of stocks above 50-day average",rs:"Average RS rank vs population (1–99)",lead:"% of stocks with RS rank 80+"}[st.x];
+  h+=`<text class="ax" x="${(L+W-R)/2}" y="${H-6}" text-anchor="middle">${xl}</text>`;
+  h+=`<text class="ax" transform="translate(13,${(T+H-B)/2}) rotate(-90)" text-anchor="middle">Median ${PER.find(p=>p[0]===st.per)[1]} return vs population</text>`;
+  const lab=new Set(G.slice(0,8).map(g=>g.key));
+  for(const g of [...G].sort((a,b)=>b.n-a.n)){
+    const r=Math.min(4+Math.sqrt(g.n)*1.5,22), c=g.ex>=0?"--upbg":"--downbg";
+    h+=`<circle data-k="${esc(g.key)}" class="${g.key===st.sel?"sel":""}" cx="${X(xv(g))}" cy="${Y(g.ex)}" r="${r}" fill="rgba(var(${c}),.75)"><title>${esc(g.name)}${g.parent?" ("+esc(g.parent)+")":""}\n${g.n} stocks · ${f(g.ex)} vs population · avg RS ${n0(g.rs)}</title></circle>`;
+  }
+  const d=X(popx), e=Y(0), placed=[[d+10,e+4,80]];
+  for(const g of G){ if(!(lab.has(g.key)||g.key===st.sel)) continue;
+    const lx=X(xv(g))+8, ly=Y(g.ex)-6, w=g.name.length*6.3;
+    if(g.key!==st.sel && placed.some(([px,py,pw])=>Math.abs(py-ly)<13 && lx<px+pw && px<lx+w)) continue;
+    placed.push([lx,ly,w]); h+=`<text x="${lx}" y="${ly}" font-weight="600">${esc(g.name)}</text>`; }
+  h+=`<path d="M${d} ${e-7}L${d+7} ${e}L${d} ${e+7}L${d-7} ${e}Z" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/><text x="${d+10}" y="${e+4}" font-weight="700">Population</text>`;
+  $("#chart").innerHTML=h+"</svg>";
+  $("#chart svg").onclick=e=>{const k=e.target.dataset?.k; if(k) select(k);};
+}
+
+const GC=[["name","Group","l"],["parent","Parent","l"],["n","Stocks"],["med","Median return"],["ex","vs Population"],["rs","Avg RS"],["lead","% RS 80+"],["a50","% > 50D"],["chg","RS chg 1W"]];
+function table(G){
+  const pk = st.gs==="v"?st.rk:st.gs;
+  const rows=[...G].sort((a,b)=>{const x=a[pk],y=b[pk]; return typeof x==="string"?st.gd*-1*x.localeCompare(y):st.gd*((x??-1e9)-(y??-1e9));});
+  $("#gt thead").innerHTML="<tr>"+GC.filter(c=>st.lvl!=="mega"||c[0]!=="parent").map(c=>`<th class="${c[2]||""}" data-k="${c[0]}">${c[1]}${pk===c[0]?(st.gd<0?" ▾":" ▴"):""}</th>`).join("")+"</tr>";
+  $("#gt tbody").innerHTML=rows.map(g=>`<tr data-k="${esc(g.key)}" class="${g.key===st.sel?"on":""}"><td class="l"><b>${esc(g.name)}</b></td>${st.lvl!=="mega"?`<td class="l muted">${esc(g.parent)}</td>`:""}<td>${g.n}</td><td class="${col(g.med)}">${f(g.med)}</td><td class="${col(g.ex)}"><b>${f(g.ex)}</b></td><td>${rsPill(g.rs==null?null:Math.round(g.rs))}</td><td>${n0(g.lead)}%</td><td>${n0(g.a50)}%</td><td class="${col(g.chg)}">${g.chg==null?"–":(g.chg>0?"+":"")+g.chg.toFixed(1)}</td></tr>`).join("");
+}
+
+function list(G){
+  const q=st.q.toLowerCase(), vf={ex:g=>f(g.ex),rs:g=>n0(g.rs),chg:g=>g.chg==null?"–":(g.chg>0?"+":"")+g.chg.toFixed(1),lead:g=>n0(g.lead)+"%"}[st.rk];
+  const cnt = g => st.lvl==="sub"?`${g.n} stocks`:`${g.subs.size} sub · ${g.n}`;
+  $("#list").innerHTML=G.map((g,i)=>[g,i]).filter(([g])=>!q||g.name.toLowerCase().includes(q)||g.parent.toLowerCase().includes(q))
+    .map(([g,i])=>`<li data-k="${esc(g.key)}" class="${g.key===st.sel?"on":""}"><span class="rk">${i+1}</span><span class="nm">${esc(g.name)}${g.parent?`<span class="pa">${esc(g.parent)}</span>`:""}</span><span class="ct">${cnt(g)}</span><span class="v ${st.rk==="ex"||st.rk==="chg"?col(st.rk==="ex"?g.ex:g.chg):""}">${vf(g)}</span></li>`).join("");
+}
+
+const MC=[["t","Ticker","l"],["n","Company","l"],["sub","Sub-theme","l"],["exp","Exposure","l"],["px","Price"],["ret","Return"],["vs","vs Pop"],["p","RS (period)"],["p3","RS 3M"],["chg","RS chg 1W"],["a50",">50D"]];
+function members(G){
+  const g=G.find(x=>x.key===st.sel);
+  if(!g){$("#mtitle").textContent="";$("#mhint").textContent="Click a bubble, list item or row to see its stocks.";$("#mwrap").hidden=true;return;}
+  const pop=D.pop[st.per], P=PER.find(p=>p[0]===st.per)[1];
+  $("#mtitle").textContent=`${g.name}${g.parent?" · "+g.parent:""}`;
+  $("#mhint").textContent=`${g.n} stocks · median ${P} ${f(g.med)} vs population ${f(pop)} · RS = percentile rank of the return against all ${D.pop.n.toLocaleString()} stocks in the population (99 = strongest).`;
+  const R=g.st.map(([s,sub,exp])=>({t:s.t,n:s.n,sub,exp,px:s.px,ret:s.r[st.per],vs:s.r[st.per]-pop,p:s.p[st.per],p3:s.p.r3m,chg:(s.p.r3m!=null&&s.pp!=null)?s.p.r3m-s.pp:null,a50:s.a50}));
+  R.sort((a,b)=>{const x=a[st.ms],y=b[st.ms];return typeof x==="string"?st.md*-1*x.localeCompare(y):st.md*((x??-1e9)-(y??-1e9));});
+  $("#mt thead").innerHTML="<tr>"+MC.map(c=>`<th class="${c[2]||""}" data-k="${c[0]}">${c[1]}${st.ms===c[0]?(st.md<0?" ▾":" ▴"):""}</th>`).join("")+"</tr>";
+  $("#mt tbody").innerHTML=R.map(r=>`<tr><td class="l"><b>${esc(r.t)}</b></td><td class="l">${esc(r.n)}</td><td class="l muted">${esc(r.sub)}</td><td class="l tag">${esc(r.exp)}</td><td>${r.px}</td><td class="${col(r.ret)}">${f(r.ret)}</td><td class="${col(r.vs)}">${f(r.vs)}</td><td>${rsPill(r.p)}</td><td>${rsPill(r.p3)}</td><td class="${col(r.chg)}">${r.chg==null?"–":(r.chg>0?"+":"")+r.chg}</td><td>${r.a50?'<span class="up">●</span>':'<span class="down">○</span>'}</td></tr>`).join("");
+  $("#mwrap").hidden=false;
+}
+
+function select(k){ st.sel = st.sel===k?null:k; render(); if(st.sel) $("#mtitle").scrollIntoView({behavior:"smooth",block:"start"}); }
+function render(){
+  const G=groups();
+  if(st.sel && !G.find(g=>g.key===st.sel)) st.sel=null;
+  const P=PER.find(p=>p[0]===st.per)[1];
+  $("#gtitle").textContent=`All ${LVL.find(l=>l[0]===st.lvl)[1].toLowerCase()} (${G.length})`;
+  $("#lead").innerHTML=`Population: <b>${D.pop.n.toLocaleString()}</b> stocks · median ${P} return <b class="${col(D.pop[st.per])}">${f(D.pop[st.per])}</b> · <b>${D.pop.a50}%</b> above their 50-day average.`;
+  chart(G); list(G); table(G); members(G);
+}
+function seg(id,opts,key){
+  $(id).innerHTML=opts.map(([k,l])=>`<button aria-pressed="${st[key]===k}" data-k="${k}">${l}</button>`).join("");
+  $(id).onclick=e=>{const b=e.target.closest("button"); if(!b) return; st[key]=b.dataset.k; if(key==="lvl") st.sel=null; [...$(id).children].forEach(x=>x.setAttribute("aria-pressed",x===b)); render();};
+}
+function init(){
+  $("#asof").textContent=`Close of ${D.as_of} · built ${D.generated}`;
+  if(D.demo) $("#demo").innerHTML=`<div class="demo">Demo data. Run the workflow for live numbers.</div>`;
+  seg("#lvl",LVL,"lvl"); seg("#per",PER,"per");
+  $("#xax").onchange=e=>{st.x=e.target.value;render();};
+  $("#rk").onchange=e=>{st.rk=e.target.value;st.gs="v";st.gd=-1;render();};
+  $("#min").oninput=e=>{st.min=Math.max(1,+e.target.value||1);render();};
+  $("#pri").onchange=e=>{st.pri=e.target.checked;render();};
+  $("#def").onchange=e=>{st.def=e.target.checked;render();};
+  $("#q").oninput=e=>{st.q=e.target.value;list(groups());};
+  $("#list").onclick=e=>{const li=e.target.closest("li"); if(li) select(li.dataset.k);};
+  $("#gt").onclick=e=>{const th=e.target.closest("th"); if(th){const k=th.dataset.k; if(st.gs===k||(st.gs==="v"&&k===st.rk)) st.gd*=-1; else {st.gs=k;st.gd=-1;} render(); return;} const tr=e.target.closest("tr[data-k]"); if(tr) select(tr.dataset.k);};
+  $("#mt").onclick=e=>{const th=e.target.closest("th"); if(!th) return; const k=th.dataset.k; if(st.ms===k) st.md*=-1; else {st.ms=k;st.md=-1;} members(groups());};
+  $("#foot").innerHTML=`Population = every stock in the nightly download (Russell 3000, your theme lists, holdings) priced at least $${D.min_price} with 50-day average dollar volume of $${D.min_dvol}M or more. `+
+    `A stock counts once per group even if it sits in several of that group's sub-themes. <b>vs Population</b> = group median return minus the population median. `+
+    `<b>Avg RS</b> = average percentile rank of members' returns for the period. <b>RS chg 1W</b> = change in members' average 3-month RS rank over the last 5 sessions (rising = gaining strength). `+
+    `Themes come from data/theme_map.csv.`;
+  render();
+}
+init();
+</script>
+</body>
+</html>

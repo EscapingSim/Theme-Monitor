@@ -18,7 +18,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - run: python build.py
-        timeout-minutes: 30
+        timeout-minutes: 50
       - name: Commit updated dashboard
         run: |
           git config user.name "theme-monitor-bot"

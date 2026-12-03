@@ -5,6 +5,8 @@ Pages written to docs/:
   setups.html  - Summary, Minervini, Zanger, Qullamaggie and Kell screens (broad market)
   brief.html   - morning brief (also brief.md)
   positions.html - your holdings from data/positions.csv: performance and moving-average trend
+  breadth.html - daily market breadth table (Stockbee-style) over the screened population
+  strength.html - mega themes / themes / subthemes (data/theme_map.csv) ranked by relative strength vs the population
 
 Run:  python build.py          (live data via yfinance)
       python build.py --demo   (synthetic prices, for testing the pages)
@@ -31,6 +33,11 @@ IWV_URL = ("https://www.ishares.com/us/products/239714/ishares-russell-3000-etf/
 Q_MIN_ADR = 4.0           # Qullamaggie: min 20-day average daily range %
 EP_MIN_GAP = 10.0         # Qullamaggie: episodic pivot min gap-up %
 EP_MIN_RELVOL = 3.0       # Qullamaggie: episodic pivot min relative volume
+BR_MIN_PRICE = 5          # breadth: a stock counts on a day if close >= this...
+BR_MIN_VOL = 100_000      # ...and its 20-day average volume (shares) >= this
+BR_ROWS = 60              # breadth: sessions shown
+RS_MIN_PRICE = 3          # theme strength: population = stocks at/above this price...
+RS_MIN_DVOL = 2e6         # ...with 50-day average dollar volume at/above this
 # -------------------------------
 
 WIKI = {
@@ -43,6 +50,19 @@ WIKI = {
 def load_themes():
     with open(DATA / "tickers.csv", newline="") as f:
         return [r for r in csv.DictReader(f) if r.get("ticker")]
+
+
+def load_theme_map():
+    """data/theme_map.csv: mega_theme, theme, subtheme, ticker, company, exposure, primary, basis."""
+    p = DATA / "theme_map.csv"
+    if not p.exists():
+        return []
+    with open(p, newline="", encoding="utf-8-sig") as f:
+        return [r for r in csv.DictReader(f) if r.get("ticker")]
+
+
+def yfsym(t):
+    return t.strip().upper().replace(".", "-").replace("/", "-")
 
 
 def load_positions():
@@ -300,7 +320,13 @@ def main():
     broad = load_broad(demo)
     theme_tk = {u["ticker"] for u in themes}
     positions = load_positions()
-    tickers = sorted(theme_tk | set(broad) | set(BENCHMARKS) | {p["ticker"] for p in positions})
+    tmap = load_theme_map()
+    if demo:   # demo: map theme-map rows onto the synthetic tickers
+        dk = sorted(broad)
+        tmap = [{**r, "ticker": dk[i % len(dk)]} for i, r in enumerate(tmap[:1200])]
+    map_tk = {yfsym(r["ticker"]) for r in tmap}
+    base_tk = sorted(theme_tk | set(broad) | set(BENCHMARKS) | {p["ticker"] for p in positions})
+    tickers = sorted(set(base_tk) | map_tk)
     px = fetch(tickers, demo)
     close, vol = px["Close"], px["Volume"]
     as_of = close.dropna(how="all").index[-1].strftime("%Y-%m-%d")
@@ -337,7 +363,7 @@ def main():
 
     # ---------- setups page ----------
     sm = {}
-    for t in tickers:
+    for t in base_tk:
         if t in BENCHMARKS or t not in close:
             continue
         try:
@@ -414,8 +440,88 @@ def main():
         prow.append({"ticker": t, "name": p["name"] or name_of.get(t) or broad.get(t, ("", ""))[0],
                      "theme": p["theme"] or theme_of.get(t, ""), **m})
     write("template_positions.html", "positions.html", {"as_of": as_of, "demo": demo, "positions": prow, "missing": pmiss})
+
+    # ---------- breadth + theme strength pages ----------
+    pop = [t for t in tickers if t not in BENCHMARKS and t in close]
+    write("template_breadth.html", "breadth.html", {"as_of": as_of, "generated": generated, "demo": demo,
+        **breadth_table(px, pop)})
+    write("template_strength.html", "strength.html", {"as_of": as_of, "generated": generated, "demo": demo,
+        **strength_payload(px, pop, tmap)})
     print(f"as_of {as_of}: themes {len(stocks)} rows ({len(missing)} missing {missing}); "
           f"screened {len(sm)} stocks, {len(rows)} on setups page")
+
+
+def breadth_table(px, cols):
+    """Daily breadth counts over the population (Stockbee market-monitor style)."""
+    c, h, l, v = (px[k][cols] for k in ("Close", "High", "Low", "Volume"))
+    elig = (c >= BR_MIN_PRICE) & (v.rolling(20, min_periods=10).mean() >= BR_MIN_VOL)
+    cnt = lambda m: (m & elig).sum(axis=1)
+    chg = c / c.shift(1) - 1
+    up4, dn4 = cnt(chg >= 0.04), cnt(chg <= -0.04)
+    ratio = lambda n: up4.rolling(n).sum() / dn4.rolling(n).sum().replace(0, np.nan)
+    ret = lambda n: c / c.shift(n) - 1
+    q, mo, d34 = ret(63), ret(21), ret(34)
+    s50, s200 = c.rolling(50).mean(), c.rolling(200).mean()
+    pc = c.shift(1)
+    tr = np.maximum(h - l, np.maximum((h - pc).abs(), (l - pc).abs()))
+    atr = tr.rolling(14).mean()
+    ext = (c - s50) / atr
+    hi = c > pc.rolling(251, min_periods=200).max()
+    lo = c < pc.rolling(251, min_periods=200).min()
+    share = lambda m, base: (m & elig).sum(axis=1) / (base & elig).sum(axis=1).replace(0, np.nan) * 100
+    df = pd.DataFrame({
+        "up4": up4, "dn4": dn4, "r5": ratio(5), "r10": ratio(10),
+        "uq": cnt(q >= 0.25), "dq": cnt(q <= -0.25), "um": cnt(mo >= 0.25), "dm": cnt(mo <= -0.25),
+        "um50": cnt(mo >= 0.50), "dm50": cnt(mo <= -0.50), "u34": cnt(d34 >= 0.13), "d34": cnt(d34 <= -0.13),
+        "atr10": cnt(ext >= 10), "a50": share(c > s50, s50.notna()), "a200": share(c > s200, s200.notna()),
+        "nh": cnt(hi), "nl": cnt(lo), "adv": cnt(chg > 0), "dec": cnt(chg < 0), "n": elig.sum(axis=1),
+    }).iloc[-BR_ROWS:][::-1]
+    rows = []
+    for d, r in df.iterrows():
+        row = {"d": d.strftime("%Y-%m-%d")}
+        for k, x in r.items():
+            row[k] = None if pd.isna(x) else (round(float(x), 2) if k in ("r5", "r10", "a50", "a200") else int(x))
+        rows.append(row)
+    return {"rows": rows, "min_price": BR_MIN_PRICE, "min_vol": BR_MIN_VOL}
+
+
+def strength_payload(px, cols, tmap):
+    """Per-stock returns and percentile ranks vs the whole population; grouping is done in the page."""
+    c, v = px["Close"][cols], px["Volume"][cols]
+    last = c.ffill().iloc[-1]
+    dvol = (c * v).iloc[-50:].mean()
+    popm = (last >= RS_MIN_PRICE) & (dvol >= RS_MIN_DVOL) & c.iloc[-1].notna()
+    P = [t for t in cols if popm.get(t, False)]
+    cp = c[P]
+    prior = cp[cp.index.year < cp.index[-1].year]
+    ytd_base = prior.iloc[-1] if len(prior) else cp.iloc[0]
+    rets = {"r1d": cp.iloc[-1] / cp.iloc[-2] - 1, "r1w": cp.iloc[-1] / cp.iloc[-6] - 1,
+            "r1m": cp.iloc[-1] / cp.iloc[-22] - 1, "r3m": cp.iloc[-1] / cp.iloc[-64] - 1,
+            "r6m": cp.iloc[-1] / cp.iloc[-127] - 1, "ytd": cp.iloc[-1] / ytd_base - 1}
+    prev3m = cp.iloc[-6] / cp.iloc[-69] - 1                      # 3M return as of 5 sessions ago
+    pr = lambda s: (s.rank(pct=True) * 98 + 1).round()
+    pct = {k: pr(x.dropna()) for k, x in rets.items()}
+    pct3_prev = pr(prev3m.dropna())
+    s50 = cp.iloc[-50:].mean()
+    a50 = cp.iloc[-1] > s50
+    pop = {k: round(float(x.median() * 100), 2) for k, x in rets.items()}
+    pop["a50"] = round(float(a50.mean() * 100), 1)
+    pop["n"] = len(P)
+    stocks, byt = [], {}
+    for r in tmap:
+        byt.setdefault(yfsym(r["ticker"]), []).append(r)
+    inpop = set(P)
+    for t, rs in byt.items():
+        if t not in inpop:
+            continue
+        g = lambda s: None if pd.isna(s.get(t, np.nan)) else round(float(s[t]) * 100, 2)
+        gp = lambda s: None if pd.isna(s.get(t, np.nan)) else int(s[t])
+        stocks.append({
+            "t": rs[0]["ticker"], "n": rs[0]["company"],
+            "m": [[r["mega_theme"], r["theme"], r["subtheme"], r["exposure"], r.get("primary") == "Y", r.get("basis", "")] for r in rs],
+            "r": {k: g(x) for k, x in rets.items()}, "p": {k: gp(x) for k, x in pct.items()},
+            "pp": gp(pct3_prev), "a50": bool(a50[t]), "px": round(float(last[t]), 2)})
+    return {"pop": pop, "stocks": stocks, "min_price": RS_MIN_PRICE, "min_dvol": RS_MIN_DVOL / 1e6}
 
 
 def market_regime(px, cols, tm):
