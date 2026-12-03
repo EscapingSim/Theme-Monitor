@@ -34,6 +34,8 @@ IWV_URL = ("https://www.ishares.com/us/products/239714/ishares-russell-3000-etf/
 BR_MIN_PRICE = 5          # breadth: a stock counts on a day if close >= this...
 BR_MIN_VOL = 100_000      # ...and its 20-day average volume (shares) >= this
 BR_ROWS = 60              # breadth: sessions shown
+BR_THRUST_R5 = 2.0        # breadth thrust when the 5-day (up 4% / down 4%) ratio is at least this
+NEAR_HIGH_PCT = 5.0       # leadership: within this many percent of the 252-session high
 # -------------------------------
 
 # History files stay on this column set so older snapshots keep loading.
@@ -189,6 +191,8 @@ def theme_metrics(s, v):
     ytd_base = prior.iloc[-1] if len(prior) else s.iloc[0]
     vv = v.reindex(s.index).dropna()
     base = vv.iloc[-21:-1].mean() if len(vv) > 21 else 0
+    prior_v = vv.iloc[:-1]
+    base50 = prior_v.iloc[-50:].mean() if len(prior_v) >= 10 else 0
     spark = s.iloc[-SPARK_DAYS:]
     return {
         "close": round(float(last), 2),
@@ -198,6 +202,8 @@ def theme_metrics(s, v):
         "a200": bool(last > s.iloc[-200:].mean()) if len(s) >= 200 else None,
         "off_hi": pct(last, s.iloc[-252:].max()),
         "relvol": round(float(vv.iloc[-1] / base), 2) if base > 0 else None,
+        # Today's volume vs the prior 50 sessions (today is not in the average).
+        "rv50": round(float(vv.iloc[-1] / base50), 2) if base50 and base50 > 0 else None,
         "spark": [round(float(x / spark.iloc[0]), 4) for x in spark],
         "liq": liq,
     }
@@ -439,7 +445,7 @@ def main():
         "bench": bench, "stocks": stocks, "missing": sorted(missing), "demo": demo, "regime": regime,
         "hist": theme_hist, "min_liquid": MIN_LIQUID, "rotation_min": ROTATION_MIN_PLACES,
         "rotation_sessions": ROTATION_SESSIONS, "rank_sessions": list(RANK_SESSIONS),
-        "liq_price": RS_MIN_PRICE, "liq_dvol": RS_MIN_DVOL})
+        "liq_price": RS_MIN_PRICE, "liq_dvol": RS_MIN_DVOL, "near_high": NEAR_HIGH_PCT})
     hist = DATA / "history"
     hist.mkdir(exist_ok=True)
     # Same columns as every older snapshot. Rank change and liquidity are not stored here.
@@ -447,39 +453,59 @@ def main():
     pd.DataFrame([{k: s[k] for k in snap_cols} for s in stocks]).to_csv(hist / f"{as_of}_themes.csv", index=False)
 
     # ---------- breadth + theme strength ----------
+    breadth = breadth_table(px, pop, tmap, broad)
+    _check_breadth(regime, breadth)
     write("template_breadth.html", "breadth.html", {"as_of": as_of, "generated": generated, "demo": demo,
-        **breadth_table(px, pop, tmap, broad)})
+        **breadth})
     write("template_strength.html", "strength.html", {"as_of": as_of, "generated": generated, "demo": demo,
         **strength_payload(px, pop, tmap)})
     (ROOT / "docs" / ".nojekyll").write_text("")
     print(f"as_of {as_of}: themes {len(stocks)} rows ({len(missing)} missing {missing}); population {len(pop)}")
 
 
+def screened_breadth(c, v):
+    """Breadth series on the Breadth-page universe. The regime card reads this same result."""
+    elig = (c >= BR_MIN_PRICE) & (v.rolling(20, min_periods=10).mean() >= BR_MIN_VOL)
+    chg = c / c.shift(1) - 1
+    up4 = ((chg >= 0.04) & elig).sum(axis=1)
+    dn4 = ((chg <= -0.04) & elig).sum(axis=1)
+    r5 = up4.rolling(5).sum() / dn4.rolling(5).sum().replace(0, np.nan)
+    s50, s200 = c.rolling(50).mean(), c.rolling(200).mean()
+    share = lambda m, base: (m & elig).sum(axis=1) / (base & elig).sum(axis=1).replace(0, np.nan) * 100
+    prior = c.shift(1)
+    hi = c > prior.rolling(251, min_periods=200).max()
+    lo = c < prior.rolling(251, min_periods=200).min()
+    return {
+        "elig": elig, "chg": chg, "up4": up4, "dn4": dn4, "r5": r5, "s50": s50,
+        "a50": share(c > s50, s50.notna()), "a200": share(c > s200, s200.notna()),
+        "hi": hi, "lo": lo, "nh": (hi & elig).sum(axis=1), "nl": (lo & elig).sum(axis=1),
+        "n": elig.sum(axis=1),
+    }
+
+
 def breadth_table(px, cols, tmap=(), broad=None):
     """Daily breadth counts over the population (Stockbee market-monitor style), plus the stocks behind
     each count so the page can drill into them by theme."""
     c, h, l, v = (px[k][cols] for k in ("Close", "High", "Low", "Volume"))
-    elig = (c >= BR_MIN_PRICE) & (v.rolling(20, min_periods=10).mean() >= BR_MIN_VOL)
+    sb = screened_breadth(c, v)
+    elig, chg = sb["elig"], sb["chg"]
+    up4, dn4 = sb["up4"], sb["dn4"]
     cnt = lambda m: (m & elig).sum(axis=1)
-    chg = c / c.shift(1) - 1
-    up4, dn4 = cnt(chg >= 0.04), cnt(chg <= -0.04)
     ratio = lambda n: up4.rolling(n).sum() / dn4.rolling(n).sum().replace(0, np.nan)
     ret = lambda n: c / c.shift(n) - 1
     q, mo, d34 = ret(63), ret(21), ret(34)
-    s50, s200 = c.rolling(50).mean(), c.rolling(200).mean()
+    s50 = sb["s50"]
     pc = c.shift(1)
     tr = np.maximum(h - l, np.maximum((h - pc).abs(), (l - pc).abs()))
     atr = tr.rolling(14).mean()
     ext = (c - s50) / atr
-    hi = c > pc.rolling(251, min_periods=200).max()
-    lo = c < pc.rolling(251, min_periods=200).min()
-    share = lambda m, base: (m & elig).sum(axis=1) / (base & elig).sum(axis=1).replace(0, np.nan) * 100
+    hi, lo = sb["hi"], sb["lo"]
     df = pd.DataFrame({
-        "up4": up4, "dn4": dn4, "r5": ratio(5), "r10": ratio(10),
+        "up4": up4, "dn4": dn4, "r5": sb["r5"], "r10": ratio(10),
         "uq": cnt(q >= 0.25), "dq": cnt(q <= -0.25), "um": cnt(mo >= 0.25), "dm": cnt(mo <= -0.25),
         "um50": cnt(mo >= 0.50), "dm50": cnt(mo <= -0.50), "u34": cnt(d34 >= 0.13), "d34": cnt(d34 <= -0.13),
-        "atr10": cnt(ext >= 10), "a50": share(c > s50, s50.notna()), "a200": share(c > s200, s200.notna()),
-        "nh": cnt(hi), "nl": cnt(lo), "adv": cnt(chg > 0), "dec": cnt(chg < 0), "n": elig.sum(axis=1),
+        "atr10": cnt(ext >= 10), "a50": sb["a50"], "a200": sb["a200"],
+        "nh": sb["nh"], "nl": sb["nl"], "adv": cnt(chg > 0), "dec": cnt(chg < 0), "n": sb["n"],
     }).iloc[-BR_ROWS:][::-1]
     rows = []
     for d, r in df.iterrows():
@@ -523,7 +549,10 @@ def breadth_table(px, cols, tmap=(), broad=None):
         r = prim.get(t) or anyrow.get(t)
         name = (r or {}).get("company") or ((broad or {}).get(t, ("", ""))[0])
         tick.append([t, name] + ([r["mega_theme"], r["theme"], r["subtheme"]] if r else ["Unclassified"] * 3))
-    return {"rows": rows, "min_price": BR_MIN_PRICE, "min_vol": BR_MIN_VOL, "tick": tick, "cells": cells}
+    latest = rows[0]["r5"] if rows else None
+    return {"rows": rows, "min_price": BR_MIN_PRICE, "min_vol": BR_MIN_VOL, "tick": tick, "cells": cells,
+            "thrust_r5": BR_THRUST_R5,
+            "thrust": latest is not None and latest >= BR_THRUST_R5}
 
 
 def strength_payload(px, cols, tmap):
@@ -545,6 +574,11 @@ def strength_payload(px, cols, tmap):
     pct3_prev = pr(prev3m.dropna())
     s50 = cp.iloc[-50:].mean()
     a50 = cp.iloc[-1] > s50
+    vp = v[P]
+    base_v = vp.iloc[:-1].tail(50).mean().replace(0, np.nan)
+    rv = (vp.iloc[-1] / base_v).replace([np.inf, -np.inf], np.nan)
+    off = (cp.iloc[-1] / cp.tail(252).max() - 1.0) * 100
+    off = off.replace([np.inf, -np.inf], np.nan)
     pop = {k: round(float(x.median() * 100), 2) for k, x in rets.items()}
     pop["a50"] = round(float(a50.mean() * 100), 1)
     pop["n"] = len(P)
@@ -566,29 +600,48 @@ def strength_payload(px, cols, tmap):
             "m": [[r["mega_theme"], r["theme"], r["subtheme"], r["exposure"], r.get("primary") == "Y", r.get("basis", "")] for r in rs],
             "r": {k: g(x) for k, x in rets.items()}, "p": {k: gp(x) for k, x in pct.items()},
             "pp": gp(pct3_prev), "a50": bool(a50[t]), "px": round(float(last[t]), 2),
-            "h": hmap.get(t, empty_h)})
+            "h": hmap.get(t, empty_h),
+            "oh": None if pd.isna(off.get(t, np.nan)) else round(float(off[t]), 2),
+            "rv": None if pd.isna(rv.get(t, np.nan)) else round(float(rv[t]), 2)})
     return {"pop": pop, "stocks": stocks, "min_price": RS_MIN_PRICE, "min_dvol": RS_MIN_DVOL / 1e6,
             "rank_sessions": list(RANK_SESSIONS), "rotation_min": ROTATION_MIN_PLACES,
-            "rotation_sessions": ROTATION_SESSIONS, "h_keys": list(STRENGTH_H_KEYS)}
+            "rotation_sessions": ROTATION_SESSIONS, "h_keys": list(STRENGTH_H_KEYS),
+            "near_high": NEAR_HIGH_PCT}
+
+
+def _rnum(x, n):
+    return None if x is None or pd.isna(x) else round(float(x), n)
+
+
+def _check_breadth(regime, bt):
+    """The regime card and the Breadth page share one universe, so the latest readings must match."""
+    row = (bt.get("rows") or [None])[0]
+    if not row:
+        return
+    pairs = (("b50", "a50"), ("b200", "a200"), ("nh", "nh"), ("nl", "nl"), ("n", "n"), ("r5", "r5"))
+    for a, b in pairs:
+        x, y = regime.get(a), row.get(b)
+        if x is None or y is None:
+            continue
+        if abs(float(x) - float(y)) > 1e-6:
+            raise SystemExit(f"regime {a}={x} disagrees with the Breadth page {b}={y}")
 
 
 def market_regime(px, cols, tm):
-    c, h, l = px["Close"], px["High"], px["Low"]
+    c = px["Close"]
     out = {}
     for b in BENCHMARKS:
         s = c[b].dropna()
         out[b] = {"close": round(float(s.iloc[-1]), 2), "a50": bool(s.iloc[-1] > s.iloc[-50:].mean()),
                   "a200": bool(s.iloc[-1] > s.iloc[-200:].mean())}
-    u = c[cols].iloc[-260:]
-    ma50, ma200 = u.rolling(50).mean(), u.rolling(200).mean()
-    b50 = ((u > ma50).sum(axis=1) / ma50.notna().sum(axis=1)).iloc[-60:] * 100
-    b200 = float(((u > ma200).sum(axis=1) / ma200.notna().sum(axis=1)).iloc[-1] * 100)
-    cc = c[cols]
-    # daily new 52-week closing highs / lows (today's close vs the prior 251 closes), last 60 sessions
-    prior = cc.shift(1)
-    nh_s = (cc > prior.rolling(251, min_periods=200).max()).sum(axis=1).iloc[-60:]
-    nl_s = (cc < prior.rolling(251, min_periods=200).min()).sum(axis=1).iloc[-60:]
+    # Same price and volume screen as the Breadth page, including the history of the sparkline.
+    sb = screened_breadth(c[cols], px["Volume"][cols])
+    b50 = sb["a50"].iloc[-60:]
+    b200 = sb["a200"].iloc[-1]
+    nh_s, nl_s = sb["nh"].iloc[-60:], sb["nl"].iloc[-60:]
     nh, nl = int(nh_s.iloc[-1]), int(nl_s.iloc[-1])
+    r5 = sb["r5"].iloc[-1]
+    n_elig = sb["n"].iloc[-1]
     spy, qqq, br = out["SPY"], out["QQQ"], float(b50.iloc[-1])
     idx_up = spy["a50"] and qqq["a50"]
     if idx_up and spy["a200"] and qqq["a200"] and br >= 50:
@@ -601,10 +654,13 @@ def market_regime(px, cols, tm):
     else:
         label, tone, note = "Under pressure", "mid", "Mixed tape. Be selective, size down, take profits faster."
     return {"label": label, "tone": tone, "note": note, "spy": spy, "qqq": qqq,
-            "b50": round(br, 1), "b50_5d": round(float(b50.iloc[-6]), 1), "b200": round(b200, 1),
+            "b50": _rnum(br, 2), "b50_5d": _rnum(b50.iloc[-6], 2), "b200": _rnum(b200, 2),
             "nh": nh, "nl": nl, "nh_series": [int(x) for x in nh_s], "nl_series": [int(x) for x in nl_s],
             "nh10": round(float(nh_s.iloc[-10:].mean()), 1), "nl10": round(float(nl_s.iloc[-10:].mean()), 1),
-            "b50_series": [round(float(x), 1) for x in b50], "n": len(cols),
+            "b50_series": [0 if pd.isna(x) else round(float(x), 1) for x in b50],
+            "n": int(n_elig) if pd.notna(n_elig) else 0,
+            "r5": _rnum(r5, 2), "thrust": bool(pd.notna(r5) and float(r5) >= BR_THRUST_R5),
+            "thrust_r5": BR_THRUST_R5, "min_price": BR_MIN_PRICE, "min_vol": BR_MIN_VOL,
             "idx": {b: {k: tm[b][k] for k in ("r1d", "r1w", "r1m", "r3m", "ytd")} for b in BENCHMARKS if tm.get(b)}}
 
 

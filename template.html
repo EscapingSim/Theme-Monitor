@@ -38,7 +38,7 @@ h2{font-size:17px;font-weight:600;margin:28px 0 10px}
 select,input{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 9px}
 .scroll{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
 table{border-collapse:collapse;width:100%;min-width:760px}
-.board{min-width:1080px}
+.board{min-width:1280px}
 th,td{padding:7px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
 th{font-weight:600;color:var(--muted);font-size:12.5px;cursor:pointer;user-select:none;position:sticky;top:0;background:var(--panel)}
 th.l,td.l{text-align:left}
@@ -179,7 +179,7 @@ const keep = s => st.exp==="all" || s.exposure==="Pure-play" || (st.exp==="core"
 
 const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const LAGS = D.rank_sessions || [1,5,20];
-const ncol = 15 + LAGS.length;
+const ncol = 17 + LAGS.length;
 
 function metricAt(name, idx, win){
   if (!D.hist) return null;
@@ -222,6 +222,11 @@ function compute(){
     t.b50 = b50.length? b50.filter(s=>s.a50).length/b50.length : null;
     t.b200 = b200.length? b200.filter(s=>s.a200).length/b200.length : null;
     t.acc = (t.r1w!=null&&t.r1m!=null)? t.r1w - t.r1m*5/21 : null;
+    const cut = -(D.near_high ?? 5);
+    t.near = ss.filter(s => s.liq && s.off_hi!=null && s.off_hi>=cut).length;
+    t.nearPct = t.liq ? t.near / t.liq * 100 : null;
+    const rvs = ss.map(s => s.rv50).filter(v => v!=null);
+    t.mrv = median(rvs);
     const L = Math.min(...ss.map(s=>s.spark.length));
     t.spark = Array.from({length:L},(_,i)=>mean(ss.map(s=>s.spark[s.spark.length-L+i])));
     t.stocks = ss;
@@ -262,7 +267,13 @@ function themeHead(sortable){
     return `<th data-k="${sortable?k:""}" title="${title}" aria-sort="${on?(st.tdir<0?"descending":"ascending"):"none"}">Δ${n}${on?(st.tdir<0?" ↓":" ↑"):""}</th>`;
   }).join("");
   const liqTitle = `Liquid members: last price at least $${D.liq_price} and 50-day average dollar volume at least $${D.liq_dvol/1e6}M`;
-  return `<tr><th class="l" title="Rank for the selected window">#</th><th class="l">Theme</th><th class="l">3M trend</th><th title="Blend of 1W/1M/3M">Score</th>${WIN.slice(1).map(([k,l])=>`<th>${l}</th>`).join("")}<th title="Score minus SPY score">vs SPY</th><th>Above 50D</th><th>Above 200D</th><th class="l">Momentum</th><th title="Members in this filter">N</th><th title="${liqTitle}">Liq</th>${deltas}</tr>`;
+  const qual = (key, label, title) => {
+    const on = sortable && st.tsort===key;
+    return `<th data-k="${sortable?key:""}" title="${title}" aria-sort="${on?(st.tdir<0?"descending":"ascending"):"none"}">${label}${on?(st.tdir<0?" ↓":" ↑"):""}</th>`;
+  };
+  const nearTh = qual("nearPct", "Near hi", `Liquid members within ${D.near_high}% of the 252-session high, shown as count / liquid and percent.`);
+  const rvTh = qual("mrv", "Med RV", "Median relative volume: today's volume divided by the average of the prior 50 sessions.");
+  return `<tr><th class="l" title="Rank for the selected window">#</th><th class="l">Theme</th><th class="l">3M trend</th><th title="Blend of 1W/1M/3M">Score</th>${WIN.slice(1).map(([k,l])=>`<th>${l}</th>`).join("")}<th title="Score minus SPY score">vs SPY</th><th>Above 50D</th><th>Above 200D</th><th class="l">Momentum</th><th title="Members in this filter">N</th><th title="${liqTitle}">Liq</th>${nearTh}${rvTh}${deltas}</tr>`;
 }
 function deltaCell(t, n){
   const v=t["d"+n];
@@ -277,6 +288,8 @@ function themeRows(list){
     ${WIN.slice(1).map(([k])=>`<td style="${heat(t[k],k)}">${fmt(t[k])}</td>`).join("")}
     <td class="${t.ex>=0?"up":"down"}">${fmt(t.ex)}</td><td>${breadth(t.b50)}</td><td>${breadth(t.b200)}</td>
     <td class="l">${accel(t.acc)}</td><td>${t.n}</td><td class="${t.liq<D.min_liquid?"down":""}">${t.liq}</td>
+    <td>${t.nearPct==null?"–":`${t.near}/${t.liq} ${Math.round(t.nearPct)}%`}</td>
+    <td class="${t.mrv!=null&&t.mrv>=1.5?"up":""}">${t.mrv==null?"–":t.mrv.toFixed(1)+"×"}</td>
     ${LAGS.map(n=>deltaCell(t,n)).join("")}</tr>`).join("");
 }
 function bindBoard(sel){
@@ -361,7 +374,7 @@ $("#asof").textContent = `Close of ${new Date(D.as_of+"T12:00:00").toLocaleDateS
 if(D.demo) $("#demo").innerHTML = `<div class="demo">Demo data. Run the nightly job for real prices.</div>`;
 $("#q").oninput = e=>{ st.q=e.target.value; render(); };
 const _dates = D.hist && D.hist.dates || [];
-$("#foot").textContent = `Themes are equal-weighted. Score blends 1W (${W.r1w*100}%), 1M (${W.r1m*100}%) and 3M (${W.r3m*100}%) returns. RS vs theme is a stock's score minus its theme's median score. Momentum compares the 1W return with the 1M pace. A theme is ranked only with at least ${D.min_liquid} liquid members (last price at least $${D.liq_price}, 50-day average dollar volume at least $${D.liq_dvol/1e6}M); others sit under Watch and are not ranked. Δ is the change in that rank over 1, 5 and 20 saved sessions (positive = moved up)${_dates.length?`, ${_dates.length} prior sessions through ${_dates[_dates.length-1]}`:", no prior sessions saved"}. A dash means that session is not on disk. Updated ${D.generated}.`+(D.missing.length?` No data for: ${D.missing.join(", ")}.`:"");
+$("#foot").textContent = `Themes are equal-weighted. Score blends 1W (${W.r1w*100}%), 1M (${W.r1m*100}%) and 3M (${W.r3m*100}%) returns. RS vs theme is a stock's score minus its theme's median score. Momentum compares the 1W return with the 1M pace. A theme is ranked only with at least ${D.min_liquid} liquid members (last price at least $${D.liq_price}, 50-day average dollar volume at least $${D.liq_dvol/1e6}M); others sit under Watch and are not ranked. Δ is the change in that rank over 1, 5 and 20 saved sessions (positive = moved up)${_dates.length?`, ${_dates.length} prior sessions through ${_dates[_dates.length-1]}`:", no prior sessions saved"}. A dash means that session is not on disk. Near hi counts liquid members within ${D.near_high}% of the 252-session high. Med RV is the median of today's volume divided by the prior 50 sessions. Updated ${D.generated}.`+(D.missing.length?` No data for: ${D.missing.join(", ")}.`:"");
 render();
 
 
@@ -380,12 +393,17 @@ render();
   const bars=R.nh_series.map((v,i)=>`<rect x="${(i*bw+0.5).toFixed(1)}" y="${(mid-v/mx*(mid-2)).toFixed(1)}" width="${(bw-1).toFixed(1)}" height="${(v/mx*(mid-2)).toFixed(1)}" fill="var(--up)"/>`).join("")
           + R.nl_series.map((v,i)=>`<rect x="${(i*bw+0.5).toFixed(1)}" y="${mid}" width="${(bw-1).toFixed(1)}" height="${(v/mx*(mid-2)).toFixed(1)}" fill="var(--down)"/>`).join("");
   const nhnl=`<svg viewBox="0 0 ${W} ${H}" height="${H}" preserveAspectRatio="none" aria-hidden="true">${bars}<line x1="0" x2="${W}" y1="${mid}" y2="${mid}" stroke="var(--line)"/></svg>`;
+  const r5 = R.r5==null?"–":Number(R.r5).toFixed(2);
+  const thrust = R.thrust
+    ? `<div class="sub"><b class="up">Breadth thrust</b> · 5-day 4% ratio ${r5}</div>`
+    : `<div class="sub">5-day 4% ratio ${r5} · thrust at ${R.thrust_r5}</div>`;
+  const screen = `Close at least $${R.min_price} and 20-day average volume at least ${Number(R.min_vol).toLocaleString()} shares. Same screen as the Breadth page.`;
   document.getElementById("regime").innerHTML=`<div class="market">
-    <div class="mcard rg ${R.tone}"><h3>Market regime</h3><div class="lab">${R.label}</div><div class="note">${R.note}</div>${ma("SPY",R.spy)}${ma("QQQ",R.qqq)}</div>
+    <div class="mcard rg ${R.tone}"><h3>Market regime</h3><div class="lab">${R.label}</div><div class="note">${R.note}</div>${thrust}${ma("SPY",R.spy)}${ma("QQQ",R.qqq)}</div>
     <div class="mcard"><h3>Index performance</h3><table><thead><tr><th class="l"></th>${["1D","1W","1M","3M","YTD"].map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>
       ${Object.entries(R.idx).map(([k,x])=>`<tr><td class="l"><b>${k}</b></td>${["r1d","r1w","r1m","r3m","ytd"].map(c=>`<td style="${tint(x[c],CAPS[c])}">${pf(x[c])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
-    <div class="mcard" title="Share of ${R.n.toLocaleString()} stocks above their 50-day average over the last 60 sessions. Dashed line = 50%."><h3>Breadth: % above 50D</h3><span class="big">${R.b50}%</span> <span class="sub">5 days ago ${R.b50_5d}%. Above 200D: ${R.b200}%</span>${bline}</div>
-    <div class="mcard" title="Daily count of new 52-week closing highs (green, up) and closing lows (red, down) across ${R.n.toLocaleString()} stocks, last 60 sessions."><h3>New 52W closing highs / lows</h3><span class="big"><span class="up">${R.nh}</span> / <span class="down">${R.nl}</span></span> <span class="sub">today. 10-day avg ${R.nh10} / ${R.nl10}</span>${nhnl}</div>
+    <div class="mcard" title="Share of ${R.n.toLocaleString()} stocks above their 50-day average over the last 60 sessions. ${screen} Dashed line = 50%."><h3>Breadth: % above 50D</h3><span class="big">${R.b50==null?"–":Number(R.b50).toFixed(1)}%</span> <span class="sub">5 days ago ${R.b50_5d==null?"–":Number(R.b50_5d).toFixed(1)}%. Above 200D: ${R.b200==null?"–":Number(R.b200).toFixed(1)}%</span>${bline}</div>
+    <div class="mcard" title="Daily count of new 52-week closing highs (green, up) and closing lows (red, down) across ${R.n.toLocaleString()} stocks, last 60 sessions. ${screen}"><h3>New 52W closing highs / lows</h3><span class="big"><span class="up">${R.nh}</span> / <span class="down">${R.nl}</span></span> <span class="sub">today. 10-day avg ${R.nh10} / ${R.nl10}</span>${nhnl}</div>
   </div>`;
 })();
 </script>

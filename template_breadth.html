@@ -48,6 +48,7 @@ tbody tr:last-child td{border-bottom:0}
 .empty{padding:18px;color:var(--muted)}
 .foot{color:var(--muted);font-size:12.5px;margin-top:24px;max-width:80ch}
 .demo{background:var(--warnbg);color:var(--warn);padding:8px 12px;border-radius:8px;margin-bottom:12px}
+.thrust{background:rgba(var(--upbg),.14);color:var(--up);padding:8px 12px;border-radius:8px;margin-bottom:12px;font-weight:600}
 
 
 .market{display:grid;grid-template-columns:minmax(220px,1fr) minmax(340px,1.35fr) minmax(220px,1fr) minmax(220px,1fr);gap:12px;margin:0 0 16px}
@@ -145,6 +146,7 @@ input[type=search],select,input[type=number]{background:#0D131A;border-color:var
     <div class="asof" id="asof"></div>
   </header>
   <div id="demo"></div>
+  <div id="thrust"></div>
   <div class="bars" id="bars"></div>
   <div class="controls"><div class="seg" id="len" role="group" aria-label="Sessions shown"></div></div>
   <div class="scroll"><table class="bt" id="bt"><thead></thead><tbody></tbody></table></div>
@@ -198,13 +200,15 @@ function render(){
 function init(){
   $("#asof").textContent = `Close of ${D.as_of} · built ${D.generated}`;
   if(D.demo) $("#demo").innerHTML = `<div class="demo">Demo data. Run the workflow for live numbers.</div>`;
+  const r5 = D.rows[0] && D.rows[0].r5;
+  if(r5!=null && r5>=D.thrust_r5) $("#thrust").innerHTML = `<div class="thrust">Breadth thrust. The 5-day ratio of stocks up 4%+ to stocks down 4%+ is ${r5.toFixed(2)} (threshold ${Number(D.thrust_r5).toFixed(1)}).</div>`;
   const r = D.rows[0];
   const bar = (a,b,la,lb,ca,cb) => { const t=(a+b)||1; return `<div class="bar"><span style="color:var(--${ca==="a"?"up":"sel"})">${la} ${(a/t*100).toFixed(1)}% (${a.toLocaleString()})</span><span class="track"><span class="${ca}" style="width:${a/t*100}%"></span><span class="${cb}" style="width:${b/t*100}%"></span></span><span style="color:var(--${cb==="b"?"down":"warn"})">${lb} ${(b/t*100).toFixed(1)}% (${b.toLocaleString()})</span></div>`; };
   $("#bars").innerHTML = bar(r.adv,r.dec,"Advancing","Declining","a","b") + bar(r.nh,r.nl,"52W highs","52W lows","c","d");
   $("#len").innerHTML = [20,40,60].map(n=>`<button aria-pressed="${n===N}" data-n="${n}">${n} days</button>`).join("");
   $("#len").onclick = e => { const b=e.target.closest("button"); if(!b) return; N=+b.dataset.n; [...$("#len").children].forEach(x=>x.setAttribute("aria-pressed",x===b)); render(); };
   $("#legend").innerHTML = `Population: stocks closing at or above <b>$${D.min_price}</b> with 20-day average volume of at least <b>${D.min_vol.toLocaleString()}</b> shares that day. `+
-    `<b>Ratios</b> = stocks up 4%+ ÷ stocks down 4%+ summed over 5 or 10 days (green above 1). `+
+    `<b>Ratios</b> = stocks up 4%+ ÷ stocks down 4%+ summed over 5 or 10 days (green above 1). A <b>breadth thrust</b> flag prints when the 5-day ratio is at least ${Number(D.thrust_r5).toFixed(1)}. `+
     `<b>Quarter</b> = 63 sessions, <b>month</b> = 21. A shaded Up/Down cell means it outnumbers its pair by 1.5× or more. `+
     `<b>10x ATR Ext.</b> = stocks trading 10 or more 14-day ATRs above their 50-day average. 52W highs/lows use closing prices. <b>Click any count</b> to see its stocks grouped by theme.`;
   render();

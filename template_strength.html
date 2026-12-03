@@ -32,7 +32,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 input[type=search]{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 9px}
 .scroll{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
 table{border-collapse:collapse;width:100%;min-width:900px}
-#gt{min-width:1100px}
+#gt{min-width:1280px}
 th,td{padding:7px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
 th{font-weight:600;color:var(--muted);font-size:12.5px;cursor:pointer;user-select:none;background:var(--panel)}
 th.l,td.l{text-align:left}
@@ -143,6 +143,7 @@ input[type=search],select,input[type=number]{background:#0D131A;border-color:var
     <div class="seg big" id="lvl" role="group" aria-label="Level"></div>
     <div class="seg" id="per" role="group" aria-label="Period"></div>
     <span class="ctl">X axis <select id="xax"><option value="ret">Median return</option><option value="a50">% above 50D</option><option value="rs">Avg RS rank</option><option value="lead">% RS 80+</option></select> <select id="xper" aria-label="X axis period"><option value="r1m">1M</option><option value="r3m">3M</option><option value="r6m" selected>6M</option><option value="ytd">YTD</option></select></span>
+    <div class="seg" id="view" role="group" aria-label="View"><button data-k="ex" aria-pressed="true" title="Rank by return versus the population">Leaders</button><button data-k="chg" title="Rank by how fast 3-month relative strength has improved over 5 sessions">Emerging</button></div>
     <span class="ctl">Rank by <select id="rk"><option value="ex">Return vs population</option><option value="rs">Avg RS rank</option><option value="chg">RS change 1W</option><option value="lead">% RS 80+</option></select></span>
     <span class="ctl">Min stocks <input id="min" type="number" min="1" value="3"></span>
     <label class="chk"><input type="checkbox" id="pri"> Primary assignments only</label>
@@ -210,6 +211,11 @@ function groups(){
     g.a50=S.filter(s=>s.a50).length/S.length*100;
     const xr=S.map(s=>s.r[st.xper]).filter(v=>v!=null); g.xret=xr.length?median(xr):null;
     g.chg=p3.length?mean(p3.map(s=>s.p.r3m))-mean(p3.map(s=>s.pp)):null;
+    const cut=-(D.near_high??5);
+    const near=S.filter(s=>s.oh!=null && s.oh>=cut);
+    g.near=near.length; g.nearPct=S.length?near.length/S.length*100:null;
+    const rvs=S.map(s=>s.rv).filter(v=>v!=null);
+    g.mrv=rvs.length?median(rvs):null;
     out.push(g);
   }
   rankDeltas(out);
@@ -276,13 +282,15 @@ function chart(G){
   $("#chart svg").onclick=e=>{const k=e.target.dataset?.k; if(k) select(k);};
 }
 
-const GC=[["name","Group","l"],["parent","Parent","l"],["n","Stocks"],["med","Median return"],["ex","vs Population"],["rs","Avg RS"],["lead","% RS 80+"],["a50","% > 50D"],["chg","RS chg 1W"]];
+const GC=[["name","Group","l"],["parent","Parent","l"],["n","Stocks"],["nearPct","Near 52W","","Members within 5% of the 252-session high, as count / members and percent"],["mrv","Med RV","","Median relative volume: today vs the prior 50 sessions"],["med","Median return"],["ex","vs Population"],["rs","Avg RS"],["lead","% RS 80+"],["a50","% > 50D"],["chg","RS chg 1W"]];
 for (const n of (D.rank_sessions||[])) GC.push(["d"+n, "Δ"+n, "", `Change in vs-population rank over ${n} session${n>1?"s":""}. Positive means the group moved up.`]);
-const DKEYS=new Set((D.rank_sessions||[]).map(n=>"d"+n));
+const DKEYS=new Set([...(D.rank_sessions||[]).map(n=>"d"+n), "nearPct", "mrv"]);
 function gcell(g,k){
   if(k==="name") return `<td class="l"><b>${esc(g.name)}</b></td>`;
   if(k==="parent") return `<td class="l muted">${esc(g.parent)}</td>`;
   if(k==="n") return `<td>${g.n}</td>`;
+  if(k==="nearPct") return `<td>${g.nearPct==null?"–":`${g.near}/${g.n} ${Math.round(g.nearPct)}%`}</td>`;
+  if(k==="mrv") return `<td class="${g.mrv!=null&&g.mrv>=1.5?"up":""}">${g.mrv==null?"–":g.mrv.toFixed(1)+"×"}</td>`;
   if(k==="med") return `<td class="${col(g.med)}">${f(g.med)}</td>`;
   if(k==="ex") return `<td class="${col(g.ex)}"><b>${f(g.ex)}</b></td>`;
   if(k==="rs") return `<td>${rsPill(g.rs==null?null:Math.round(g.rs))}</td>`;
@@ -355,7 +363,10 @@ function render(){
   const P=PER.find(p=>p[0]===st.per)[1];
   $("#gtitle").textContent=`All ${LVL.find(l=>l[0]===st.lvl)[1].toLowerCase()} (${G.length})`;
   $("#lead").innerHTML=`Population: <b>${D.pop.n.toLocaleString()}</b> stocks · median ${P} return <b class="${col(D.pop[st.per])}">${f(D.pop[st.per])}</b> · <b>${D.pop.a50}%</b> above their 50-day average.`;
+  [...document.querySelectorAll("#view button")].forEach(b=>b.setAttribute("aria-pressed", b.dataset.k===st.rk));
+  const leadExtra = st.rk==="chg" ? ` <b>Emerging</b> ranks by the change in average 3-month RS over 5 sessions, so a group can lead here while its return rank is middling.` : "";
   chart(G); list(G); table(G); members(G); rotation(G);
+  if(leadExtra) $("#lead").insertAdjacentHTML("beforeend", leadExtra);
 }
 function seg(id,opts,key){
   $(id).innerHTML=opts.map(([k,l])=>`<button aria-pressed="${st[key]===k}" data-k="${k}">${l}</button>`).join("");
@@ -368,6 +379,7 @@ function init(){
   $("#xax").onchange=e=>{st.x=e.target.value;$("#xper").hidden=st.x!=="ret";render();};
   $("#xper").onchange=e=>{st.xper=e.target.value;render();};
   $("#rk").onchange=e=>{st.rk=e.target.value;st.gs="v";st.gd=-1;render();};
+  $("#view").onclick=e=>{const b=e.target.closest("button"); if(!b) return; st.rk=b.dataset.k; st.gs="v"; st.gd=-1; $("#rk").value=st.rk; render();};
   $("#min").oninput=e=>{st.min=Math.max(1,+e.target.value||1);render();};
   $("#pri").onchange=e=>{st.pri=e.target.checked;render();};
   $("#def").onchange=e=>{st.def=e.target.checked;render();};
@@ -379,6 +391,7 @@ function init(){
     `A stock counts once per group even if it sits in several of that group's sub-themes. <b>vs Population</b> = group median return minus the population median. `+
     `<b>Avg RS</b> = average percentile rank of members' returns for the period. <b>RS chg 1W</b> = change in members' average 3-month RS rank over the last 5 sessions (rising = gaining strength). `+
     `<b>Δ1 / Δ5 / Δ20</b> is how the group's vs-population rank moved over that many sessions under the current level, period and filters (positive = moved up). Rotation uses a move of ${D.rotation_min} or more places over ${D.rotation_sessions} sessions. `+
+    `<b>Emerging</b> sorts by <b>RS chg 1W</b>. <b>Near 52W</b> is members within ${D.near_high}% of the 252-session high. <b>Med RV</b> is the median of today's volume divided by the prior 50 sessions. `+
     `Themes come from data/theme_map.csv.`;
   render();
 }

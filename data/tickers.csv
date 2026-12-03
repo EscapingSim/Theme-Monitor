@@ -1,6 +1,4 @@
 theme,subtheme,ticker,company,exposure
-Genomics,AI drug discovery,ABSI,Absci,Pure-play
-Genomics,AI drug discovery,RXRX,Recursion Pharmaceuticals,Pure-play
 Genomics,Diagnostics,CDNA,CareDx,Pure-play
 Genomics,Diagnostics,GH,Guardant Health,Pure-play
 Genomics,Diagnostics,MYGN,Myriad Genetics,Pure-play
@@ -8,10 +6,8 @@ Genomics,Diagnostics,NTRA,Natera,Pure-play
 Genomics,Diagnostics,VCYT,Veracyte,Pure-play
 Genomics,Diagnostics,WGS,GeneDx,Pure-play
 Genomics,Gene editing,BEAM,Beam Therapeutics,Pure-play
-Genomics,Gene editing,CRBU,Caribou Biosciences,Pure-play
 Genomics,Gene editing,CRSP,CRISPR Therapeutics,Pure-play
 Genomics,Gene editing,NTLA,Intellia Therapeutics,Pure-play
-Genomics,Gene editing,PRME,Prime Medicine,Pure-play
 Genomics,Gene therapy,RGNX,REGENXBIO,Pure-play
 Genomics,Gene therapy,SRPT,Sarepta Therapeutics,Major segment
 Genomics,Precision medicine data,TEM,Tempus AI,Pure-play
@@ -19,16 +15,23 @@ Genomics,RNA therapeutics,ALNY,Alnylam Pharmaceuticals,Pure-play
 Genomics,RNA therapeutics,ARWR,Arrowhead Pharmaceuticals,Pure-play
 Genomics,RNA therapeutics,IONS,Ionis Pharmaceuticals,Pure-play
 Genomics,RNA therapeutics,MRNA,Moderna,Pure-play
-Genomics,RNA therapeutics,WVE,Wave Life Sciences,Pure-play
 Genomics,Sequencing,ILMN,Illumina,Pure-play
-Genomics,Sequencing,PACB,Pacific Biosciences,Pure-play
 Genomics,Single-cell & spatial,TXG,10x Genomics,Pure-play
-Genomics,Synthetic biology,DNA,Ginkgo Bioworks,Pure-play
+Genomics,Synthetic DNA,TWST,Twist Bioscience,Pure-play
 Genomics,Therapeutics,VRTX,Vertex Pharmaceuticals,Major segment
 Genomics,Tools,QGEN,Qiagen,Pure-play
-Genomics,Tools,TECH,Bio-Techne,Major segment
-Genomics,Tools,TMO,Thermo Fisher Scientific,Diversified
-Genomics,Tools,TWST,Twist Bioscience,Pure-play
+Life-Science Tools,CROs,CRL,Charles River Laboratories,Pure-play
+Life-Science Tools,CROs,IQV,IQVIA,Pure-play
+Life-Science Tools,Lab instruments,A,Agilent Technologies,Pure-play
+Life-Science Tools,Lab instruments,BIO,Bio-Rad Laboratories,Pure-play
+Life-Science Tools,Lab instruments,BRKR,Bruker,Pure-play
+Life-Science Tools,Lab instruments,DHR,Danaher,Pure-play
+Life-Science Tools,Lab instruments,MTD,Mettler-Toledo,Pure-play
+Life-Science Tools,Lab instruments,RVTY,Revvity,Pure-play
+Life-Science Tools,Lab instruments,TECH,Bio-Techne,Pure-play
+Life-Science Tools,Lab instruments,TMO,Thermo Fisher Scientific,Pure-play
+Life-Science Tools,Lab instruments,WAT,Waters,Pure-play
+Life-Science Tools,Sequencing,ILMN,Illumina,Pure-play
 Cyber Security,App/edge security,AKAM,Akamai Technologies,Major segment
 Cyber Security,App/edge security,FFIV,F5,Major segment
 Cyber Security,App/edge security,RDWR,Radware,Pure-play
