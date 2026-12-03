@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Breadth · Theme Monitor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F5F8;--panel:#FFFFFF;--ink:#16202F;--muted:#677286;--line:#DDE2EA;--up:#0B7A55;--down:#C0392B;--sel:#2C5BD4;--selbg:#E8EEFC;--warn:#A05A00;--warnbg:#FFF1DB;--upbg:11,122,85;--downbg:192,57,43;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0F1520;--panel:#161E2B;--ink:#E6EBF2;--muted:#8D98AA;--line:#273244;--up:#3FC99A;--down:#F06B5B;--sel:#7EA2FF;--selbg:#1E2A44;--warn:#F2B35E;--warnbg:#3A2A12;--upbg:63,201,154;--downbg:240,107,91;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:14px/1.45 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.wrap{max-width:1400px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px;margin-bottom:6px}
+h1{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:0}
+.nav{display:flex;gap:4px}.nav a{color:var(--muted);text-decoration:none;padding:4px 10px;border-radius:7px;font-weight:500}
+.nav a[aria-current]{background:var(--selbg);color:var(--sel)}
+.asof{color:var(--muted)}
+.lead{color:var(--muted);margin:0 0 16px}
+.lead b{color:var(--ink);font-weight:600}
+h2{font-size:17px;font-weight:600;margin:26px 0 4px}
+.hint{color:var(--muted);margin:0 0 10px;font-size:13px;max-width:80ch}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0 12px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.seg button{all:unset;cursor:pointer;padding:6px 12px;color:var(--muted);font-weight:500}
+.seg button[aria-pressed=true]{background:var(--selbg);color:var(--sel)}
+.big button{padding:8px 16px;font-size:15px}
+label.chk{display:inline-flex;gap:6px;align-items:center;color:var(--muted);cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--sel);outline-offset:-2px}
+input[type=search]{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 9px}
+.scroll{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:900px}
+th,td{padding:7px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:12.5px;cursor:pointer;user-select:none;background:var(--panel)}
+th.l,td.l{text-align:left}
+tbody tr:last-child td{border-bottom:0}
+.up{color:var(--up)}.down{color:var(--down)}.muted{color:var(--muted)}
+.tag{font-size:11.5px;color:var(--muted)}
+.star{color:var(--sel);font-weight:700}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:10px;background:var(--selbg);color:var(--sel)}
+.badge.w{background:var(--warnbg);color:var(--warn)}
+.tt{display:inline-flex;gap:2px;vertical-align:middle;margin-left:6px}
+.tt i{width:6px;height:12px;border-radius:2px;background:var(--line)}
+.tt i.on{background:var(--up)}
+.rs{font-weight:700}
+.empty{padding:18px;color:var(--muted)}
+.foot{color:var(--muted);font-size:12.5px;margin-top:24px;max-width:80ch}
+.demo{background:var(--warnbg);color:var(--warn);padding:8px 12px;border-radius:8px;margin-bottom:12px}
+
+
+.market{display:grid;grid-template-columns:minmax(220px,1fr) minmax(340px,1.35fr) minmax(220px,1fr) minmax(220px,1fr);gap:12px;margin:0 0 16px}
+.mcard{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.mcard h3{font-size:12.5px;font-weight:600;color:var(--muted);margin:0 0 8px;text-transform:uppercase;letter-spacing:.04em}
+.mcard.rg{border-left:4px solid var(--rg)}
+.mcard.up{--rg:var(--up)}.mcard.down{--rg:var(--down)}.mcard.mid{--rg:#C98A00}
+.mcard .lab{font-weight:700;font-size:20px;color:var(--rg);margin-bottom:4px}
+.mcard .note{color:var(--muted);font-size:13px;margin-bottom:8px}
+.mcard .big{font-size:20px;font-weight:700}
+.mcard .sub{color:var(--muted);font-size:12.5px}
+.mcard table{min-width:0;width:100%}
+.mcard td,.mcard th{padding:4px 5px;border:0;font-size:13px;cursor:default;position:static}
+.mcard svg{display:block;margin-top:6px;width:100%}
+@media (max-width:1100px){.market{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.market{grid-template-columns:1fr}}
+</style><style>
+.bars{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin:6px 0 14px}
+.bar{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600}
+.bar .track{display:flex;width:110px;height:8px;border-radius:4px;overflow:hidden;background:var(--line)}
+.bar .a{background:var(--up)}.bar .b{background:var(--down)}
+.bar .c{background:var(--sel)}.bar .d{background:#E0A030}
+.bt{min-width:1250px}
+.bt th,.bt td{text-align:center;padding:7px 8px;border-right:1px solid var(--line)}
+.bt th{cursor:default;white-space:normal;line-height:1.25;vertical-align:middle}
+.bt th.grp{font-size:13px;text-transform:none;letter-spacing:0}
+.bt .g1{background:rgba(224,160,48,.20);color:var(--ink)}
+.bt .g2{background:rgba(var(--upbg),.18);color:var(--ink)}
+.bt .g3{background:rgba(126,162,255,.20);color:var(--ink)}
+.bt .g4{background:rgba(160,110,230,.20);color:var(--ink)}
+.bt td.dt{text-align:left;font-weight:600;position:sticky;left:0;background:var(--panel);z-index:1}
+.bt th.dt{position:sticky;left:0;z-index:2;background:var(--panel)}
+.bt td{font-weight:600}
+.legend{color:var(--muted);font-size:12.5px;margin:12px 0 0;max-width:110ch}
+.legend b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Breadth</h1>
+    <nav class="nav"><a href="index.html">Themes</a><a href="strength.html">Theme Strength</a><a aria-current="page" href="breadth.html">Breadth</a><a href="setups.html">Setups</a><a href="brief.html">Brief</a><a href="positions.html">Positions</a></nav>
+    <div class="asof" id="asof"></div>
+  </header>
+  <div id="demo"></div>
+  <div class="bars" id="bars"></div>
+  <div class="controls"><div class="seg" id="len" role="group" aria-label="Sessions shown"></div></div>
+  <div class="scroll"><table class="bt" id="bt"><thead></thead><tbody></tbody></table></div>
+  <p class="legend" id="legend"></p>
+</div>
+<script>
+const D = {"as_of":"2026-12-03","generated":"2026-12-03 17:15 UTC","demo":false,"rows":[{"d":"2026-12-03","up4":253,"dn4":95,"r5":3.68,"r10":1.51,"uq":230,"dq":438,"um":171,"dm":100,"um50":40,"dm50":8,"u34":629,"d34":587,"atr10":9,"a50":49.11,"a200":45.68,"nh":84,"nl":60,"adv":1294,"dec":1683,"n":2997},{"d":"2026-12-02","up4":252,"dn4":112,"r5":3.99,"r10":1.41,"uq":227,"dq":431,"um":180,"dm":99,"um50":40,"dm50":8,"u34":730,"d34":529,"atr10":10,"a50":49.26,"a200":47.27,"nh":104,"nl":41,"adv":1742,"dec":1235,"n":3010},{"d":"2026-12-01","up4":387,"dn4":101,"r5":2.71,"r10":1.23,"uq":219,"dq":411,"um":149,"dm":112,"um50":35,"dm50":10,"u34":659,"d34":632,"atr10":10,"a50":47.24,"a200":46.4,"nh":62,"nl":31,"adv":1633,"dec":1353,"n":3006},{"d":"2026-11-30","up4":272,"dn4":126,"r5":4.24,"r10":0.92,"uq":182,"dq":477,"um":113,"dm":193,"um50":24,"dm50":8,"u34":637,"d34":686,"atr10":10,"a50":46.79,"a200":46.58,"nh":48,"nl":17,"adv":1304,"dec":1659,"n":2994},{"d":"2026-11-27","up4":472,"dn4":11,"r5":1.66,"r10":0.84,"uq":176,"dq":513,"um":147,"dm":231,"um50":24,"dm50":14,"u34":668,"d34":732,"atr10":9,"a50":48.39,"a200":47.67,"nh":114,"nl":6,"adv":2527,"dec":438,"n":2994},{"d":"2026-11-25","up4":250,"dn4":59,"r5":0.97,"r10":0.61,"uq":141,"dq":582,"um":123,"dm":275,"um50":21,"dm50":13,"u34":635,"d34":801,"atr10":10,"a50":43.4,"a200":44.95,"nh":78,"nl":21,"adv":2083,"dec":877,"n":2987},{"d":"2026-11-24","up4":310,"dn4":327,"r5":0.86,"r10":0.64,"uq":149,"dq":599,"um":118,"dm":249,"um50":22,"dm50":10,"u34":631,"d34":812,"atr10":10,"a50":40.71,"a200":43.67,"nh":66,"nl":46,"adv":1809,"dec":1141,"n":2979},{"d":"2026-11-23","up4":1066,"dn4":36,"r5":0.75,"r10":0.6,"uq":129,"dq":585,"um":92,"dm":219,"um50":21,"dm50":13,"u34":521,"d34":882,"atr10":11,"a50":37.34,"a200":42.26,"nh":30,"nl":43,"adv":2590,"dec":374,"n":2975},{"d":"2026-11-20","up4":27,"dn4":845,"r5":0.17,"r10":0.57,"uq":94,"dq":681,"um":60,"dm":335,"um50":11,"dm50":16,"u34":421,"d34":1016,"atr10":11,"a50":29.99,"a200":37.15,"nh":7,"nl":384,"adv":462,"dec":2478,"n":2955},{"d":"2026-11-19","up4":55,"dn4":497,"r5":0.26,"r10":0.88,"uq":119,"dq":609,"um":98,"dm":276,"um50":20,"dm50":11,"u34":493,"d34":869,"atr10":10,"a50":35.4,"a200":40.97,"nh":3,"nl":231,"adv":355,"dec":2610,"n":2979},{"d":"2026-11-18","up4":212,"dn4":232,"r5":0.27,"r10":0.72,"uq":159,"dq":523,"um":121,"dm":215,"um50":22,"dm50":11,"u34":636,"d34":749,"atr10":11,"a50":41.64,"a200":45.71,"nh":43,"nl":168,"adv":1441,"dec":1521,"n":2992},{"d":"2026-11-17","up4":63,"dn4":295,"r5":0.39,"r10":0.88,"uq":127,"dq":542,"um":148,"dm":179,"um50":25,"dm50":11,"u34":616,"d34":730,"atr10":11,"a50":41.34,"a200":46.01,"nh":15,"nl":182,"adv":604,"dec":2377,"n":2996},{"d":"2026-11-16","up4":52,"dn4":606,"r5":0.42,"r10":0.97,"uq":179,"dq":501,"um":185,"dm":164,"um50":30,"dm50":13,"u34":679,"d34":716,"atr10":9,"a50":47.67,"a200":48.74,"nh":57,"nl":166,"adv":712,"dec":2268,"n":3004},{"d":"2026-11-13","up4":101,"dn4":212,"r5":1.48,"r10":1.09,"uq":203,"dq":496,"um":158,"dm":165,"um50":29,"dm50":13,"u34":693,"d34":623,"atr10":10,"a50":51.21,"a200":51.44,"nh":61,"nl":56,"adv":1561,"dec":1441,"n":3036},{"d":"2026-11-12","up4":55,"dn4":460,"r5":1.91,"r10":0.97,"uq":171,"dq":467,"um":199,"dm":138,"um50":37,"dm50":10,"u34":646,"d34":655,"atr10":9,"a50":50.78,"a200":51.3,"nh":36,"nl":92,"adv":658,"dec":2355,"n":3037},{"d":"2026-11-11","up4":365,"dn4":76,"r5":1.16,"r10":1.12,"uq":197,"dq":407,"um":220,"dm":164,"um50":44,"dm50":10,"u34":752,"d34":574,"atr10":9,"a50":54.67,"a200":53.5,"nh":98,"nl":37,"adv":1834,"dec":1189,"n":3055},{"d":"2026-11-10","up4":130,"dn4":310,"r5":1.24,"r10":1.09,"uq":214,"dq":440,"um":208,"dm":227,"um50":40,"dm50":14,"u34":706,"d34":650,"atr10":9,"a50":53.07,"a200":52.41,"nh":118,"nl":55,"adv":1196,"dec":1816,"n":3042},{"d":"2026-11-09","up4":999,"dn4":59,"r5":1.41,"r10":1.26,"uq":218,"dq":409,"um":210,"dm":228,"um50":40,"dm50":13,"u34":619,"d34":685,"atr10":8,"a50":54.91,"a200":53.17,"nh":147,"nl":30,"adv":2571,"dec":460,"n":3052},{"d":"2026-11-06","up4":562,"dn4":201,"r5":0.92,"r10":1.0,"uq":176,"dq":472,"um":164,"dm":264,"um50":31,"dm50":18,"u34":518,"d34":792,"atr10":7,"a50":46.84,"a200":48.45,"nh":60,"nl":98,"adv":1538,"dec":1468,"n":3027},{"d":"2026-11-05","up4":99,"dn4":1213,"r5":0.61,"r10":0.89,"uq":166,"dq":510,"um":179,"dm":309,"um50":30,"dm50":47,"u34":559,"d34":797,"atr10":6,"a50":46.26,"a200":48.77,"nh":66,"nl":196,"adv":430,"dec":2568,"n":3010},{"d":"2026-11-04","up4":950,"dn4":420,"r5":1.08,"r10":1.23,"uq":237,"dq":382,"um":205,"dm":240,"um50":34,"dm50":11,"u34":651,"d34":619,"atr10":7,"a50":56.36,"a200":54.93,"nh":245,"nl":75,"adv":2171,"dec":857,"n":3044},{"d":"2026-11-03","up4":297,"dn4":162,"r5":0.87,"r10":1.08,"uq":217,"dq":425,"um":112,"dm":218,"um50":24,"dm50":11,"u34":451,"d34":582,"atr10":7,"a50":49.35,"a200":51.13,"nh":50,"nl":65,"adv":1314,"dec":1686,"n":3030},{"d":"2026-11-02","up4":342,"dn4":454,"r5":1.03,"r10":1.15,"uq":215,"dq":449,"um":134,"dm":236,"um50":22,"dm50":19,"u34":464,"d34":629,"atr10":6,"a50":50.47,"a200":52.17,"nh":121,"nl":94,"adv":1779,"dec":1231,"n":3023},{"d":"2026-10-30","up4":84,"dn4":646,"r5":1.17,"r10":1.27,"uq":263,"dq":386,"um":116,"dm":186,"um50":23,"dm50":16,"u34":374,"d34":655,"atr10":6,"a50":45.77,"a200":49.71,"nh":88,"nl":95,"adv":897,"dec":2114,"n":3028},{"d":"2026-10-29","up4":321,"dn4":164,"r5":2.14,"r10":1.33,"uq":318,"dq":277,"um":134,"dm":121,"um50":23,"dm50":16,"u34":449,"d34":603,"atr10":6,"a50":50.49,"a200":52.9,"nh":137,"nl":39,"adv":2060,"dec":966,"n":3046},{"d":"2026-10-28","up4":285,"dn4":106,"r5":1.51,"r10":1.52,"uq":307,"dq":304,"um":112,"dm":102,"um50":23,"dm50":14,"u34":411,"d34":587,"atr10":6,"a50":44.7,"a200":49.95,"nh":94,"nl":61,"adv":1607,"dec":1404,"n":3040},{"d":"2026-10-27","up4":471,"dn4":86,"r5":1.42,"r10":1.11,"uq":320,"dq":287,"um":89,"dm":134,"um50":15,"dm50":20,"u34":371,"d34":667,"atr10":6,"a50":44.72,"a200":49.73,"nh":68,"nl":53,"adv":1799,"dec":1213,"n":3035},{"d":"2026-10-26","up4":153,"dn4":117,"r5":1.33,"r10":0.88,"uq":293,"dq":368,"um":94,"dm":195,"um50":20,"dm50":25,"u34":342,"d34":821,"atr10":6,"a50":43.15,"a200":48.4,"nh":94,"nl":94,"adv":1658,"dec":1338,"n":3027},{"d":"2026-10-23","up4":163,"dn4":178,"r5":1.38,"r10":0.79,"uq":307,"dq":391,"um":93,"dm":206,"um50":13,"dm50":25,"u34":287,"d34":861,"atr10":5,"a50":42.39,"a200":47.96,"nh":103,"nl":110,"adv":1096,"dec":1917,"n":3036},{"d":"2026-10-22","up4":416,"dn4":500,"r5":0.92,"r10":0.83,"uq":329,"dq":359,"um":83,"dm":207,"um50":15,"dm50":25,"u34":265,"d34":811,"atr10":2,"a50":43.41,"a200":48.44,"nh":137,"nl":94,"adv":1734,"dec":1279,"n":3030},{"d":"2026-10-21","up4":198,"dn4":104,"r5":1.54,"r10":0.82,"uq":335,"dq":374,"um":53,"dm":184,"um50":12,"dm50":29,"u34":272,"d34":742,"atr10":2,"a50":38.6,"a200":47.82,"nh":102,"nl":78,"adv":1587,"dec":1406,"n":3031},{"d":"2026-10-20","up4":337,"dn4":52,"r5":0.87,"r10":0.69,"uq":316,"dq":390,"um":56,"dm":184,"um50":16,"dm50":26,"u34":260,"d34":669,"atr10":2,"a50":36.47,"a200":47.47,"nh":111,"nl":61,"adv":2274,"dec":740,"n":3040},{"d":"2026-10-19","up4":169,"dn4":96,"r5":0.59,"r10":0.59,"uq":268,"dq":447,"um":58,"dm":195,"um50":16,"dm50":28,"u34":192,"d34":832,"atr10":3,"a50":30.86,"a200":44.09,"nh":46,"nl":149,"adv":1287,"dec":1730,"n":3044},{"d":"2026-10-16","up4":42,"dn4":511,"r5":0.46,"r10":0.62,"uq":281,"dq":379,"um":50,"dm":207,"um50":11,"dm50":25,"u34":183,"d34":850,"atr10":3,"a50":30.64,"a200":44.89,"nh":69,"nl":113,"adv":1053,"dec":1965,"n":3043},{"d":"2026-10-15","up4":564,"dn4":90,"r5":0.73,"r10":0.81,"uq":304,"dq":345,"um":71,"dm":123,"um50":24,"dm50":18,"u34":204,"d34":839,"atr10":2,"a50":32.56,"a200":46.15,"nh":89,"nl":37,"adv":2322,"dec":732,"n":3074},{"d":"2026-10-14","up4":47,"dn4":582,"r5":0.38,"r10":0.61,"uq":273,"dq":403,"um":61,"dm":159,"um50":20,"dm50":18,"u34":206,"d34":953,"atr10":2,"a50":27.05,"a200":43.31,"nh":51,"nl":206,"adv":808,"dec":2230,"n":3067},{"d":"2026-10-13","up4":88,"dn4":256,"r5":0.48,"r10":0.79,"uq":296,"dq":382,"um":81,"dm":150,"um50":25,"dm50":16,"u34":254,"d34":873,"atr10":3,"a50":30.62,"a200":45.99,"nh":84,"nl":127,"adv":1427,"dec":1623,"n":3083},{"d":"2026-10-12","up4":51,"dn4":265,"r5":0.58,"r10":0.88,"uq":294,"dq":361,"um":82,"dm":125,"um50":27,"dm50":20,"u34":260,"d34":834,"atr10":3,"a50":29.89,"a200":46.14,"nh":73,"nl":131,"adv":1507,"dec":1556,"n":3092},{"d":"2026-10-09","up4":207,"dn4":110,"r5":0.94,"r10":0.89,"uq":310,"dq":326,"um":105,"dm":103,"um50":32,"dm50":15,"u34":257,"d34":822,"atr10":4,"a50":29.36,"a200":46.02,"nh":72,"nl":103,"adv":1693,"dec":1396,"n":3114},{"d":"2026-10-08","up4":144,"dn4":195,"r5":0.94,"r10":0.82,"uq":283,"dq":374,"um":74,"dm":133,"um50":23,"dm50":15,"u34":247,"d34":765,"atr10":2,"a50":27.58,"a200":45.86,"nh":57,"nl":79,"adv":1870,"dec":1211,"n":3112},{"d":"2026-10-07","up4":54,"dn4":296,"r5":0.99,"r10":0.81,"uq":271,"dq":373,"um":84,"dm":163,"um50":21,"dm50":10,"u34":236,"d34":877,"atr10":3,"a50":26.33,"a200":44.61,"nh":29,"nl":158,"adv":790,"dec":2287,"n":3109},{"d":"2026-10-06","up4":145,"dn4":166,"r5":1.31,"r10":0.73,"uq":325,"dq":324,"um":95,"dm":141,"um50":26,"dm50":13,"u34":275,"d34":712,"atr10":3,"a50":29.56,"a200":47.29,"nh":48,"nl":69,"adv":1595,"dec":1486,"n":3121},{"d":"2026-10-05","up4":254,"dn4":90,"r5":1.37,"r10":0.81,"uq":321,"dq":337,"um":120,"dm":134,"um50":34,"dm50":12,"u34":264,"d34":839,"atr10":4,"a50":29.21,"a200":46.78,"nh":101,"nl":106,"adv":1717,"dec":1376,"n":3128},{"d":"2026-10-02","up4":201,"dn4":104,"r5":0.84,"r10":0.81,"uq":299,"dq":393,"um":126,"dm":138,"um50":32,"dm50":13,"u34":230,"d34":921,"atr10":5,"a50":27.28,"a200":45.58,"nh":66,"nl":132,"adv":1946,"dec":1149,"n":3126},{"d":"2026-10-01","up4":179,"dn4":184,"r5":0.7,"r10":0.75,"uq":288,"dq":393,"um":104,"dm":113,"um50":27,"dm50":12,"u34":215,"d34":945,"atr10":5,"a50":24.17,"a200":43.96,"nh":44,"nl":161,"adv":1730,"dec":1362,"n":3129},{"d":"2026-09-30","up4":102,"dn4":128,"r5":0.63,"r10":0.9,"uq":296,"dq":418,"um":77,"dm":117,"um50":26,"dm50":12,"u34":236,"d34":899,"atr10":5,"a50":23.5,"a200":43.7,"nh":31,"nl":189,"adv":1025,"dec":2072,"n":3126},{"d":"2026-09-29","up4":102,"dn4":105,"r5":0.4,"r10":0.86,"uq":304,"dq":434,"um":78,"dm":118,"um50":22,"dm50":14,"u34":256,"d34":831,"atr10":5,"a50":25.15,"a200":44.92,"nh":40,"nl":144,"adv":1288,"dec":1806,"n":3129},{"d":"2026-09-28","up4":86,"dn4":274,"r5":0.53,"r10":0.78,"uq":310,"dq":407,"um":61,"dm":152,"um50":18,"dm50":16,"u34":269,"d34":800,"atr10":6,"a50":25.95,"a200":45.96,"nh":29,"nl":175,"adv":965,"dec":2145,"n":3136},{"d":"2026-09-25","up4":117,"dn4":143,"r5":0.79,"r10":0.83,"uq":323,"dq":361,"um":74,"dm":148,"um50":23,"dm50":13,"u34":285,"d34":805,"atr10":6,"a50":29.28,"a200":47.72,"nh":44,"nl":93,"adv":1747,"dec":1355,"n":3147},{"d":"2026-09-24","up4":120,"dn4":192,"r5":0.79,"r10":0.89,"uq":380,"dq":356,"um":76,"dm":148,"um50":21,"dm50":14,"u34":371,"d34":752,"atr10":5,"a50":28.15,"a200":47.11,"nh":56,"nl":194,"adv":1313,"dec":1793,"n":3147},{"d":"2026-09-23","up4":44,"dn4":463,"r5":1.14,"r10":0.82,"uq":382,"dq":325,"um":82,"dm":116,"um50":16,"dm50":14,"u34":378,"d34":742,"atr10":5,"a50":29.58,"a200":48.1,"nh":30,"nl":162,"adv":713,"dec":2415,"n":3151},{"d":"2026-09-22","up4":280,"dn4":145,"r5":1.61,"r10":0.88,"uq":419,"dq":281,"um":85,"dm":88,"um50":19,"dm50":14,"u34":438,"d34":672,"atr10":6,"a50":34.34,"a200":51.09,"nh":56,"nl":69,"adv":1720,"dec":1408,"n":3160},{"d":"2026-09-21","up4":271,"dn4":115,"r5":1.12,"r10":0.77,"uq":417,"dq":329,"um":89,"dm":84,"um50":24,"dm50":12,"u34":491,"d34":608,"atr10":6,"a50":33.89,"a200":50.94,"nh":51,"nl":75,"adv":1789,"dec":1329,"n":3148},{"d":"2026-09-18","up4":139,"dn4":167,"r5":0.87,"r10":0.73,"uq":418,"dq":364,"um":77,"dm":112,"um50":24,"dm50":10,"u34":535,"d34":541,"atr10":6,"a50":32.07,"a200":50.38,"nh":38,"nl":143,"adv":1081,"dec":2040,"n":3154},{"d":"2026-09-17","up4":362,"dn4":73,"r5":1.0,"r10":0.79,"uq":443,"dq":317,"um":89,"dm":105,"um50":28,"dm50":12,"u34":541,"d34":556,"atr10":6,"a50":34.48,"a200":50.95,"nh":81,"nl":79,"adv":1892,"dec":1208,"n":3133},{"d":"2026-09-16","up4":102,"dn4":215,"r5":0.57,"r10":0.76,"uq":379,"dq":350,"um":67,"dm":140,"um50":22,"dm50":15,"u34":573,"d34":551,"atr10":6,"a50":32.35,"a200":50.43,"nh":46,"nl":126,"adv":1152,"dec":1935,"n":3121},{"d":"2026-09-15","up4":96,"dn4":293,"r5":0.49,"r10":0.7,"uq":399,"dq":382,"um":69,"dm":142,"um50":21,"dm50":14,"u34":577,"d34":625,"atr10":6,"a50":35.31,"a200":51.98,"nh":92,"nl":155,"adv":1032,"dec":2070,"n":3125},{"d":"2026-09-14","up4":248,"dn4":338,"r5":0.55,"r10":0.74,"uq":416,"dq":331,"um":76,"dm":116,"um50":23,"dm50":15,"u34":576,"d34":536,"atr10":6,"a50":38.44,"a200":54.04,"nh":54,"nl":84,"adv":1560,"dec":1528,"n":3132},{"d":"2026-09-11","up4":203,"dn4":90,"r5":0.6,"r10":0.63,"uq":426,"dq":284,"um":76,"dm":105,"um50":24,"dm50":14,"u34":613,"d34":461,"atr10":6,"a50":38.68,"a200":55.15,"nh":60,"nl":84,"adv":1922,"dec":1169,"n":3131},{"d":"2026-09-10","up4":72,"dn4":328,"r5":0.61,"r10":0.63,"uq":452,"dq":244,"um":78,"dm":95,"um50":22,"dm50":19,"u34":581,"d34":527,"atr10":6,"a50":36.79,"a200":54.36,"nh":40,"nl":137,"adv":952,"dec":2148,"n":3130}],"min_price":5,"min_vol":100000};
+const $ = s => document.querySelector(s);
+let N = 20;
+const COLS = [
+  // key, label, group, kind
+  ["up4","Stocks Up 4%+ Today",1,"up4"],["dn4","Stocks Down 4%+ Today",1,"dn4"],
+  ["r5","5 Day Ratio",1,"ratio"],["r10","10 Day Ratio",1,"ratio"],
+  ["uq","Up 25%+ Quarter",2,"pu:dq"],["dq","Down 25%+ Quarter",2,"pd:uq"],
+  ["um","Up 25%+ Month",2,"pu:dm"],["dm","Down 25%+ Month",2,"pd:um"],
+  ["um50","Up 50%+ Month",2,"pu:dm50"],["dm50","Down 50%+ Month",2,"pd:um50"],
+  ["u34","Up 13%+ 34 Days",2,"pu:d34"],["d34","Down 13%+ 34 Days",2,"pd:u34"],
+  ["a50",">50DMA",3,"pct"],["a200",">200DMA",3,"pct"],["nh","52W Highs",3,"pu:nl"],["nl","52W Lows",3,"pd:nh"],
+  ["atr10","10x ATR Ext.",4,"plain"],["n","Stock Universe",4,"plain"]];
+const GROUPS = {1:"Primary Breadth Indicators",2:"Secondary Breadth Indicators",3:"Trend",4:"Other"};
+const fill = (rgb,a) => `background:rgba(var(${rgb}),${Math.min(a,.85).toFixed(2)});color:${a>.45?"#fff":"inherit"}`;
+function style(kind, v, r){
+  if(v==null) return "";
+  if(kind==="up4") return v>=300 ? fill("--upbg", .25+Math.min((v-300)/700,1)*.55) : "";
+  if(kind==="dn4") return v>=300 ? fill("--downbg", .25+Math.min((v-300)/700,1)*.55) : "";
+  if(kind==="ratio"){ const x=Math.abs(Math.log(v)); return fill(v>=1?"--upbg":"--downbg", .2+Math.min(x/1.4,1)*.6); }
+  if(kind==="pct"){ if(v>=60) return fill("--upbg",.2+Math.min((v-60)/30,1)*.6); if(v<=40) return fill("--downbg",.2+Math.min((40-v)/30,1)*.6); return ""; }
+  if(kind.startsWith("pu:")||kind.startsWith("pd:")){
+    const o=r[kind.slice(3)]; if(o==null) return "";
+    const ratio=(v+1)/(o+1); if(ratio<1.5) return "";
+    return fill(kind[1]==="u"?"--upbg":"--downbg", .2+Math.min((ratio-1.5)/3,1)*.6);
+  }
+  return "";
+}
+const num = (k,v) => v==null?"–":(k==="r5"||k==="r10")?v.toFixed(2):(k==="a50"||k==="a200")?v.toFixed(1)+"%":v.toLocaleString();
+function render(){
+  const rows = D.rows.slice(0,N);
+  const g = COLS.reduce((a,c)=>(a[c[2]]=(a[c[2]]||0)+1,a),{});
+  $("#bt thead").innerHTML =
+    `<tr><th class="dt g1" rowspan="2">Date</th>${Object.keys(g).map(k=>`<th class="grp g${k}" colspan="${g[k]}">${GROUPS[k]}</th>`).join("")}</tr>`+
+    `<tr>${COLS.map(c=>`<th class="g${c[2]}">${c[1]}</th>`).join("")}</tr>`;
+  $("#bt tbody").innerHTML = rows.map(r=>`<tr><td class="dt">${r.d}</td>${COLS.map(([k,,,kind])=>`<td style="${style(kind,r[k],r)}">${num(k,r[k])}</td>`).join("")}</tr>`).join("");
+}
+function init(){
+  $("#asof").textContent = `Close of ${D.as_of} · built ${D.generated}`;
+  if(D.demo) $("#demo").innerHTML = `<div class="demo">Demo data. Run the workflow for live numbers.</div>`;
+  const r = D.rows[0];
+  const bar = (a,b,la,lb,ca,cb) => { const t=(a+b)||1; return `<div class="bar"><span style="color:var(--${ca==="a"?"up":"sel"})">${la} ${(a/t*100).toFixed(1)}% (${a.toLocaleString()})</span><span class="track"><span class="${ca}" style="width:${a/t*100}%"></span><span class="${cb}" style="width:${b/t*100}%"></span></span><span style="color:var(--${cb==="b"?"down":"warn"})">${lb} ${(b/t*100).toFixed(1)}% (${b.toLocaleString()})</span></div>`; };
+  $("#bars").innerHTML = bar(r.adv,r.dec,"Advancing","Declining","a","b") + bar(r.nh,r.nl,"52W highs","52W lows","c","d");
+  $("#len").innerHTML = [20,40,60].map(n=>`<button aria-pressed="${n===N}" data-n="${n}">${n} days</button>`).join("");
+  $("#len").onclick = e => { const b=e.target.closest("button"); if(!b) return; N=+b.dataset.n; [...$("#len").children].forEach(x=>x.setAttribute("aria-pressed",x===b)); render(); };
+  $("#legend").innerHTML = `Population: stocks closing at or above <b>$${D.min_price}</b> with 20-day average volume of at least <b>${D.min_vol.toLocaleString()}</b> shares that day. `+
+    `<b>Ratios</b> = stocks up 4%+ ÷ stocks down 4%+ summed over 5 or 10 days (green above 1). `+
+    `<b>Quarter</b> = 63 sessions, <b>month</b> = 21. A shaded Up/Down cell means it outnumbers its pair by 1.5× or more. `+
+    `<b>10x ATR Ext.</b> = stocks trading 10 or more 14-day ATRs above their 50-day average. 52W highs/lows use closing prices.`;
+  render();
+}
+init();
+</script>
+</body>
+</html>
