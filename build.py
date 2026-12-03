@@ -196,15 +196,16 @@ def main():
 
     # ---------- breadth + theme strength ----------
     write("template_breadth.html", "breadth.html", {"as_of": as_of, "generated": generated, "demo": demo,
-        **breadth_table(px, pop)})
+        **breadth_table(px, pop, tmap, broad)})
     write("template_strength.html", "strength.html", {"as_of": as_of, "generated": generated, "demo": demo,
         **strength_payload(px, pop, tmap)})
     (ROOT / "docs" / ".nojekyll").write_text("")
     print(f"as_of {as_of}: themes {len(stocks)} rows ({len(missing)} missing {missing}); population {len(pop)}")
 
 
-def breadth_table(px, cols):
-    """Daily breadth counts over the population (Stockbee market-monitor style)."""
+def breadth_table(px, cols, tmap=(), broad=None):
+    """Daily breadth counts over the population (Stockbee market-monitor style), plus the stocks behind
+    each count so the page can drill into them by theme."""
     c, h, l, v = (px[k][cols] for k in ("Close", "High", "Low", "Volume"))
     elig = (c >= BR_MIN_PRICE) & (v.rolling(20, min_periods=10).mean() >= BR_MIN_VOL)
     cnt = lambda m: (m & elig).sum(axis=1)
@@ -234,7 +235,43 @@ def breadth_table(px, cols):
         for k, x in r.items():
             row[k] = None if pd.isna(x) else (round(float(x), 2) if k in ("r5", "r10", "a50", "a200") else int(x))
         rows.append(row)
-    return {"rows": rows, "min_price": BR_MIN_PRICE, "min_vol": BR_MIN_VOL}
+
+    # drill-down: for each count cell, the stocks in it and the value that qualified them
+    drill = {"up4": (chg >= 0.04, chg * 100), "dn4": (chg <= -0.04, chg * 100),
+             "uq": (q >= 0.25, q * 100), "dq": (q <= -0.25, q * 100), "um": (mo >= 0.25, mo * 100), "dm": (mo <= -0.25, mo * 100),
+             "um50": (mo >= 0.50, mo * 100), "dm50": (mo <= -0.50, mo * 100), "u34": (d34 >= 0.13, d34 * 100), "d34": (d34 <= -0.13, d34 * 100),
+             "atr10": (ext >= 10, ext), "nh": (hi, chg * 100), "nl": (lo, chg * 100)}
+    dates = df.index
+    E = elig.loc[dates].to_numpy()
+    sym = np.array(cols)
+    used, cells = {}, {}
+    for k, (m, val) in drill.items():
+        M = m.loc[dates].to_numpy() & E
+        V = val.loc[dates].to_numpy()
+        out = []
+        for i in range(len(dates)):
+            j = np.flatnonzero(M[i])
+            j = j[np.argsort(-np.abs(np.nan_to_num(V[i, j])))]
+            flat = []
+            for jj in j:
+                t = sym[jj]
+                if t not in used:
+                    used[t] = len(used)
+                flat += [used[t], round(float(V[i, jj]), 1)]
+            out.append(flat)
+        cells[k] = out
+    prim, anyrow = {}, {}
+    for r in tmap:
+        t = yfsym(r["ticker"])
+        anyrow.setdefault(t, r)
+        if r.get("primary") == "Y":
+            prim.setdefault(t, r)
+    tick = []
+    for t in sorted(used, key=used.get):
+        r = prim.get(t) or anyrow.get(t)
+        name = (r or {}).get("company") or ((broad or {}).get(t, ("", ""))[0])
+        tick.append([t, name] + ([r["mega_theme"], r["theme"], r["subtheme"]] if r else ["Unclassified"] * 3))
+    return {"rows": rows, "min_price": BR_MIN_PRICE, "min_vol": BR_MIN_VOL, "tick": tick, "cells": cells}
 
 
 def strength_payload(px, cols, tmap):

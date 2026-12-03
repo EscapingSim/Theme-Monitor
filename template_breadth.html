@@ -83,6 +83,27 @@ tbody tr:last-child td{border-bottom:0}
 .bt td{font-weight:600}
 .legend{color:var(--muted);font-size:12.5px;margin:12px 0 0;max-width:110ch}
 .legend b{color:var(--ink)}
+.bt td.dr{cursor:pointer}
+.bt td.dr:hover{outline:2px solid var(--sel);outline-offset:-2px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;justify-content:center;align-items:flex-start;padding:5vh 12px;z-index:20}
+.ov[hidden]{display:none}
+.pn{background:var(--panel);border:1px solid var(--line);border-radius:12px;width:min(760px,100%);max-height:88vh;display:flex;flex-direction:column;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.pn .ph{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.pn .ph h3{margin:0;font-size:16px;flex:1 1 auto}
+.pn .pb{overflow:auto;padding:4px 0}
+.pn button.x{all:unset;cursor:pointer;font-size:20px;color:var(--muted);padding:0 6px}
+.pn .act{all:unset;cursor:pointer;color:var(--sel);font-weight:600;font-size:13px}
+.gr{display:flex;justify-content:space-between;align-items:center;padding:9px 16px;cursor:pointer;border-bottom:1px solid var(--line);font-weight:600}
+.gr:hover{background:var(--selbg)}
+.gr .car{display:inline-block;width:16px;color:var(--muted);transition:transform .15s}
+.gr[aria-expanded=true] .car{transform:rotate(90deg)}
+.gr .pa{color:var(--muted);font-weight:400;font-size:12px;margin-left:6px}
+.gr .ct{display:flex;gap:14px;align-items:center}
+.gr .sh{color:var(--muted);font-weight:400;font-size:12px}
+.tk{display:grid;grid-template-columns:70px 1fr auto auto;gap:10px;padding:5px 16px 5px 40px;font-size:13px;border-bottom:1px solid var(--line)}
+.tk a{color:var(--sel);font-weight:700;text-decoration:none}
+.tk .nm{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tk .su{color:var(--muted);font-size:12px}
 </style>
 </head>
 <body>
@@ -98,6 +119,13 @@ tbody tr:last-child td{border-bottom:0}
   <div class="scroll"><table class="bt" id="bt"><thead></thead><tbody></tbody></table></div>
   <p class="legend" id="legend"></p>
 </div>
+<div class="ov" id="ov" hidden><div class="pn" role="dialog" aria-modal="true" aria-labelledby="ptitle">
+  <div class="ph"><h3 id="ptitle"></h3>
+    <div class="seg" id="glv" role="group" aria-label="Group by"></div>
+    <button class="act" id="pexp">Expand all</button><button class="act" id="pcopy">Copy tickers</button>
+    <button class="x" id="pclose" aria-label="Close">×</button></div>
+  <div class="pb" id="pbody"></div>
+</div></div>
 <script>
 const D = /*__DATA__*/null;
 const $ = s => document.querySelector(s);
@@ -134,7 +162,7 @@ function render(){
   $("#bt thead").innerHTML =
     `<tr><th class="dt g1" rowspan="2">Date</th>${Object.keys(g).map(k=>`<th class="grp g${k}" colspan="${g[k]}">${GROUPS[k]}</th>`).join("")}</tr>`+
     `<tr>${COLS.map(c=>`<th class="g${c[2]}">${c[1]}</th>`).join("")}</tr>`;
-  $("#bt tbody").innerHTML = rows.map(r=>`<tr><td class="dt">${r.d}</td>${COLS.map(([k,,,kind])=>`<td style="${style(kind,r[k],r)}">${num(k,r[k])}</td>`).join("")}</tr>`).join("");
+  $("#bt tbody").innerHTML = rows.map(r=>`<tr><td class="dt">${r.d}</td>${COLS.map(([k,,,kind])=>`<td${D.cells&&D.cells[k]&&r[k]?` class="dr" data-k="${k}" data-i="${D.rows.indexOf(r)}" tabindex="0"`:""} style="${style(kind,r[k],r)}">${num(k,r[k])}</td>`).join("")}</tr>`).join("");
 }
 function init(){
   $("#asof").textContent = `Close of ${D.as_of} · built ${D.generated}`;
@@ -147,9 +175,53 @@ function init(){
   $("#legend").innerHTML = `Population: stocks closing at or above <b>$${D.min_price}</b> with 20-day average volume of at least <b>${D.min_vol.toLocaleString()}</b> shares that day. `+
     `<b>Ratios</b> = stocks up 4%+ ÷ stocks down 4%+ summed over 5 or 10 days (green above 1). `+
     `<b>Quarter</b> = 63 sessions, <b>month</b> = 21. A shaded Up/Down cell means it outnumbers its pair by 1.5× or more. `+
-    `<b>10x ATR Ext.</b> = stocks trading 10 or more 14-day ATRs above their 50-day average. 52W highs/lows use closing prices.`;
+    `<b>10x ATR Ext.</b> = stocks trading 10 or more 14-day ATRs above their 50-day average. 52W highs/lows use closing prices. <b>Click any count</b> to see its stocks grouped by theme.`;
   render();
 }
+let DR = {k:null,i:null,lvl:"theme",open:new Set()};
+const GL = [["mega","Mega theme"],["theme","Theme"],["sub","Sub-theme"]];
+const escH = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function drillItems(){
+  const a = D.cells[DR.k][DR.i], out=[];
+  for(let j=0;j<a.length;j+=2){ const T=D.tick[a[j]]; out.push({t:T[0],n:T[1],mega:T[2],theme:T[3],sub:T[4],v:a[j+1]}); }
+  return out;
+}
+function drillRender(){
+  const it = drillItems(), lab = COLS.find(c=>c[0]===DR.k)[1], date = D.rows[DR.i].d;
+  $("#ptitle").textContent = `${lab} — ${date} (${it.length} stocks)`;
+  $("#glv").innerHTML = GL.map(([k,l])=>`<button aria-pressed="${DR.lvl===k}" data-k="${k}">${l}</button>`).join("");
+  const G = new Map();
+  for(const x of it){
+    const key = DR.lvl==="mega"?x.mega:DR.lvl==="theme"?x.theme:x.theme+" › "+x.sub;
+    const name = DR.lvl==="sub"?x.sub:key, parent = DR.lvl==="theme"?x.mega:DR.lvl==="sub"?x.theme:"";
+    if(!G.has(key)) G.set(key,{key,name,parent,s:[]});
+    G.get(key).s.push(x);
+  }
+  for(const g of G.values()) if(g.name==="Unclassified") g.parent="";
+  const gs=[...G.values()].sort((a,b)=>(a.name==="Unclassified")-(b.name==="Unclassified")||b.s.length-a.s.length||a.name.localeCompare(b.name));
+  const fv = v => DR.k==="atr10" ? v.toFixed(1)+"× ATR" : (v>0?"+":"")+v.toFixed(1)+"%";
+  const vc = v => DR.k==="atr10" ? "" : v>=0?"up":"down";
+  const cap = DR.k==="atr10"?"ATR multiple above 50D":DR.k==="nh"||DR.k==="nl"?"1-day change":"";
+  $("#pbody").innerHTML = (cap?`<div class="tk" style="padding-left:16px;color:var(--muted);grid-template-columns:1fr auto"><span>Group / ticker</span><span>Count / ${cap}</span></div>`:"") + gs.map(g=>{
+    const op = DR.open.has(g.key);
+    return `<div class="gr" data-g="${escH(g.key)}" aria-expanded="${op}" tabindex="0"><span><span class="car">›</span>${escH(g.name)}${g.parent?`<span class="pa">${escH(g.parent)}</span>`:""}</span><span class="ct"><span class="sh">${(g.s.length/it.length*100).toFixed(0)}%</span>${g.s.length}</span></div>`+
+      (op? g.s.map(x=>`<div class="tk"><a href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(x.t)}" target="_blank" rel="noopener">${escH(x.t)}</a><span class="nm">${escH(x.n)}</span><span class="su">${DR.lvl==="sub"?"":escH(x.sub)}</span><span class="${vc(x.v)}">${fv(x.v)}</span></div>`).join("") : "");
+  }).join("");
+  $("#pexp").textContent = gs.every(g=>DR.open.has(g.key)) ? "Collapse all" : "Expand all";
+  DR._gs = gs; DR._it = it;
+}
+function drillOpen(k,i){ DR.k=k; DR.i=+i; DR.open=new Set(); $("#ov").hidden=false; drillRender(); $("#pclose").focus(); }
+function drillClose(){ $("#ov").hidden=true; }
+$("#bt").addEventListener("click", e=>{ const td=e.target.closest("td.dr"); if(td) drillOpen(td.dataset.k, td.dataset.i); });
+$("#bt").addEventListener("keydown", e=>{ const td=e.target.closest("td.dr"); if(td && (e.key==="Enter"||e.key===" ")){ e.preventDefault(); drillOpen(td.dataset.k, td.dataset.i);} });
+$("#ov").addEventListener("click", e=>{ if(e.target.id==="ov") drillClose(); });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape" && !$("#ov").hidden) drillClose(); });
+$("#pclose").onclick = drillClose;
+$("#glv").onclick = e=>{ const b=e.target.closest("button"); if(!b) return; DR.lvl=b.dataset.k; DR.open=new Set(); drillRender(); };
+$("#pbody").addEventListener("click", e=>{ const g=e.target.closest(".gr"); if(!g) return; const k=g.dataset.g; DR.open.has(k)?DR.open.delete(k):DR.open.add(k); drillRender(); });
+$("#pbody").addEventListener("keydown", e=>{ const g=e.target.closest(".gr"); if(g&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); g.click(); } });
+$("#pexp").onclick = ()=>{ const all = DR._gs.every(g=>DR.open.has(g.key)); DR.open = all?new Set():new Set(DR._gs.map(g=>g.key)); drillRender(); };
+$("#pcopy").onclick = async ()=>{ const txt = DR._gs.flatMap(g=>g.s.map(x=>x.t)).join(","); try{ await navigator.clipboard.writeText(txt); $("#pcopy").textContent="Copied"; }catch(_){ prompt("Copy tickers:", txt); } setTimeout(()=>$("#pcopy").textContent="Copy tickers",1500); };
 init();
 </script>
 </body>
