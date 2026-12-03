@@ -21,9 +21,11 @@ It then runs automatically every weekday at 5:30 PM Mountain.
 - **Tickers/themes:** edit `data/tickers.csv` (theme, subtheme, ticker, company, exposure).
   Exposure must be `Pure-play`, `Major segment` or `Diversified`.
 - **Leader score weights:** `WEIGHTS` at the top of `build.py`.
+- **Liquidity gate:** `MIN_LIQUID`, `RS_MIN_PRICE` and `RS_MIN_DVOL` in `build.py`. A theme is ranked only when it has at least `MIN_LIQUID` members priced at or above `RS_MIN_PRICE` with 50-day average dollar volume of at least `RS_MIN_DVOL` (the same screen as Theme Strength). Thinner themes are listed under **Watch: thin themes** and are not ranked. Each row shows member and liquid counts.
+- **Rank change:** `RANK_SESSIONS` (1, 5 and 20) and rotation at `ROTATION_MIN_PLACES` places over `ROTATION_SESSIONS` sessions. Positive means the theme moved up. These read `data/history/` and do not change the snapshot columns.
 - **Run time:** the `cron` line in `.github/workflows/nightly.yml` (UTC).
 
-Daily snapshots are saved to `data/history/` for future trend charts.
+Daily snapshots are saved to `data/history/` (`theme`, `ticker`, `close`, and the return columns). A missing session is skipped. The page shows a dash when that lookback is not on disk.
 
 ## Breadth page
 `docs/breadth.html`: daily breadth table (last 20/40/60 sessions) over every stock in the nightly download.
@@ -38,3 +40,4 @@ Daily snapshots are saved to `data/history/` for future trend charts.
   with 50-day average dollar volume of at least `RS_MIN_DVOL`.
 - Chart: y = group median return minus population median for the chosen period; x = % above 50D, average RS rank, or % RS 80+.
 - Click a group to list its stocks with their RS ranks (1-99 percentile vs the population).
+- **Δ1 / Δ5 / Δ20** is the change in vs-population rank over that many sessions, using the level, period and filters on the page. Rotation lists groups that moved at least `ROTATION_MIN_PLACES` places over `ROTATION_SESSIONS` sessions. The curated snapshots only cover the index universe, so this page takes those sessions from the price history in the nightly download.
