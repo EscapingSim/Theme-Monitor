@@ -89,6 +89,37 @@ tr.on td{background:var(--selbg)}
 tbody tr{cursor:pointer}
 .pill{display:inline-block;min-width:34px;text-align:center;border-radius:6px;padding:1px 5px;font-weight:700}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style id="dark-theme">
+:root{--bg:#0A0E13;--panel:#10161E;--ink:#E8EEF4;--muted:#7D8A99;--line:#1C2632;
+  --up:#3DDC97;--down:#F2555A;--sel:#3DDC97;--selbg:rgba(61,220,151,.12);--warn:#F5C542;--warnbg:rgba(245,197,66,.12);
+  --upbg:61,220,151;--downbg:242,85,90;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;color-scheme:dark}
+html,body{background:radial-gradient(1200px 600px at 10% -10%,#111A24 0%,var(--bg) 60%) fixed,var(--bg)}
+h1{font-family:var(--mono);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:22px;color:var(--sel)}
+h2,.mcard h3,.kpi h3,.ll h3{font-family:var(--mono);color:var(--sel);text-transform:uppercase;letter-spacing:.14em;font-size:13.5px;font-weight:700}
+.nav a{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+.nav a[aria-current]{background:var(--selbg);color:var(--sel);box-shadow:inset 0 0 0 1px rgba(61,220,151,.35)}
+.asof{font-family:var(--mono);font-size:12px}
+.scroll,.card,.mcard,.kpi,.pn,.seg{background:linear-gradient(180deg,#111821 0%,#0D131A 100%);border-color:var(--line);border-radius:12px;box-shadow:0 1px 0 rgba(255,255,255,.03) inset,0 8px 24px rgba(0,0,0,.35)}
+.seg{border-radius:8px;box-shadow:none}
+.seg button[aria-pressed=true]{background:var(--selbg);color:var(--sel)}
+th{background:transparent;color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+td{font-family:var(--mono);font-size:12.5px}
+td.l{font-family:inherit;font-size:13.5px}
+td.l:first-child b,.ll li b,.tk a,.list .nm{font-family:var(--mono);letter-spacing:.02em}
+#gt td.l:first-child b,.list .nm{font-family:inherit}
+td.l:first-child b,.tk a{color:#F2F6FA}
+.tk a{color:var(--sel)}
+tbody tr:hover td{background:rgba(255,255,255,.025)}
+.tag,.sub,.pa{color:var(--muted)}
+.lead b,.foot b,.legend b{color:var(--ink)}
+.demo{background:var(--warnbg);color:var(--warn)}
+input[type=search],select,input[type=number]{background:#0D131A;border-color:var(--line);color:var(--ink)}
+.bt .g1{background:rgba(245,197,66,.10)}.bt .g2{background:rgba(61,220,151,.08)}.bt .g3{background:rgba(91,140,255,.10)}.bt .g4{background:rgba(170,120,255,.10)}
+.bt td.dt,.bt th.dt{background:#0F151C}
+.pill{font-family:var(--mono)}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#1F2A36;border-radius:6px}::-webkit-scrollbar-track{background:transparent}
+</style>
 </head>
 <body>
 <div class="wrap">
