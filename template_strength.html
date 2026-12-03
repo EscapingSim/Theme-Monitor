@@ -103,7 +103,7 @@ tbody tr{cursor:pointer}
   <div class="controls">
     <div class="seg big" id="lvl" role="group" aria-label="Level"></div>
     <div class="seg" id="per" role="group" aria-label="Period"></div>
-    <span class="ctl">X axis <select id="xax"><option value="a50">% above 50D</option><option value="rs">Avg RS rank</option><option value="lead">% RS 80+</option></select></span>
+    <span class="ctl">X axis <select id="xax"><option value="ret">Median return</option><option value="a50">% above 50D</option><option value="rs">Avg RS rank</option><option value="lead">% RS 80+</option></select> <select id="xper" aria-label="X axis period"><option value="r1m">1M</option><option value="r3m">3M</option><option value="r6m" selected>6M</option><option value="ytd">YTD</option></select></span>
     <span class="ctl">Rank by <select id="rk"><option value="ex">Return vs population</option><option value="rs">Avg RS rank</option><option value="chg">RS change 1W</option><option value="lead">% RS 80+</option></select></span>
     <span class="ctl">Min stocks <input id="min" type="number" min="1" value="3"></span>
     <label class="chk"><input type="checkbox" id="pri"> Primary assignments only</label>
@@ -129,7 +129,7 @@ const D = /*__DATA__*/null;
 const $ = s => document.querySelector(s);
 const PER = [["r1d","1D"],["r1w","1W"],["r1m","1M"],["r3m","3M"],["r6m","6M"],["ytd","YTD"]];
 const LVL = [["mega","Mega themes"],["theme","Themes"],["sub","Sub-themes"]];
-let st = {lvl:"theme", per:"r1m", x:"a50", rk:"ex", min:3, pri:false, def:true, sel:null, q:"", gs:"v", gd:-1, ms:"p", md:-1};
+let st = {lvl:"theme", per:"r1m", x:"ret", xper:"r6m", rk:"ex", min:3, pri:false, def:true, sel:null, q:"", gs:"v", gd:-1, ms:"p", md:-1};
 const mean = a => a.length ? a.reduce((x,y)=>x+y,0)/a.length : null;
 const median = a => { a=[...a].sort((x,y)=>x-y); if(!a.length) return null; const m=a.length>>1; return a.length%2?a[m]:(a[m-1]+a[m])/2; };
 const f = (v,d=1,s=true) => v==null?"–":(s&&v>0?"+":"")+v.toFixed(d)+"%";
@@ -165,6 +165,7 @@ function groups(){
     g.n=S.length; g.med=median(rets); g.ex=g.med-pop; g.rs=mean(ps);
     g.lead=ps.filter(v=>v>=80).length/(ps.length||1)*100;
     g.a50=S.filter(s=>s.a50).length/S.length*100;
+    const xr=S.map(s=>s.r[st.xper]).filter(v=>v!=null); g.xret=xr.length?median(xr):null;
     g.chg=p3.length?mean(p3.map(s=>s.p.r3m))-mean(p3.map(s=>s.pp)):null;
     out.push(g);
   }
@@ -173,24 +174,26 @@ function groups(){
 
 function chart(G){
   const W=900,H=480,L=52,R=16,T=16,B=40;
-  const xv = g => st.x==="a50"?g.a50:st.x==="rs"?g.rs:g.lead;
-  const popx = st.x==="a50"?D.pop.a50:st.x==="rs"?50:20;
+  G = G.filter(g => st.x!=="ret" || g.xret!=null);
+  const xv = g => st.x==="ret"?g.xret:st.x==="a50"?g.a50:st.x==="rs"?g.rs:g.lead;
+  const popx = st.x==="ret"?D.pop[st.xper]:st.x==="a50"?D.pop.a50:st.x==="rs"?50:20;
   const ys=G.map(g=>g.ex); let y0=Math.min(0,...ys), y1=Math.max(0,...ys); const pad=(y1-y0)*.08||1; y0-=pad;y1+=pad;
-  const xs=G.map(xv); let x0=Math.min(popx,...xs), x1=Math.max(popx,...xs); const px=(x1-x0)*.06||5; x0=Math.max(0,x0-px); x1=Math.min(100,x1+px);
+  const xs=G.map(xv); let x0=Math.min(popx,...xs), x1=Math.max(popx,...xs); const px=(x1-x0)*.06||5; x0-=px; x1+=px; if(st.x!=="ret"){x0=Math.max(0,x0); x1=Math.min(100,x1);}
   const X=v=>L+(v-x0)/(x1-x0)*(W-L-R), Y=v=>T+(y1-v)/(y1-y0)*(H-T-B);
   const tick=(a,b,n)=>{const s=(b-a)/n,p=Math.pow(10,Math.floor(Math.log10(s))),m=[1,2,2.5,5,10].find(m=>m*p>=s)*p,o=[];for(let v=Math.ceil(a/m)*m;v<=b+1e-9;v+=m)o.push(+v.toFixed(6));return o;};
   let h=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Groups by return versus population">`;
   for(const v of tick(y0,y1,6)) h+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text class="ax" x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v>0?"+":""}${v}%</text>`;
-  for(const v of tick(x0,x1,8)) h+=`<line y1="${T}" y2="${H-B}" x1="${X(v)}" x2="${X(v)}" stroke="var(--line)"/><text class="ax" x="${X(v)}" y="${H-B+16}" text-anchor="middle">${v}${st.x==="rs"?"":"%"}</text>`;
+  for(const v of tick(x0,x1,8)) h+=`<line y1="${T}" y2="${H-B}" x1="${X(v)}" x2="${X(v)}" stroke="var(--line)"/><text class="ax" x="${X(v)}" y="${H-B+16}" text-anchor="middle">${st.x==="ret"&&v>0?"+":""}${v}${st.x==="rs"?"":"%"}</text>`;
   h+=`<line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--muted)" stroke-dasharray="4 4"/>`;
   h+=`<line y1="${T}" y2="${H-B}" x1="${X(popx)}" x2="${X(popx)}" stroke="var(--muted)" stroke-dasharray="4 4"/>`;
-  const xl={a50:"% of stocks above 50-day average",rs:"Average RS rank vs population (1–99)",lead:"% of stocks with RS rank 80+"}[st.x];
+  const XP={r1m:"1-month",r3m:"3-month",r6m:"6-month",ytd:"year-to-date"}[st.xper];
+  const xl={ret:`Median ${XP} return (population ${f(D.pop[st.xper])})`,a50:"% of stocks above 50-day average",rs:"Average RS rank vs population (1–99)",lead:"% of stocks with RS rank 80+"}[st.x];
   h+=`<text class="ax" x="${(L+W-R)/2}" y="${H-6}" text-anchor="middle">${xl}</text>`;
   h+=`<text class="ax" transform="translate(13,${(T+H-B)/2}) rotate(-90)" text-anchor="middle">Median ${PER.find(p=>p[0]===st.per)[1]} return vs population</text>`;
   const lab=new Set(G.slice(0,8).map(g=>g.key));
   for(const g of [...G].sort((a,b)=>b.n-a.n)){
     const r=Math.min(4+Math.sqrt(g.n)*1.5,22), c=g.ex>=0?"--upbg":"--downbg";
-    h+=`<circle data-k="${esc(g.key)}" class="${g.key===st.sel?"sel":""}" cx="${X(xv(g))}" cy="${Y(g.ex)}" r="${r}" fill="rgba(var(${c}),.75)"><title>${esc(g.name)}${g.parent?" ("+esc(g.parent)+")":""}\n${g.n} stocks · ${f(g.ex)} vs population · avg RS ${n0(g.rs)}</title></circle>`;
+    h+=`<circle data-k="${esc(g.key)}" class="${g.key===st.sel?"sel":""}" cx="${X(xv(g))}" cy="${Y(g.ex)}" r="${r}" fill="rgba(var(${c}),.75)"><title>${esc(g.name)}${g.parent?" ("+esc(g.parent)+")":""}\n${g.n} stocks · ${f(g.ex)} vs population · avg RS ${n0(g.rs)}${st.x==="ret"?" · x "+f(g.xret):""}</title></circle>`;
   }
   const d=X(popx), e=Y(0), placed=[[d+10,e+4,80]];
   for(const g of G){ if(!(lab.has(g.key)||g.key===st.sel)) continue;
@@ -248,7 +251,8 @@ function init(){
   $("#asof").textContent=`Close of ${D.as_of} · built ${D.generated}`;
   if(D.demo) $("#demo").innerHTML=`<div class="demo">Demo data. Run the workflow for live numbers.</div>`;
   seg("#lvl",LVL,"lvl"); seg("#per",PER,"per");
-  $("#xax").onchange=e=>{st.x=e.target.value;render();};
+  $("#xax").onchange=e=>{st.x=e.target.value;$("#xper").hidden=st.x!=="ret";render();};
+  $("#xper").onchange=e=>{st.xper=e.target.value;render();};
   $("#rk").onchange=e=>{st.rk=e.target.value;st.gs="v";st.gd=-1;render();};
   $("#min").oninput=e=>{st.min=Math.max(1,+e.target.value||1);render();};
   $("#pri").onchange=e=>{st.pri=e.target.checked;render();};
