@@ -28,7 +28,6 @@ Life-Science Tools,BRKR,61.46,-0.21,8.51,8.78,3.45,30.46
 Life-Science Tools,DHR,228.38,-0.13,0.45,-0.75,8.22,-0.24
 Life-Science Tools,MTD,1697.7,0.28,1.99,-0.02,25.18,21.77
 Life-Science Tools,RVTY,155.86,-0.52,3.34,-4.66,19.31,61.1
-Life-Science Tools,TECH,72.99,0.0,0.25,0.44,0.95,24.11
 Life-Science Tools,TMO,694.51,-1.14,1.31,-0.55,12.3,19.86
 Life-Science Tools,WAT,484.15,0.74,6.42,5.27,17.07,27.46
 Life-Science Tools,ILMN,217.69,1.0,8.63,-8.61,-1.79,65.97
@@ -107,7 +106,7 @@ Cloud Computing,MDB,260.02,-4.01,-17.07,-22.47,-32.37,-38.04
 Cloud Computing,SNOW,283.61,-5.07,5.94,-3.87,-20.44,29.29
 Cloud Computing,FROG,119.14,2.13,13.63,34.64,31.49,90.75
 Cloud Computing,GTLB,54.14,0.8,19.86,3.38,9.8,44.26
-Cloud Computing,TEAM,142.33,-1.69,-1.43,-25.5,-26.89,-12.22
+Cloud Computing,TEAM,144.77,-0.93,2.81,-22.62,-22.35,-10.71
 Cloud Computing,FSLY,19.21,8.65,22.05,-8.83,-9.04,88.7
 Cloud Computing,AMZN,258.78,-1.41,5.87,3.23,-0.05,12.11
 Cloud Computing,DOCN,83.34,0.49,16.2,-7.91,-23.82,73.19
@@ -196,10 +195,10 @@ Nuclear / Uranium,OKLO,22.72,0.18,16.69,-3.28,-42.97,-68.34
 Nuclear / Uranium,SMR,3.91,1.82,20.31,-27.19,-59.9,-72.41
 Nuclear / Uranium,CCJ,68.07,1.26,10.59,-6.19,-32.35,-25.6
 Nuclear / Uranium,DNN,2.06,0.0,15.08,-1.9,-39.59,-22.56
-Nuclear / Uranium,EU,0.6,1.73,17.69,-13.01,-52.37,-75.8
+Nuclear / Uranium,EU,0.6,1.69,17.65,-13.04,-52.38,-75.81
 Nuclear / Uranium,NXE,7.65,-0.26,9.91,-3.89,-28.3,-16.85
 Nuclear / Uranium,UEC,6.44,0.94,13.18,-14.81,-44.05,-44.86
-Nuclear / Uranium,URG,0.51,1.22,7.68,-30.67,-63.85,-63.59
+Nuclear / Uranium,URG,0.51,2.0,8.51,-30.14,-63.57,-63.31
 Nuclear / Uranium,UUUU,6.35,-1.4,21.88,-12.29,-55.75,-56.33
 Nuclear / Uranium,UROY,2.6,0.0,14.54,-19.25,-41.44,-26.55
 Smart Grid / Electrification,BE,227.18,0.62,48.59,6.15,-3.55,161.46
@@ -213,7 +212,7 @@ Smart Grid / Electrification,POWL,183.13,0.63,18.12,12.12,4.55,72.34
 Smart Grid / Electrification,VRT,205.54,1.27,18.56,-12.9,-23.54,26.87
 Smart Grid / Electrification,EME,691.78,0.7,10.03,-2.21,-6.68,13.07
 Smart Grid / Electrification,MTZ,192.57,1.15,24.91,-2.79,-17.1,-11.41
-Smart Grid / Electrification,MYRG,307.27,1.38,17.68,5.38,8.15,40.62
+Smart Grid / Electrification,MYRG,307.27,1.38,17.68,5.38,8.16,40.63
 Smart Grid / Electrification,PRIM,71.15,0.69,27.53,-10.58,-3.32,-42.69
 Smart Grid / Electrification,PWR,680.28,0.08,20.3,3.54,9.71,61.18
 Smart Grid / Electrification,ITRI,105.98,2.54,5.13,7.9,10.92,14.13
@@ -458,7 +457,7 @@ Shipping & Logistics,TNK,87.82,-1.8,-0.35,-8.12,-4.37,64.4
 Shipping & Logistics,ODFL,185.43,0.74,6.17,4.36,-0.17,18.26
 Shipping & Logistics,XPO,195.0,1.96,10.42,2.01,5.52,43.48
 Cannabis / Psychedelics,ACB,4.26,-0.93,2.9,-17.44,9.51,0.95
-Cannabis / Psychedelics,CGC,0.48,-3.37,8.77,-32.62,-51.04,-58.21
+Cannabis / Psychedelics,CGC,0.48,-3.45,8.68,-32.67,-51.08,-58.25
 Cannabis / Psychedelics,CRON,3.19,-3.77,0.0,-5.62,-2.15,21.29
 Cannabis / Psychedelics,SNDL,1.35,-0.74,3.05,0.0,-4.26,-18.67
 Cannabis / Psychedelics,TLRY,2.14,0.0,16.94,-19.25,-52.76,-76.3
@@ -468,7 +467,7 @@ Memory & Storage,SIMO,167.84,-2.19,21.84,-16.87,-28.79,81.06
 Memory & Storage,MU,761.1,5.78,26.59,-10.99,-20.57,166.67
 Memory & Storage,STX,581.69,0.75,23.15,-4.07,-27.16,111.22
 Memory & Storage,WDC,329.78,2.04,21.04,-5.06,-25.32,91.43
-Memory & Storage,SNDK,101.12,12.27,37.37,-28.19,-47.98,240.79
+Memory & Storage,SNDK,94.39,-2.71,-19.45,-45.21,-52.69,218.12
 Memory & Storage,NTAP,175.19,4.56,6.18,-8.17,-5.5,63.59
 Memory & Storage,P,119.32,6.9,26.01,1.42,21.57,78.06
 Semi Equipment & Chip Design,AMAT,344.08,3.88,10.57,-9.91,-21.07,33.89
@@ -488,7 +487,7 @@ Semi Equipment & Chip Design,FORM,86.63,6.63,19.77,-10.5,-10.47,55.31
 Semi Equipment & Chip Design,TER,254.92,5.78,20.16,-5.36,-24.71,31.7
 "Analog, Edge & Power Semis",ADI,365.89,4.01,9.84,-12.84,2.63,34.92
 "Analog, Edge & Power Semis",TXN,294.63,3.43,9.05,-5.72,16.07,69.83
-"Analog, Edge & Power Semis",MCHP,66.83,8.09,15.91,-14.2,-8.58,4.89
+"Analog, Edge & Power Semis",MCHP,66.84,8.1,15.92,-14.2,-8.58,4.9
 "Analog, Edge & Power Semis",NXPI,286.82,8.85,18.05,9.14,27.48,32.14
 "Analog, Edge & Power Semis",ON,71.55,2.57,14.52,-1.45,-2.85,32.13
 "Analog, Edge & Power Semis",QCOM,169.03,1.46,0.22,2.8,0.27,-1.18
@@ -635,5 +634,4 @@ Digital Media & Advertising,RDDT,97.57,0.4,6.62,1.48,-37.45,-57.55
 Digital Media & Advertising,SNAP,5.61,-3.28,11.31,0.36,-1.58,-30.48
 Digital Media & Advertising,DIS,129.95,-1.07,3.46,13.81,21.27,14.22
 Digital Media & Advertising,NFLX,59.78,-0.7,0.62,-5.74,-27.69,-36.24
-Digital Media & Advertising,ROKU,160.52,0.09,3.48,4.36,5.72,11.14
 Digital Media & Advertising,SPOT,629.89,-0.77,2.18,4.97,12.46,8.47
