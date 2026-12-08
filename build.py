@@ -145,7 +145,39 @@ def fetch(tickers, demo=False):
                 parts[k].append(x)
         except Exception as e:
             print(f"batch {i} failed: {e}")
-    return {k: pd.concat(v, axis=1) for k, v in parts.items()}
+    out = {k: pd.concat(v, axis=1) if v else pd.DataFrame() for k, v in parts.items()}
+    return {k: x.loc[:, ~x.columns.duplicated()] for k, x in out.items()}
+
+
+def fetch_robust(tickers, demo=False, retries=2, wait=45):
+    """Download prices, re-request tickers that are missing the newest session, and drop
+    trailing sessions that too few tickers have (Yahoo sometimes returns the latest day for
+    only a handful of symbols, which would otherwise wipe out breadth and RS for that day)."""
+    import time
+    px = fetch(tickers, demo)
+    if demo:
+        return px
+    for attempt in range(retries):
+        c = px["Close"]
+        cov = c.notna().sum(axis=1)
+        newest = cov.index[-1]
+        lacking = [t for t in tickers if t not in c.columns or pd.isna(c.at[newest, t])]
+        print(f"coverage {newest.date()}: {int(cov.iloc[-1])}/{len(tickers)}; {len(lacking)} missing")
+        if len(lacking) <= 0.05 * len(tickers):
+            break
+        time.sleep(wait)
+        more = fetch(lacking, demo)
+        if not len(more["Close"].columns):
+            continue
+        px = {k: more[k].combine_first(px[k]) if len(px[k].columns) else more[k] for k in px}
+    # trim sparse trailing sessions
+    c = px["Close"]
+    cov = c.notna().sum(axis=1)
+    good = cov >= 0.5 * cov.max()
+    last_good = good[good].index[-1]
+    if last_good != c.index[-1]:
+        print(f"dropping sparse trailing sessions after {last_good.date()}: {dict(cov[cov.index > last_good])}")
+    return {k: x.loc[:last_good] for k, x in px.items()}
 
 
 def pct(a, b):
@@ -421,7 +453,7 @@ def main():
         tmap = [{**r, "ticker": dk[i % len(dk)]} for i, r in enumerate(tmap[:1200])]
     map_tk = {yfsym(r["ticker"]) for r in tmap}
     tickers = sorted(theme_tk | set(broad) | set(BENCHMARKS) | map_tk)
-    px = fetch(tickers, demo)
+    px = fetch_robust(tickers, demo)
     close, vol = px["Close"], px["Volume"]
     as_of = close.dropna(how="all").index[-1].strftime("%Y-%m-%d")
     generated = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
