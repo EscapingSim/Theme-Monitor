@@ -137,6 +137,27 @@ input[type=search],select,input[type=number]{background:#0D131A;border-color:var
 .pill{font-family:var(--mono)}
 ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#1F2A36;border-radius:6px}::-webkit-scrollbar-track{background:transparent}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<meta name="theme-color" content="#0A0E13">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Themes">
+<script>if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+<style id="pwa-mobile">
+body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+@media (max-width:640px){
+ .wrap{padding-left:10px;padding-right:10px}
+ header{flex-wrap:wrap;gap:6px 10px}
+ .nav{order:3;width:100%;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+ .controls{gap:8px}
+ .scroll{-webkit-overflow-scrolling:touch}
+ .market,.ll{grid-template-columns:1fr !important}
+ .mcard{min-width:0}
+}
+</style>
 </head>
 <body>
 <div class="wrap">
