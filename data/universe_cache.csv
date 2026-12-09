@@ -1044,8 +1044,7 @@ CVBF,CVB Financial Corp.,Financials
 CVCO,"Cavco Industries, Inc.",Consumer Discretionary
 CVI,"CVR Energy, Inc.",Energy
 CVSA,Covista Inc.,Consumer Discretionary
-CWEN,"Clearway Energy, Inc. (Class C)",Utilities
-CWEN-A,"Clearway Energy, Inc. (Class A)",Utilities
+CWEN,"Clearway Energy, Inc.",Utilities
 CWK,Cushman & Wakefield plc,Real Estate
 CWST,"Casella Waste Systems, Inc.",Industrials
 CWT,California Water Service Group,Utilities
@@ -1365,7 +1364,8 @@ ROG,Rogers Corporation,Information Technology
 RRR,"Red Rock Resorts, Inc.",Consumer Discretionary
 RSI,"Rush Street Interactive, Inc.",Consumer Discretionary
 RUN,Sunrun,Industrials
-RUSHA,Rush Enterprises,Industrials
+RUSHA,Rush Enterprises (Class A),Industrials
+RUSHB,Rush Enterprises (Class B),Industrials
 RXO,"RXO, Inc.",Industrials
 SAFE,"Safehold, Inc.",Real Estate
 SABR,Sabre,Consumer Discretionary
