@@ -1,7 +1,8 @@
 name: Nightly theme update
 on:
   schedule:
-    - cron: "0 10 * * 2-6"    # 3:00 AM Mountain / 5:00 AM Eastern, Tue-Sat: builds the prior session once Yahoo has final daily bars
+    - cron: "30 23 * * 1-5"   # 4:30 PM Mountain (winter) / 5:30 PM (summer), weekdays: same-night build
+    - cron: "0 10 * * 2-6"    # 3:00 AM Mountain, Tue-Sat: rebuilds the prior session from Yahoo's final daily bars
   workflow_dispatch: {}
 permissions:
   contents: write

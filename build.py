@@ -149,28 +149,66 @@ def fetch(tickers, demo=False):
     return {k: x.loc[:, ~x.columns.duplicated()] for k, x in out.items()}
 
 
-def fetch_robust(tickers, demo=False, retries=2, wait=45):
-    """Download prices, re-request tickers that are missing the newest session, and drop
-    trailing sessions that too few tickers have (Yahoo sometimes returns the latest day for
-    only a handful of symbols, which would otherwise wipe out breadth and RS for that day)."""
-    import time
+def _session_bars(tickers, target):
+    """Build one daily OHLCV bar per ticker for `target` (an ET date) from Yahoo's hourly
+    regular-session bars, which are available right after the close even when Yahoo's
+    daily candle for that day is not."""
+    import yfinance as yf
+    rows = {k: {} for k in ("Open", "High", "Low", "Close", "Volume")}
+    for i in range(0, len(tickers), CHUNK):
+        batch = tickers[i:i + CHUNK]
+        try:
+            df = yf.download(batch, period="5d", interval="60m", prepost=False, auto_adjust=False,
+                             progress=False, threads=True, group_by="column")
+        except Exception as e:
+            print(f"intraday batch {i} failed: {e}")
+            continue
+        if df is None or df.empty:
+            continue
+        idx = df.index.tz_convert("America/New_York") if df.index.tz is not None else df.index.tz_localize("UTC").tz_convert("America/New_York")
+        day = df.loc[idx.date == target]
+        if day.empty:
+            continue
+        get = lambda k: day[k].to_frame(batch[0]) if isinstance(day[k], pd.Series) else day[k]
+        o, h, l, c, v = (get(k) for k in ("Open", "High", "Low", "Close", "Volume"))
+        for t in c.columns:
+            cc = c[t].dropna()
+            if cc.empty:
+                continue
+            rows["Open"][t] = o[t].dropna().iloc[0] if o[t].notna().any() else cc.iloc[0]
+            rows["High"][t] = h[t].max()
+            rows["Low"][t] = l[t].min()
+            rows["Close"][t] = cc.iloc[-1]
+            rows["Volume"][t] = v[t].sum()
+    return rows
+
+
+def fetch_robust(tickers, demo=False):
+    """Download daily prices. If Yahoo's daily candle for the latest completed session is
+    missing for most tickers (common in the evening), build that session from hourly bars
+    instead. Any session still covered by under half the usual tickers is dropped, so the
+    pages fall back to the last complete day rather than showing a handful of stocks."""
     px = fetch(tickers, demo)
     if demo:
         return px
-    for attempt in range(retries):
-        c = px["Close"]
-        cov = c.notna().sum(axis=1)
-        newest = cov.index[-1]
-        lacking = [t for t in tickers if t not in c.columns or pd.isna(c.at[newest, t])]
-        print(f"coverage {newest.date()}: {int(cov.iloc[-1])}/{len(tickers)}; {len(lacking)} missing")
-        if len(lacking) <= 0.05 * len(tickers):
-            break
-        time.sleep(wait)
-        more = fetch(lacking, demo)
-        if not len(more["Close"].columns):
-            continue
-        px = {k: more[k].combine_first(px[k]) if len(px[k].columns) else more[k] for k in px}
-    # trim sparse trailing sessions
+    now = pd.Timestamp.now(tz="America/New_York")
+    target = now.date()
+    if now.weekday() >= 5 or now.hour < 16:      # before today's close: latest session is the prior weekday
+        target = (now - pd.offsets.BDay(1)).date()
+    tgt = pd.Timestamp(target)
+    c = px["Close"]
+    have = int(c.loc[tgt].notna().sum()) if tgt in c.index else 0
+    full = int(c.notna().sum(axis=1).max())
+    print(f"daily bars for {target}: {have}/{len(tickers)} (best day {full})")
+    if have < 0.9 * full:
+        lacking = [t for t in tickers if t not in c.columns or tgt not in c.index or pd.isna(c.at[tgt, t])]
+        rows = _session_bars(lacking, target)
+        print(f"built {target} from hourly bars for {len(rows['Close'])}/{len(lacking)} tickers")
+        if rows["Close"]:
+            for k in px:
+                patch = pd.DataFrame([rows[k]], index=[tgt])
+                px[k] = px[k].combine_first(patch) if len(px[k].columns) else patch
+                px[k] = px[k].sort_index()
     c = px["Close"]
     cov = c.notna().sum(axis=1)
     good = cov >= 0.5 * cov.max()
