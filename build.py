@@ -1,7 +1,7 @@
 """Theme Monitor nightly build.
 
 Pages written to docs/:
-  index.html   - theme leaderboard (your theme universe, data/tickers.csv).
+  index.html   - theme leaderboard. Every page uses one stock universe: data/theme_map.csv.
                  Thin themes are listed separately and are not ranked.
   breadth.html - daily market breadth table (Stockbee-style) over the screened population
   strength.html - mega themes / themes / subthemes (data/theme_map.csv) ranked by relative strength vs the population
@@ -52,9 +52,20 @@ WIKI = {
 }
 
 
-def load_themes():
-    with open(DATA / "tickers.csv", newline="") as f:
-        return [r for r in csv.DictReader(f) if r.get("ticker")]
+def load_themes(tmap):
+    """Themes-page rows from the same theme map the other pages use: one row per (theme, ticker),
+    preferring the row with the strongest exposure when a ticker sits in several of a theme's sub-themes."""
+    order = {"Pure-play": 0, "Major segment": 1, "Diversified": 2}
+    rows = sorted(tmap, key=lambda r: order.get(r.get("exposure", ""), 3))
+    seen, out = set(), []
+    for r in rows:
+        t = yfsym(r["ticker"])
+        if (r["theme"], t) in seen:
+            continue
+        seen.add((r["theme"], t))
+        out.append({"theme": r["theme"], "subtheme": r["subtheme"], "ticker": t, "company": r["company"],
+                    "exposure": r.get("exposure", ""), "mega_theme": r.get("mega_theme", "")})
+    return out
 
 
 def load_theme_map():
@@ -274,7 +285,8 @@ def theme_metrics(s, v):
         "relvol": round(float(vv.iloc[-1] / base), 2) if base > 0 else None,
         # Today's volume vs the prior 50 sessions (today is not in the average).
         "rv50": round(float(vv.iloc[-1] / base50), 2) if base50 and base50 > 0 else None,
-        "spark": [round(float(x / spark.iloc[0]), 4) for x in spark],
+        # Every other session, newest kept, 3 decimals: keeps the page light with ~5,000 stocks.
+        "spark": [round(float(x / spark.iloc[0]), 3) for x in spark.iloc[::-1].iloc[::2].iloc[::-1]],
         "liq": liq,
     }
 
@@ -482,15 +494,16 @@ def main():
     if ROTATION_SESSIONS not in RANK_SESSIONS:
         raise SystemExit("ROTATION_SESSIONS must be one of RANK_SESSIONS")
     demo = "--demo" in sys.argv
-    themes = load_themes()
-    broad = load_broad(demo)
-    theme_tk = {u["ticker"] for u in themes}
+    # One universe for every page: the tickers in data/theme_map.csv (plus index benchmarks).
+    broad = load_broad(demo) if demo else {}
     tmap = load_theme_map()
     if demo:   # demo: map theme-map rows onto the synthetic tickers
         dk = sorted(broad)
         tmap = [{**r, "ticker": dk[i % len(dk)]} for i, r in enumerate(tmap[:1200])]
+    themes = load_themes(tmap)
+    theme_tk = {u["ticker"] for u in themes}
     map_tk = {yfsym(r["ticker"]) for r in tmap}
-    tickers = sorted(theme_tk | set(broad) | set(BENCHMARKS) | map_tk)
+    tickers = sorted(theme_tk | set(BENCHMARKS) | map_tk)
     px = fetch_robust(tickers, demo)
     close, vol = px["Close"], px["Volume"]
     as_of = close.dropna(how="all").index[-1].strftime("%Y-%m-%d")

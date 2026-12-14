@@ -186,7 +186,7 @@ const W = D.weights;
 const WIN = [["score","Score"],["r1d","1D"],["r1w","1W"],["r1m","1M"],["r3m","3M"],["ytd","YTD"]];
 const CAP = {r1d:3,r1w:6,r1m:12,r3m:25,ytd:40,score:12,rs:10,ex:10};
 const EXP = [["pure","Pure-play"],["core","Pure + major"],["all","All"]];
-let st = {win:"score", exp:"pure", theme:null, sort:"rs", dir:-1, q:"", tsort:null, tdir:-1};
+let st = {win:"score", exp:"all", theme:null, sort:"rs", dir:-1, q:"", tsort:null, tdir:-1};
 
 const $ = s => document.querySelector(s);
 const mean = a => { a = a.filter(v => v != null); return a.length ? a.reduce((x,y)=>x+y,0)/a.length : null; };

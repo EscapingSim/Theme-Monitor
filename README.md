@@ -18,7 +18,7 @@ Nightly dashboard ranking stock themes and the leaders within each.
 It then runs automatically every weekday at 5:30 PM Mountain.
 
 ## Changing things
-- **Tickers/themes:** edit `data/tickers.csv` (theme, subtheme, ticker, company, exposure).
+- **Tickers/themes:** edit `data/theme_map.csv` (mega_theme, theme, subtheme, ticker, company, exposure, primary, basis). Every page (Themes, Theme Strength, Breadth) uses this one list.
   Exposure must be `Pure-play`, `Major segment` or `Diversified`.
 - **Leader score weights:** `WEIGHTS` at the top of `build.py`.
 - **Liquidity gate:** `MIN_LIQUID`, `RS_MIN_PRICE` and `RS_MIN_DVOL` in `build.py`. A theme is ranked only when it has at least `MIN_LIQUID` members priced at or above `RS_MIN_PRICE` with 50-day average dollar volume of at least `RS_MIN_DVOL` (the same screen as Theme Strength). Thinner themes are listed under **Watch: thin themes** and are not ranked. Each row shows member and liquid counts.
