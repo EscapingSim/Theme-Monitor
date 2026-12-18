@@ -33,6 +33,10 @@
   {
    "name": "Breadth",
    "url": "./breadth.html"
+  },
+  {
+   "name": "Rotation",
+   "url": "./rotation.html"
   }
  ]
 }

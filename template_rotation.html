@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rotation · Theme Monitor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F5F8;--panel:#FFFFFF;--ink:#16202F;--muted:#677286;--line:#DDE2EA;--up:#0B7A55;--down:#C0392B;--sel:#2C5BD4;--selbg:#E8EEFC;--warn:#A05A00;--warnbg:#FFF1DB;--upbg:11,122,85;--downbg:192,57,43;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0F1520;--panel:#161E2B;--ink:#E6EBF2;--muted:#8D98AA;--line:#273244;--up:#3FC99A;--down:#F06B5B;--sel:#7EA2FF;--selbg:#1E2A44;--warn:#F2B35E;--warnbg:#3A2A12;--upbg:63,201,154;--downbg:240,107,91;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:14px/1.45 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.wrap{max-width:1400px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px;margin-bottom:6px}
+h1{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:0}
+.nav{display:flex;gap:4px}.nav a{color:var(--muted);text-decoration:none;padding:4px 10px;border-radius:7px;font-weight:500}
+.nav a[aria-current]{background:var(--selbg);color:var(--sel)}
+.asof{color:var(--muted)}
+.lead{color:var(--muted);margin:0 0 16px}
+.lead b{color:var(--ink);font-weight:600}
+h2{font-size:17px;font-weight:600;margin:26px 0 4px}
+.hint{color:var(--muted);margin:0 0 10px;font-size:13px;max-width:80ch}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0 12px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.seg button{all:unset;cursor:pointer;padding:6px 12px;color:var(--muted);font-weight:500}
+.seg button[aria-pressed=true]{background:var(--selbg);color:var(--sel)}
+.big button{padding:8px 16px;font-size:15px}
+label.chk{display:inline-flex;gap:6px;align-items:center;color:var(--muted);cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--sel);outline-offset:-2px}
+input[type=search]{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 9px}
+.scroll{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:900px}
+#gt{min-width:1280px}
+th,td{padding:7px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:12.5px;cursor:pointer;user-select:none;background:var(--panel)}
+th.l,td.l{text-align:left}
+tbody tr:last-child td{border-bottom:0}
+.up{color:var(--up)}.down{color:var(--down)}.muted{color:var(--muted)}
+.tag{font-size:11.5px;color:var(--muted)}
+.star{color:var(--sel);font-weight:700}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:10px;background:var(--selbg);color:var(--sel)}
+.badge.w{background:var(--warnbg);color:var(--warn)}
+.tt{display:inline-flex;gap:2px;vertical-align:middle;margin-left:6px}
+.tt i{width:6px;height:12px;border-radius:2px;background:var(--line)}
+.tt i.on{background:var(--up)}
+.rs{font-weight:700}
+.empty{padding:18px;color:var(--muted)}
+.foot{color:var(--muted);font-size:12.5px;margin-top:24px;max-width:80ch}
+.demo{background:var(--warnbg);color:var(--warn);padding:8px 12px;border-radius:8px;margin-bottom:12px}
+
+
+.market{display:grid;grid-template-columns:minmax(220px,1fr) minmax(340px,1.35fr) minmax(220px,1fr) minmax(220px,1fr);gap:12px;margin:0 0 16px}
+.mcard{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.mcard h3{font-size:12.5px;font-weight:600;color:var(--muted);margin:0 0 8px;text-transform:uppercase;letter-spacing:.04em}
+.mcard.rg{border-left:4px solid var(--rg)}
+.mcard.up{--rg:var(--up)}.mcard.down{--rg:var(--down)}.mcard.mid{--rg:#C98A00}
+.mcard .lab{font-weight:700;font-size:20px;color:var(--rg);margin-bottom:4px}
+.mcard .note{color:var(--muted);font-size:13px;margin-bottom:8px}
+.mcard .big{font-size:20px;font-weight:700}
+.mcard .sub{color:var(--muted);font-size:12.5px}
+.mcard table{min-width:0;width:100%}
+.mcard td,.mcard th{padding:4px 5px;border:0;font-size:13px;cursor:default;position:static}
+.mcard svg{display:block;margin-top:6px;width:100%}
+.ll{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 16px}
+.ll div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.ll h3{font-size:13px;font-weight:600;color:var(--muted);margin:0 0 6px}
+.ll ol{margin:0;padding-left:20px;max-height:320px;overflow:auto}
+.ll li.none{list-style:none;margin-left:-1.1em}
+.ll li{padding:2px 0}
+.ll b{font-weight:600;margin-right:6px}
+@media (max-width:1100px){.market{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.market{grid-template-columns:1fr}.ll{grid-template-columns:1fr}}
+</style><style>
+.grid2{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(280px,1fr);gap:12px}
+@media (max-width:1000px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+#chart svg{width:100%;height:auto;display:block}
+#chart text{font:11.5px Figtree,system-ui,sans-serif;fill:var(--ink)}
+#chart .ax{fill:var(--muted)}
+#chart circle{cursor:pointer;stroke:var(--panel);stroke-width:1}
+#chart circle.sel{stroke:var(--sel);stroke-width:3}
+.list{max-height:520px;overflow:auto;margin:0;padding:0;list-style:none}
+.list li{display:grid;grid-template-columns:22px 1fr auto auto;gap:8px;align-items:center;padding:7px 6px;border-bottom:1px solid var(--line);cursor:pointer;border-left:3px solid transparent}
+.list li:hover{background:var(--selbg)}
+.list li.on{background:var(--selbg);border-left-color:var(--sel)}
+.list .rk{color:var(--muted);font-size:12px}
+.list .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list .pa{display:block;color:var(--muted);font-size:11.5px;font-weight:400}
+.list .ct{color:var(--muted);font-size:12px}
+.list .v{font-weight:700;min-width:58px;text-align:right}
+select,input[type=number]{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+input[type=number]{width:60px}
+.ctl{display:inline-flex;gap:6px;align-items:center;color:var(--muted)}
+tr.on td{background:var(--selbg)}
+tbody tr{cursor:pointer}
+.pill{display:inline-block;min-width:34px;text-align:center;border-radius:6px;padding:1px 5px;font-weight:700}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style id="dark-theme">
+:root{--bg:#0A0E13;--panel:#10161E;--ink:#E8EEF4;--muted:#7D8A99;--line:#1C2632;
+  --up:#3DDC97;--down:#F2555A;--sel:#3DDC97;--selbg:rgba(61,220,151,.12);--warn:#F5C542;--warnbg:rgba(245,197,66,.12);
+  --upbg:61,220,151;--downbg:242,85,90;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;color-scheme:dark}
+html,body{background:radial-gradient(1200px 600px at 10% -10%,#111A24 0%,var(--bg) 60%) fixed,var(--bg)}
+h1{font-family:var(--mono);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:22px;color:var(--sel)}
+h2,.mcard h3,.kpi h3,.ll h3{font-family:var(--mono);color:var(--sel);text-transform:uppercase;letter-spacing:.14em;font-size:13.5px;font-weight:700}
+.nav a{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+.nav a[aria-current]{background:var(--selbg);color:var(--sel);box-shadow:inset 0 0 0 1px rgba(61,220,151,.35)}
+.asof{font-family:var(--mono);font-size:12px}
+.scroll,.card,.mcard,.kpi,.pn,.seg{background:linear-gradient(180deg,#111821 0%,#0D131A 100%);border-color:var(--line);border-radius:12px;box-shadow:0 1px 0 rgba(255,255,255,.03) inset,0 8px 24px rgba(0,0,0,.35)}
+.seg{border-radius:8px;box-shadow:none}
+.seg button[aria-pressed=true]{background:var(--selbg);color:var(--sel)}
+th{background:transparent;color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+td{font-family:var(--mono);font-size:12.5px}
+td.l{font-family:inherit;font-size:13.5px}
+td.l:first-child b,.ll li b,.tk a,.list .nm{font-family:var(--mono);letter-spacing:.02em}
+#gt td.l:first-child b,.list .nm{font-family:inherit}
+td.l:first-child b,.tk a{color:#F2F6FA}
+.tk a{color:var(--sel)}
+tbody tr:hover td{background:rgba(255,255,255,.025)}
+.tag,.sub,.pa{color:var(--muted)}
+.lead b,.foot b,.legend b{color:var(--ink)}
+.demo{background:var(--warnbg);color:var(--warn)}
+input[type=search],select,input[type=number]{background:#0D131A;border-color:var(--line);color:var(--ink)}
+.bt .g1{background:rgba(245,197,66,.10)}.bt .g2{background:rgba(61,220,151,.08)}.bt .g3{background:rgba(91,140,255,.10)}.bt .g4{background:rgba(170,120,255,.10)}
+.bt td.dt,.bt th.dt{background:#0F151C}
+.pill{font-family:var(--mono)}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#1F2A36;border-radius:6px}::-webkit-scrollbar-track{background:transparent}
+</style>
+
+<style id="wrap-headers">
+th{white-space:normal;line-height:1.25;vertical-align:bottom;padding:8px 6px;max-width:92px}
+th.l{max-width:none}
+td{padding:7px 6px}
+#gt,#mt{min-width:0;width:100%}
+#gt td.l:nth-child(2){white-space:normal;max-width:190px;line-height:1.25}
+#gt td.l:first-child{white-space:normal;min-width:150px;line-height:1.25}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<meta name="theme-color" content="#0A0E13">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Themes">
+<script>if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+<style id="pwa-mobile">
+body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+@media (max-width:640px){
+ .wrap{padding-left:10px;padding-right:10px}
+ header{flex-wrap:wrap;gap:6px 10px}
+ .nav{order:3;width:100%;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+ .controls{gap:8px}
+ .scroll{-webkit-overflow-scrolling:touch}
+ .market,.ll{grid-template-columns:1fr !important}
+ .mcard{min-width:0}
+}
+</style>
+</head>
+<style>
+#rrg svg{width:100%;height:auto;display:block;touch-action:manipulation}
+#rrg text{font:11.5px Figtree,system-ui,sans-serif;fill:var(--ink)}
+#rrg .ax{fill:var(--muted)}
+#rrg .q{font-weight:700;font-size:13px;opacity:.55}
+#rrg g.grp{cursor:pointer}
+#rrg g.dim{opacity:.18}
+.qdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.qL{background:#3ddc97}.qW{background:#f5c542}.qG{background:#f2555a}.qI{background:#5b8cff}
+.flowbar{position:relative;height:14px;background:rgba(255,255,255,.04);border-radius:4px;min-width:120px}
+.flowbar i{position:absolute;top:0;bottom:0;border-radius:4px}
+.flowbar b{position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--muted)}
+.legend2{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:12.5px;margin:8px 2px 0}
+input[type=range]{accent-color:var(--sel);width:120px}
+</style>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Rotation</h1>
+    <nav class="nav"><a href="index.html">Themes</a><a href="strength.html">Theme Strength</a><a href="breadth.html">Breadth</a><a aria-current="page" href="rotation.html">Rotation</a></nav>
+    <div class="asof" id="asof"></div>
+  </header>
+  <div id="demo"></div>
+  <p class="lead" id="lead"></p>
+
+  <div class="controls">
+    <div class="seg big" id="lvl" role="group" aria-label="Group"></div>
+    <span class="ctl">Tail <input type="range" id="tail" min="1" max="12" value="6" aria-label="Tail length in weeks"> <b id="tailv">6 wk</b></span>
+    <span class="ctl">Show <select id="show"><option value="all">All</option><option value="up">Leading + Improving</option><option value="down">Weakening + Lagging</option></select></span>
+  </div>
+
+  <div class="grid2">
+    <div class="card" id="rrg"></div>
+    <div class="card"><input id="q" type="search" placeholder="Search" aria-label="Search groups" style="width:100%;margin-bottom:6px"><ol class="list" id="list"></ol></div>
+  </div>
+  <div class="legend2">
+    <span><span class="qdot qL"></span>Leading: outperforming and still gaining</span>
+    <span><span class="qdot qW"></span>Weakening: outperforming but losing steam</span>
+    <span><span class="qdot qG"></span>Lagging: underperforming and still losing</span>
+    <span><span class="qdot qI"></span>Improving: underperforming but turning up</span>
+  </div>
+
+  <h2>Where the money is going</h2>
+  <p class="hint" id="fhint"></p>
+  <div class="scroll"><table id="ft"><thead></thead><tbody></tbody></table></div>
+  <p class="foot" id="foot"></p>
+</div>
+<script>
+const D = /*__DATA__*/null;
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LV = [["etf","Sector ETFs"],["mega","Mega themes"],["theme","Themes"]];
+const QC = {L:"#3ddc97",W:"#f5c542",G:"#f2555a",I:"#5b8cff"};
+const QN = {L:"Leading",W:"Weakening",G:"Lagging",I:"Improving"};
+let st = {lvl:"etf", tail:6, show:"all", sel:null, q:"", fs:"flow", fd:-1};
+const quad = p => p[0]>=100 ? (p[1]>=100?"L":"W") : (p[1]>=100?"I":"G");
+const dirArrow = t => { if(t.length<2) return ""; const a=t[t.length-2], b=t[t.length-1]; const ang=Math.atan2(b[1]-a[1], b[0]-a[0])*180/Math.PI;
+  return ["→","↗","↑","↖","←","↙","↓","↘"][((Math.round(ang/45)%8)+8)%8]; };
+const f = (v,d=1) => v==null?"–":(v>0?"+":"")+v.toFixed(d)+"%";
+const col = v => v==null?"":v>=0?"up":"down";
+
+function groups(){
+  const q = st.q.toLowerCase();
+  return (D.groups[st.lvl]||[]).map(g => { const t=g.tail.slice(-(st.tail+1)); return {...g, t, qd:quad(t[t.length-1]), arrow:dirArrow(t)}; })
+    .filter(g => st.show==="all" || (st.show==="up" ? "LI".includes(g.qd) : "WG".includes(g.qd)))
+    .filter(g => !q || g.name.toLowerCase().includes(q) || (g.parent||"").toLowerCase().includes(q));
+}
+
+function draw(G){
+  const W=900,H=560,Lp=46,R=14,T=14,B=38;
+  const pts = G.flatMap(g=>g.t);
+  let dx = Math.max(1.5, ...pts.map(p=>Math.abs(p[0]-100)))*1.12, dy = Math.max(1.5, ...pts.map(p=>Math.abs(p[1]-100)))*1.12;
+  const X=v=>Lp+(v-(100-dx))/(2*dx)*(W-Lp-R), Y=v=>T+((100+dy)-v)/(2*dy)*(H-T-B);
+  let h=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Relative rotation graph">`;
+  const cx=X(100), cy=Y(100);
+  h+=`<rect x="${cx}" y="${T}" width="${W-R-cx}" height="${cy-T}" fill="#3ddc97" opacity=".07"/><rect x="${cx}" y="${cy}" width="${W-R-cx}" height="${H-B-cy}" fill="#f5c542" opacity=".07"/>
+      <rect x="${Lp}" y="${cy}" width="${cx-Lp}" height="${H-B-cy}" fill="#f2555a" opacity=".07"/><rect x="${Lp}" y="${T}" width="${cx-Lp}" height="${cy-T}" fill="#5b8cff" opacity=".07"/>`;
+  h+=`<text class="q" x="${W-R-8}" y="${T+18}" text-anchor="end" style="fill:#3ddc97">Leading</text><text class="q" x="${W-R-8}" y="${H-B-8}" text-anchor="end" style="fill:#f5c542">Weakening</text>
+      <text class="q" x="${Lp+8}" y="${H-B-8}" style="fill:#f2555a">Lagging</text><text class="q" x="${Lp+8}" y="${T+18}" style="fill:#5b8cff">Improving</text>`;
+  h+=`<line x1="${Lp}" x2="${W-R}" y1="${cy}" y2="${cy}" stroke="var(--muted)" stroke-dasharray="4 4"/><line y1="${T}" y2="${H-B}" x1="${cx}" x2="${cx}" stroke="var(--muted)" stroke-dasharray="4 4"/>`;
+  h+=`<text class="ax" x="${(Lp+W-R)/2}" y="${H-8}" text-anchor="middle">RS-Ratio: relative strength vs its ${D.ratio_n}-day trend →</text>`;
+  h+=`<text class="ax" transform="translate(13,${(T+H-B)/2}) rotate(-90)" text-anchor="middle">RS-Momentum: is relative strength rising? →</text>`;
+  const many = G.length>24;
+  const labelled = new Set(many ? [...G].sort((a,b)=>(b.flow||0)-(a.flow||0)).slice(0,10).map(g=>g.name) : G.map(g=>g.name));
+  for(const g of G){
+    const c=QC[g.qd], dim = st.sel && st.sel!==g.name ? " dim" : "";
+    const P=g.t.map(p=>[X(p[0]),Y(p[1])]);
+    h+=`<g class="grp${dim}" data-k="${esc(g.name)}"><title>${esc(g.name)}${g.parent?" ("+esc(g.parent)+")":""}: ${QN[g.qd]} ${g.arrow}\nRS-Ratio ${g.t.at(-1)[0]} · RS-Mom ${g.t.at(-1)[1]}\nVolume share ${g.share??"–"}% (${g.flow??"–"}× normal) · 1W vs market ${f(g.r1w)}</title>`;
+    h+=`<polyline points="${P.map(p=>p.join(",")).join(" ")}" fill="none" stroke="${c}" stroke-width="${g.name===st.sel?3:1.6}" opacity=".75"/>`;
+    P.slice(0,-1).forEach((p,i)=>{ h+=`<circle cx="${p[0]}" cy="${p[1]}" r="2.4" fill="${c}" opacity="${(0.25+0.6*i/Math.max(1,P.length-1)).toFixed(2)}"/>`; });
+    const hd=P.at(-1), r=Math.min(5+Math.sqrt(g.n)*0.8, 11);
+    h+=`<circle cx="${hd[0]}" cy="${hd[1]}" r="${g.name===st.sel?r+2:r}" fill="${c}" stroke="var(--panel)" stroke-width="1.5"/>`;
+    if(labelled.has(g.name)||g.name===st.sel) h+=`<text x="${hd[0]+r+4}" y="${hd[1]+4}" font-weight="600">${esc(st.lvl==="etf"?g.parent:g.name)}</text>`;
+    h+=`</g>`;
+  }
+  $("#rrg").innerHTML=h+"</svg>";
+}
+
+function list(G){
+  const order={L:0,I:1,W:2,G:3};
+  const S=[...G].sort((a,b)=>order[a.qd]-order[b.qd] || (b.t.at(-1)[1]-a.t.at(-1)[1]));
+  $("#list").innerHTML = S.map(g=>`<li data-k="${esc(g.name)}" class="${g.name===st.sel?"on":""}"><span class="rk"><span class="qdot q${g.qd}"></span></span><span class="nm">${esc(g.name)}${g.parent?`<span class="pa">${esc(g.parent)}</span>`:""}</span><span class="ct">${QN[g.qd]} ${g.arrow}</span><span class="v ${col(g.r1w)}">${f(g.r1w)}</span></li>`).join("");
+}
+
+const FC=[["name","Group","l"],["qd","Quadrant","l"],["share","$ volume share"],["flow","vs normal"],["upv","Up-day volume"],["dv5","Avg $/day"],["r1w","1W vs market"],["r1m","1M vs market"]];
+function table(G){
+  const k=st.fs, R=[...G].sort((a,b)=>{const x=a[k],y=b[k]; return typeof x==="string"?st.fd*-1*x.localeCompare(y):st.fd*((x??-1e9)-(y??-1e9));});
+  $("#ft thead").innerHTML="<tr>"+FC.map(c=>`<th class="${c[2]||""}" data-k="${c[0]}">${c[1]}${k===c[0]?(st.fd<0?" ▾":" ▴"):""}</th>`).join("")+"</tr>";
+  $("#ft tbody").innerHTML=R.map(g=>{
+    const fl=g.flow, w=fl==null?0:Math.min(Math.abs(Math.log2(fl))/1*50,50), left=fl!=null&&fl>=1?50:50-w, c=fl!=null&&fl>=1?"var(--up)":"var(--down)";
+    return `<tr data-k="${esc(g.name)}" class="${g.name===st.sel?"on":""}"><td class="l"><b>${esc(g.name)}</b>${g.parent?` <span class="muted">${esc(g.parent)}</span>`:""}</td>
+      <td class="l"><span class="qdot q${g.qd}"></span>${QN[g.qd]} ${g.arrow}</td><td>${g.share==null?"–":g.share.toFixed(2)+"%"}</td>
+      <td><div style="display:flex;gap:8px;align-items:center;justify-content:flex-end"><span class="${fl!=null&&fl>=1?"up":"down"}">${fl==null?"–":fl.toFixed(2)+"×"}</span><span class="flowbar"><b></b><i style="left:${left}%;width:${w}%;background:${c}"></i></span></div></td>
+      <td class="${g.upv==null?"":g.upv>=50?"up":"down"}">${g.upv==null?"–":g.upv.toFixed(0)+"%"}</td><td>${g.dv5==null?"–":"$"+(g.dv5>=1000?(g.dv5/1000).toFixed(1)+"B":g.dv5.toFixed(0)+"M")}</td>
+      <td class="${col(g.r1w)}">${f(g.r1w)}</td><td class="${col(g.r1m)}">${f(g.r1m)}</td></tr>`;}).join("");
+}
+
+function render(){
+  const G=groups();
+  if(st.sel && !G.find(g=>g.name===st.sel)) st.sel=null;
+  const vs = st.lvl==="etf" ? "SPY" : `an equal-weighted index of all ${D.pop_n.toLocaleString()} liquid stocks`;
+  $("#lead").innerHTML = `Each dot is a group's relative strength vs <b>${vs}</b>; the tail shows its path over the last <b>${st.tail}</b> week${st.tail>1?"s":""}. Groups usually rotate clockwise: Improving → Leading → Weakening → Lagging.`;
+  $("#fhint").textContent = st.lvl==="etf" ? `Share of the eleven sector ETFs' combined dollar volume over the last ${D.flow_short} sessions, and how that compares with the prior ${D.flow_long}. Up-day volume = share of the last ${D.flow_short} sessions' dollar volume traded on up days.`
+    : `Share of the whole liquid market's dollar volume over the last ${D.flow_short} sessions, and how that compares with the group's normal share over the prior ${D.flow_long} (above 1× = money flowing in). Up-day volume = share of the group's last ${D.flow_short} sessions' dollar volume traded on up days. Groups need ${D.min_liquid}+ liquid stocks.`;
+  draw(G); list(G); table(G);
+}
+function select(k){ st.sel = st.sel===k?null:k; render(); }
+$("#asof").textContent=`Close of ${D.as_of} · built ${D.generated}`;
+if(D.demo) $("#demo").innerHTML=`<div class="demo">Demo data. Run the workflow for live numbers.</div>`;
+$("#lvl").innerHTML=LV.map(([k,l])=>`<button aria-pressed="${st.lvl===k}" data-k="${k}">${l}</button>`).join("");
+$("#lvl").onclick=e=>{const b=e.target.closest("button"); if(!b) return; st.lvl=b.dataset.k; st.sel=null; [...$("#lvl").children].forEach(x=>x.setAttribute("aria-pressed",x===b)); render();};
+$("#tail").oninput=e=>{st.tail=+e.target.value; $("#tailv").textContent=st.tail+" wk"; render();};
+$("#show").onchange=e=>{st.show=e.target.value; render();};
+$("#q").oninput=e=>{st.q=e.target.value; render();};
+$("#rrg").onclick=e=>{const g=e.target.closest("g.grp"); if(g) select(g.dataset.k);};
+$("#list").onclick=e=>{const li=e.target.closest("li"); if(li) select(li.dataset.k);};
+$("#ft").onclick=e=>{const th=e.target.closest("th"); if(th){const k=th.dataset.k; if(st.fs===k) st.fd*=-1; else {st.fs=k; st.fd=-1;} render(); return;} const tr=e.target.closest("tr[data-k]"); if(tr) select(tr.dataset.k);};
+$("#foot").innerHTML=`<b>How to read it.</b> RS-Ratio above 100 = the group is beating the benchmark on a ${D.ratio_n}-day basis. RS-Momentum above 100 = that relative strength is rising (vs ${D.mom_n} sessions ago). Theme groups are equal-weighted from liquid members (price ≥ $3, 50-day average dollar volume ≥ $2M) of data/theme_map.csv; sector ETFs are measured against SPY. Tail points are weekly (every 5 sessions). Money flow and RRG often disagree near turns: rising volume share with an Improving tail is the early sign of rotation in.`;
+render();
+}
+</script>
+</body>
+</html>

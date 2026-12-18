@@ -17,6 +17,14 @@ import pandas as pd
 ROOT = Path(__file__).parent
 DATA = ROOT / "data"
 BENCHMARKS = ["SPY", "QQQ", "IWM", "DIA"]
+# Rotation page: SPDR sector ETFs, measured against SPY.
+SECTOR_ETFS = {"XLK": "Technology", "XLC": "Communication Services", "XLY": "Consumer Discretionary",
+               "XLP": "Consumer Staples", "XLE": "Energy", "XLF": "Financials", "XLV": "Health Care",
+               "XLI": "Industrials", "XLB": "Materials", "XLRE": "Real Estate", "XLU": "Utilities"}
+RRG_RATIO = 50     # rotation: RS-Ratio = RS vs its own N-day average (trend of relative strength)
+RRG_MOM = 10       # rotation: RS-Momentum = RS-Ratio vs N days ago (is relative strength rising?)
+RRG_TAIL = 12      # rotation: weekly points kept for the tails
+FLOW_SHORT, FLOW_LONG = 5, 50   # rotation: recent vs normal window for dollar-volume share
 
 # ---- settings you can edit ----
 WEIGHTS = {"r1w": 0.2, "r1m": 0.5, "r3m": 0.3}   # theme/leader score blend
@@ -503,12 +511,12 @@ def main():
     themes = load_themes(tmap)
     theme_tk = {u["ticker"] for u in themes}
     map_tk = {yfsym(r["ticker"]) for r in tmap}
-    tickers = sorted(theme_tk | set(BENCHMARKS) | map_tk)
+    tickers = sorted(theme_tk | set(BENCHMARKS) | map_tk | set(SECTOR_ETFS))
     px = fetch_robust(tickers, demo)
     close, vol = px["Close"], px["Volume"]
     as_of = close.dropna(how="all").index[-1].strftime("%Y-%m-%d")
     generated = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    pop = [t for t in tickers if t not in BENCHMARKS and t in close]
+    pop = [t for t in tickers if t not in BENCHMARKS and t not in SECTOR_ETFS and t in close]
 
     # ---------- theme leaderboard ----------
     tm, missing = {}, []
@@ -542,8 +550,104 @@ def main():
         **breadth})
     write("template_strength.html", "strength.html", {"as_of": as_of, "generated": generated, "demo": demo,
         **strength_payload(px, pop, tmap)})
+    write("template_rotation.html", "rotation.html", {"as_of": as_of, "generated": generated, "demo": demo,
+        **rotation_payload(px, pop, tmap)})
     (ROOT / "docs" / ".nojekyll").write_text("")
     print(f"as_of {as_of}: themes {len(stocks)} rows ({len(missing)} missing {missing}); population {len(pop)}")
+
+
+def _rrg(idx, bench):
+    """JdK-style relative rotation: RS-Ratio (relative strength vs its own trend) and
+    RS-Momentum (rate of change of RS-Ratio), both centred on 100."""
+    rs = idx / bench
+    ratio = 100 * rs / rs.rolling(RRG_RATIO, min_periods=RRG_RATIO // 2).mean()
+    mom = 100 * ratio / ratio.shift(RRG_MOM)
+    return ratio, mom
+
+
+def _tail(ratio, mom):
+    """Weekly points (every 5 sessions, newest last) for the last RRG_TAIL weeks."""
+    r, m = ratio.iloc[::-1].iloc[::5].iloc[::-1], mom.iloc[::-1].iloc[::5].iloc[::-1]
+    pts = [[round(float(a), 2), round(float(b), 2)] for a, b in zip(r.iloc[-RRG_TAIL:], m.iloc[-RRG_TAIL:])
+           if pd.notna(a) and pd.notna(b)]
+    return pts
+
+
+def rotation_payload(px, cols, tmap):
+    """Where the money is rotating: a relative rotation graph plus dollar-volume share, for sector ETFs,
+    mega themes and themes. Theme groups are equal-weighted from liquid members (same screen as the other
+    pages) and measured against the equal-weighted liquid population, so groups compare with each other."""
+    c, v = px["Close"], px["Volume"]
+    cp, vp = c[cols], v[cols]
+    dv = (cp * vp)
+    last = cp.ffill().iloc[-1]
+    liq = (last >= RS_MIN_PRICE) & (dv.iloc[-50:].mean() >= RS_MIN_DVOL)
+    L = [t for t in cols if liq.get(t, False)]
+    ret = cp[L].pct_change(fill_method=None).clip(-0.5, 1.0)
+    pop_idx = (1 + ret.mean(axis=1).fillna(0)).cumprod()
+    pop_dv = dv[L].sum(axis=1)
+    pop_ret = {k: float(pop_idx.iloc[-1] / pop_idx.iloc[-1 - n] - 1) * 100 for k, n in (("r1w", 5), ("r1m", 21))}
+
+    def flow(gdv, gret, total):
+        share = gdv / total.replace(0, np.nan)
+        now = share.iloc[-FLOW_SHORT:].mean()
+        norm = share.iloc[-FLOW_LONG - FLOW_SHORT:-FLOW_SHORT].mean()
+        upv = gdv.iloc[-FLOW_SHORT:][gret.iloc[-FLOW_SHORT:] > 0].sum()
+        tot = gdv.iloc[-FLOW_SHORT:].sum()
+        return {"share": round(float(now) * 100, 2) if pd.notna(now) else None,
+                "flow": round(float(now / norm), 2) if pd.notna(now) and norm and norm > 0 else None,
+                "upv": round(float(upv / tot) * 100, 1) if tot > 0 else None,
+                "dv5": round(float(gdv.iloc[-FLOW_SHORT:].mean()) / 1e6, 1)}
+
+    def group(name, parent, members):
+        m = [t for t in members if t in ret.columns]
+        if len(m) < MIN_LIQUID:
+            return None
+        gret = ret[m].mean(axis=1).fillna(0)
+        idx = (1 + gret).cumprod()
+        ratio, mom = _rrg(idx, pop_idx)
+        tail = _tail(ratio, mom)
+        if len(tail) < 2:
+            return None
+        g = {"name": name, "parent": parent, "n": len(m), "tail": tail,
+             "r1w": round((float(idx.iloc[-1] / idx.iloc[-6] - 1) * 100) - pop_ret["r1w"], 2),
+             "r1m": round((float(idx.iloc[-1] / idx.iloc[-22] - 1) * 100) - pop_ret["r1m"], 2)}
+        g.update(flow(dv[m].sum(axis=1), gret, pop_dv))
+        return g
+
+    out = {"mega": [], "theme": []}
+    by_mega, by_theme, parent = {}, {}, {}
+    for r in tmap:
+        t = yfsym(r["ticker"])
+        by_mega.setdefault(r["mega_theme"], set()).add(t)
+        by_theme.setdefault(r["theme"], set()).add(t)
+        parent[r["theme"]] = r["mega_theme"]
+    for k, d in (("mega", by_mega), ("theme", by_theme)):
+        for name, mem in d.items():
+            g = group(name, "" if k == "mega" else parent[name], mem)
+            if g:
+                out[k].append(g)
+    # sector ETFs vs SPY; dollar-volume share among the eleven ETFs
+    etf = [e for e in SECTOR_ETFS if e in c.columns and c[e].notna().sum() > 60]
+    secs = []
+    if "SPY" in c.columns and etf:
+        spy = c["SPY"].ffill()
+        edv = (c[etf] * v[etf])
+        tot = edv.sum(axis=1)
+        for e in etf:
+            s = c[e].ffill()
+            ratio, mom = _rrg(s, spy)
+            tail = _tail(ratio, mom)
+            if len(tail) < 2:
+                continue
+            g = {"name": SECTOR_ETFS[e], "parent": e, "n": 1, "tail": tail,
+                 "r1w": round((float(s.iloc[-1] / s.iloc[-6]) - float(spy.iloc[-1] / spy.iloc[-6])) * 100, 2),
+                 "r1m": round((float(s.iloc[-1] / s.iloc[-22]) - float(spy.iloc[-1] / spy.iloc[-22])) * 100, 2)}
+            g.update(flow(edv[e], s.pct_change(fill_method=None).fillna(0), tot))
+            secs.append(g)
+    out["etf"] = secs
+    return {"groups": out, "pop_n": len(L), "ratio_n": RRG_RATIO, "mom_n": RRG_MOM,
+            "flow_short": FLOW_SHORT, "flow_long": FLOW_LONG, "min_liquid": MIN_LIQUID}
 
 
 def screened_breadth(c, v):
