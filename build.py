@@ -552,6 +552,8 @@ def main():
         **strength_payload(px, pop, tmap)})
     write("template_rotation.html", "rotation.html", {"as_of": as_of, "generated": generated, "demo": demo,
         **rotation_payload(px, pop, tmap)})
+    write("template_rsqqq.html", "rsqqq.html", {"as_of": as_of, "generated": generated, "demo": demo,
+        **rsqqq_payload(px, pop, tmap)})
     (ROOT / "docs" / ".nojekyll").write_text("")
     print(f"as_of {as_of}: themes {len(stocks)} rows ({len(missing)} missing {missing}); population {len(pop)}")
 
@@ -794,6 +796,72 @@ def strength_payload(px, cols, tmap):
             "rank_sessions": list(RANK_SESSIONS), "rotation_min": ROTATION_MIN_PLACES,
             "rotation_sessions": ROTATION_SESSIONS, "h_keys": list(STRENGTH_H_KEYS),
             "near_high": NEAR_HIGH_PCT}
+
+
+RSQ_BENCH = "QQQ"
+RSQ_RED_DAYS = 20      # red-day strength: the last N sessions the benchmark closed down
+RSQ_SPARK = 126        # RS-line sparkline length (sessions)
+
+
+def rsqqq_payload(px, cols, tmap):
+    """Relative strength vs QQQ: excess returns, RS-line highs, and how stocks act on QQQ down days."""
+    c, v = px["Close"][cols], px["Volume"][cols]
+    q = px["Close"][RSQ_BENCH].ffill()
+    last = c.ffill().iloc[-1]
+    dvol = (c * v).iloc[-50:].mean()
+    popm = (last >= RS_MIN_PRICE) & (dvol >= RS_MIN_DVOL) & c.iloc[-1].notna()
+    P = [t for t in cols if popm.get(t, False)]
+    cp = c[P].ffill()
+    prior = cp[cp.index.year < cp.index[-1].year]
+    yb = prior.iloc[-1] if len(prior) else cp.iloc[0]
+    qprior = q[q.index.year < q.index[-1].year]
+    qyb = qprior.iloc[-1] if len(qprior) else q.iloc[0]
+    bars = {"r1d": 1, "r1w": 5, "r1m": 21, "r3m": 63, "r6m": 126}
+    qr = {k: q.iloc[-1] / q.iloc[-1 - n] - 1 for k, n in bars.items()}
+    qr["ytd"] = q.iloc[-1] / qyb - 1
+    ex = {k: (cp.iloc[-1] / cp.iloc[-1 - n] - 1) - qr[k] for k, n in bars.items()}
+    ex["ytd"] = (cp.iloc[-1] / yb - 1) - qr["ytd"]
+    rs = cp.div(q, axis=0)
+    rs_now = rs.iloc[-1]
+    hi63 = rs_now >= rs.iloc[-63:].max() * 0.999
+    hi252 = rs_now >= rs.iloc[-252:].max() * 0.999
+    px_hi63 = cp.iloc[-1] >= cp.iloc[-63:].max() * 0.999
+    lead = hi63 & ~px_hi63                       # RS line at a new high before price
+    off = (cp.iloc[-1] / cp.tail(252).max() - 1) * 100
+    a50 = cp.iloc[-1] > cp.iloc[-50:].mean()
+    # Red-day strength: the last N sessions QQQ closed down.
+    qd = q.pct_change()
+    red = qd[qd < 0].tail(RSQ_RED_DAYS).index
+    sd = cp.pct_change().loc[red]
+    red_up = (sd > 0).sum()
+    red_ex = (sd.sub(qd.loc[red], axis=0)).mean() * 100
+    red_n = sd.notna().sum()
+    spk = rs.iloc[-RSQ_SPARK:]
+    spk = (spk / spk.iloc[0])[::2]
+    byt = {}
+    for r in tmap:
+        byt.setdefault(yfsym(r["ticker"]), []).append(r)
+    stocks = []
+    num = lambda s, t, k=2, m=1: None if pd.isna(s.get(t, np.nan)) else round(float(s[t]) * m, k)
+    for t in P:
+        rows = byt.get(t)
+        if not rows:
+            continue
+        pr = next((r for r in rows if r.get("primary") == "Y"), rows[0])
+        stocks.append({
+            "t": pr["ticker"], "n": pr["company"], "th": pr["theme"], "st": pr["subtheme"], "mg": pr["mega_theme"],
+            "ths": sorted({r["theme"] for r in rows}),
+            "px": round(float(last[t]), 2), "dv": round(float(dvol[t]) / 1e6, 1),
+            "x": {k: num(s, t, 2, 100) for k, s in ex.items()},
+            "h63": bool(hi63[t]), "h252": bool(hi252[t]), "ld": bool(lead[t]),
+            "ru": int(red_up[t]), "rn": int(red_n[t]), "re": num(red_ex, t, 2),
+            "oh": num(off, t, 1), "a50": bool(a50[t]),
+            "sp": [None if pd.isna(x) else round(float(x), 3) for x in spk[t].tolist()]})
+    return {"bench": RSQ_BENCH, "q": {k: round(float(x) * 100, 2) for k, x in qr.items()},
+            "qsp": [round(float(x), 2) for x in q.iloc[-RSQ_SPARK:][::2].tolist()],
+            "red_days": len(red), "red_from": red[0].strftime("%Y-%m-%d") if len(red) else None,
+            "stocks": stocks, "mega": {r["theme"]: r["mega_theme"] for r in tmap},
+            "min_price": RS_MIN_PRICE, "min_dvol": RS_MIN_DVOL / 1e6}
 
 
 def _rnum(x, n):

@@ -45,3 +45,12 @@ Daily snapshots are saved to `data/history/` (`theme`, `ticker`, `close`, and th
 - **Δ1 / Δ5 / Δ20** is the change in vs-population rank over that many sessions, using the level, period and filters on the page. Rotation lists groups that moved at least `ROTATION_MIN_PLACES` places over `ROTATION_SESSIONS` sessions. The curated snapshots only cover the index universe, so this page takes those sessions from the price history in the nightly download.
 - **Emerging** ranks groups by RS change over 5 sessions (the existing RS chg 1W field), so a group can lead that view while its return rank is middling. **Leaders** is the return-versus-population sort.
 - **Near 52W** and **Med RV** match the themes table: members within `NEAR_HIGH_PCT` of the 252-session high, and median relative volume versus the prior 50 sessions.
+
+## RS vs QQQ page
+
+`rsqqq.html` ranks the same liquid population as Theme Strength against QQQ instead of against each other.
+
+- **vs QQQ** columns: stock return minus QQQ return over 1D / 1W / 1M / 3M / 6M / YTD, in percentage points.
+- **RS line** = close ÷ QQQ close. **3M / 52W** badges mark an RS line at that high; **LEAD** marks an RS line at a 3-month high while price is not.
+- **Red-day up**: of QQQ's last `RSQ_RED_DAYS` down days, how many the stock closed up; **red-day excess** is its average return minus QQQ's on those days.
+- Themes / Sub-themes views roll the filtered stocks up by group; click a group to see its stocks. Click a stock to open it in TradingView.
